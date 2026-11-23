@@ -1229,6 +1229,30 @@
    }
   }
  ],
+ "bajah-you-deserve-the-best": [
+  {
+   "src": "تصميم لشركة باجة (لأنك تستاهل الأطيب).png",
+   "full": "assets/img/bajah-you-deserve-the-best-0",
+   "thumb": "assets/img/bajah-you-deserve-the-best-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-11-23",
+   "kb": {
+    "jpg": 158.3,
+    "webp": 74.9
+   },
+   "kb_thumb": {
+    "jpg": 31.1,
+    "webp": 16.1
+   }
+  }
+ ],
  "aseer-time-flavour": [
   {
    "src": "تصميم لشركة عصير تايم (استمتع بلنكهــــــة).jpg",

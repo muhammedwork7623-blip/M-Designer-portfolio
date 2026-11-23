@@ -1,6 +1,6 @@
 # Muhammad Al-Masri — محمد المصري
 
-> Graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising design. 70 advertising designs delivered for 38 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
+> Graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising design. 71 advertising designs delivered for 38 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
 
 Language coverage: Arabic (native, primary) and English. The site is Arabic-first with `dir="rtl"` and an instant English toggle at `https://muhammedwork7623-blip.github.io/M-Designer-portfolio/?lang=en`.
 
@@ -37,7 +37,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 
 ## Pages
 
-- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 70 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
+- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 71 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
 - [Résumé / CV](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/cv.html): full CV in Arabic and English with a complete work ledger — every design listed by sector and client with its logo, topic, formats and original pixel dimensions; prints as a single-column, ATS-readable PDF.
 - [Full brand and work list](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/llms-full.txt): every brand with its design count and every work title.
 
@@ -50,6 +50,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 - Aseer Time (عصير تايم) — 3
 - Jahez (جاهز) — 3
 - Al Ulali (العلالي) — 2
+- Bajah (باجة) — 2
 - Dubai (دبي) — 2
 - Just Samboosa (جست سمبوسة) — 2
 - Kayal (خيال) — 2
@@ -60,7 +61,6 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 - Al Musafir (المسافر) — 1
 - Al Romansia (الرومانسية) — 1
 - Al Yawm (اليوم) — 1
-- Bajah (باجة) — 1
 - Berain (بيرين) — 1
 - Burger Mish (برجر مش) — 1
 - Centrepoint (سنتربوينت) — 1
@@ -146,6 +146,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 - Aseer Time — The real refreshment that swooshes your heart / عصير تايم — الانتعاش الحقيقي يسرسح على قلبك | 2026 | square | original 2048×2048 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/aseer-time-real-refresh
 
 ## FMCG & grocery (سلع استهلاكية)
+- Bajah — Because you deserve the best / باجة — لأنك تستاهل الأطيب | 2026 | square | original 2048×2048 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/bajah-you-deserve-the-best
 - National Poultry — Tayyib mandi with National Poultry / دواجن الوطنية — مندي طيب مع دواجن الوطنية | 2025 | landscape, portrait | original 5632×3072 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/national-poultry-mandi
 - Almarai — Royal hummus / المراعي — حمص ملكي | 2025 | landscape | original 4224×2304 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/almarai-royal-hummus
 - Almarai — Moves with your mood / المراعي — تمشي مزاجك | 2025 | landscape | original 4224×2304 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/almarai-mood-car

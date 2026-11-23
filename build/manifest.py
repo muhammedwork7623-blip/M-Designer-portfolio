@@ -104,6 +104,7 @@ W = [
     ("kinza-forget-thirst", "Kinza", "كينزا", "مشروب ينسيك العطش", "A drink that makes you forget thirst", "drinks", ["تصميم لشركة كينزا (مشروب ينسيك العطش).jpg"]),
     ("berain-ice-water", "Berain", "بيرين", "ماء ثلج", "Ice water", "drinks", ["تصميم لشركة بيرين (ماء ثلج).jpg"]),
     ("bajah-coffee-day", "Bajah", "باجة", "قهوة تمتع يومك", "Coffee that makes your day", "drinks", ["تصميم لشركة باجة (قهوة تمتع يومك).jpg"]),
+    ("bajah-you-deserve-the-best", "Bajah", "باجة", "لأنك تستاهل الأطيب", "Because you deserve the best", "fmcg", ["تصميم لشركة باجة (لأنك تستاهل الأطيب).png"]),
     ("aseer-time-flavour", "Aseer Time", "عصير تايم", "استمتع بالنكهة", "Enjoy the flavour", "drinks", ["تصميم لشركة عصير تايم (استمتع بلنكهــــــة).jpg"]),
     ("aseer-time-indulge", "Aseer Time", "عصير تايم", "تمتع", "Indulge", "drinks", ["تصميم لشركة عصير تايم (تمتع).jpg"]),
     ("aseer-time-real-refresh", "Aseer Time", "عصير تايم", "الانتعاش الحقيقي يسرسح على قلبك", "The real refreshment that swooshes your heart", "drinks", ["تصميم لشركة عصير تايم (الانتعاش الحقيقي يسرسح على قلبك).png"]),
