@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد المصري — مصمم إعلانات السوشيال | Muhammad Al-Masri</title>
+<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة — إعلانات سوشيال ميديا بالعربي توقف التمرير. 71 عملًا، 39 علامة.">
+<link rel="icon" href="assets/brand/favicon.png">
+<script>try{var l=localStorage.getItem('mdv4-lang');if(l==='en'||l==='ar'){document.documentElement.lang=l;document.documentElement.dir=(l==='en'?'ltr':'rtl');}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ v4 — «الأوّارد» ============ */
+:root{
+  --bg:#121212; --fg:#FFFFFF;
+  --fg2:rgba(255,255,255,.62); --fg3:rgba(255,255,255,.42);
+  --line:rgba(255,255,255,.14); --line-soft:rgba(255,255,255,.08);
+  --blue:#2F6BFF;
+  --paper:#F4F1EA; --ink:#121212;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans Arabic','Space Grotesk',system-ui,sans-serif;
+  --disp:'Alexandria','Space Grotesk',sans-serif;
+  --lat:'Space Grotesk','IBM Plex Sans Arabic',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);          /* easeOutExpo */
+  --ease-in:cubic-bezier(.16,.84,.44,1);
+  --gutter:clamp(20px,4.5vw,72px);
+}
+*{box-sizing:border-box;letter-spacing:normal;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-anchor:none}
+html.lock{overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--sans);padding-bottom:110px;-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start}
+ul,ol{list-style:none}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+
+/* latin-only display & mono labels — never applied to Arabic text */
+.mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);font-variant-numeric:tabular-nums}
+.lat{font-family:var(--lat);letter-spacing:-.02em}
+.label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--fg3)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+.container{max-width:1440px;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;inset-inline-start:16px;top:-60px;z-index:120;background:var(--blue);color:#fff;padding:10px 18px;border-radius:6px;font:600 14px var(--sans);transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease-in),transform .7s var(--ease-in)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;inset-inline:0;z-index:90;display:flex;align-items:center;gap:32px;padding:14px var(--gutter);transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(18,18,18,.92);border-bottom-color:var(--line-soft)}
+.nav-logo{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.nav-logo img{height:20px;width:auto}
+.nav-logo .mono{font-size:10px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font:500 14px var(--sans);color:var(--fg2);padding:6px 2px;position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:center;transition:transform .4s var(--ease)}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--fg)}
+.nav-links a[aria-current]::after{transform:scaleX(1)}
+.nav-lang{font:500 12px var(--mono);letter-spacing:.14em;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--fg2);transition:border-color .3s,color .3s}
+.nav-lang:hover{border-color:var(--fg);color:var(--fg)}
+.burger{display:none;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:var(--fg);transition:transform .3s var(--ease)}
+.menu{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;padding:24px var(--gutter) 48px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.menu.on{opacity:1;pointer-events:auto}
+.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8vh}
+.menu nav{display:flex;flex-direction:column;gap:8px}
+.menu nav a{font:800 clamp(34px,9vw,56px)/1.25 var(--disp);color:var(--fg);border-bottom:1px solid var(--line-soft);padding-block:14px;display:flex;justify-content:space-between;align-items:center}
+.menu nav a .mono{font-size:10px;color:var(--fg3)}
+.menu-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.menu-foot a{font:500 14px var(--mono);letter-spacing:.1em;color:var(--fg2)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.hero-inner{width:100%;padding-top:140px;padding-bottom:40px}
+.hero .label{margin-bottom:clamp(20px,4vh,44px)}
+.hero-name{font-family:var(--disp);font-weight:900;font-size:clamp(50px,13.5vw,214px);line-height:1.04;white-space:nowrap}
+html[lang=en] .hero-name{font-family:var(--lat);font-weight:700;font-size:clamp(33px,7.5vw,124px);letter-spacing:-.02em}
+.hero-tag{margin-top:clamp(16px,3vh,32px);font:600 clamp(17px,2.2vw,24px)/1.5 var(--sans);color:var(--fg2);max-width:560px}
+html[lang=en] .hero-tag{font-family:var(--lat);font-weight:500}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px clamp(28px,5vw,72px);margin-top:clamp(28px,5vh,56px);padding-top:22px;border-top:1px solid var(--line)}
+.hero-stats li{display:flex;align-items:baseline;gap:10px}
+.stat-num{font-family:var(--mono);font-size:clamp(22px,2.6vw,32px);font-weight:500;color:var(--fg);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+html[lang=ar] .sw{font:600 14px var(--sans);color:var(--fg2)}
+html[lang=en] .sw{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fg2)}
+.hero-cue{position:absolute;bottom:86px;inset-inline-end:var(--gutter);display:flex;align-items:center;gap:8px;color:var(--fg3)}
+.hero-cue svg{width:12px;height:12px;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.marquee{border-top:1px solid var(--line);overflow:hidden;padding-block:14px;margin-top:clamp(24px,4vh,48px)}
+.marquee-track{display:flex;width:max-content;will-change:transform;animation:mq 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{white-space:nowrap;font:600 13px var(--sans);color:var(--fg3);padding-inline:22px}
+html[lang=en] .marquee span{font-family:var(--lat);font-weight:500;letter-spacing:.06em}
+.marquee i{font-style:normal;color:var(--fg3);font-size:9px;align-self:center}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html[dir=rtl] .marquee-track{animation-direction:reverse}
+
+/* ---------- section head ---------- */
+section{padding-block:clamp(72px,11vh,140px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,5vh,64px)}
+.sec-head h2{font:800 clamp(34px,5.6vw,76px)/1.1 var(--disp)}
+html[lang=en] .sec-head h2{font-family:var(--lat);font-weight:700;letter-spacing:-.02em}
+.sec-head .label{padding-bottom:10px}
+.sec-count{margin-inline-start:auto;display:flex;align-items:center;gap:14px;padding-bottom:10px}
+.sec-count .mono{color:var(--fg2)}
+.clear-btn{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:border-color .3s,color .3s}
+.clear-btn:hover{border-color:var(--fg);color:var(--fg)}
+.clear-btn.on{display:inline-flex;align-items:center;gap:8px}
+.clear-btn svg{width:9px;height:9px}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(36px,6vh,72px)}
+.chip{font:500 13px var(--sans);color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:color .3s,border-color .3s,background .3s var(--ease),transform .3s var(--ease)}
+.chip:hover{color:var(--fg);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+
+/* ---------- works — three modes ---------- */
+.works-wrap{position:relative}
+.works{transition:opacity .3s}
+.works li{position:relative}
+.works li button.hit{display:block;width:100%;text-align:start}
+.works li .thumb{display:block;overflow:hidden;background:rgba(255,255,255,.05)}
+.works li .thumb img{transition:transform .6s var(--ease);-webkit-user-drag:none;user-select:none}
+.works .cap{display:flex;align-items:start;justify-content:space-between;gap:16px;padding-top:14px}
+.cap-brand{font:600 17px/1.4 var(--sans)}
+.cap-tag{display:block;font:400 13px/1.6 var(--sans);color:var(--fg2);margin-top:2px}
+.cap-idx{flex:none;padding-top:5px;color:var(--fg3)}
+.works .rowline{display:none}
+/* entrance (animation, so hover-dim transitions stay free) */
+.works li{--off:0px;opacity:0;transform:translate3d(0,calc(var(--off) + 26px),0)}
+.works li.in{animation:liIn .7s var(--ease-in) both}
+.works li.done{opacity:1;transform:translate3d(0,var(--off),0);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+@keyframes liIn{from{opacity:0;transform:translate3d(0,calc(var(--off) + 26px),0)}to{opacity:1;transform:translate3d(0,var(--off),0)}}
+/* GRID */
+.works[data-mode=grid]{display:grid;grid-template-columns:1fr;gap:56px 28px}
+.works[data-mode=grid] .thumb img{width:100%;height:auto}
+.works[data-mode=grid] li:hover .thumb img{transform:scale(1.04)}
+@media(min-width:1024px){
+  .works[data-mode=grid]{grid-template-columns:repeat(2,1fr);gap:64px 32px}
+  .works[data-mode=grid] li.alt{--off:-15%}
+  .works[data-mode=grid]{padding-bottom:9%}
+}
+/* LIST */
+.works[data-mode=list]{display:grid;gap:0;border-top:1px solid var(--line)}
+.works[data-mode=list] li{border-bottom:1px solid var(--line-soft)}
+.works[data-mode=list] li .thumb,.works[data-mode=list] li .cap{display:none}
+.works[data-mode=list] li .rowline{display:grid;grid-template-columns:56px 1.1fr 1fr auto 72px;align-items:center;gap:20px;padding:22px 4px}
+.rl-num{color:var(--fg3)}
+.rl-brand{font:600 18px var(--sans);transition:color .3s}
+.rl-tag{font:400 14px var(--sans);color:var(--fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-cat{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--fg3);text-transform:uppercase;white-space:nowrap}
+.rl-year{font-family:var(--mono);font-size:12px;color:var(--fg3);direction:ltr;unicode-bidi:isolate;text-align:end}
+@media(hover:hover){
+  .works[data-mode=list] li:hover{background:rgba(255,255,255,.035)}
+  .works[data-mode=list] li:hover .rl-brand{color:var(--fg)}
+}
+@media(max-width:767px){
+  .works[data-mode=list] li .rowline{grid-template-columns:36px 1fr auto;grid-template-areas:"num brand year" "num tag year";gap:4px 14px;padding:18px 2px}
+  .rl-num{grid-area:num}.rl-brand{grid-area:brand;font-size:16px}.rl-tag{grid-area:tag;grid-column:2}.rl-cat{display:none}.rl-year{grid-area:year}
+}
+/* GALLERY */
+.works[data-mode=gallery]{display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,420px);gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px 24px;cursor:grab;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+.works[data-mode=gallery].dragging{cursor:grabbing;scroll-snap-type:none}
+.works[data-mode=gallery]::-webkit-scrollbar{display:none}
+.works[data-mode=gallery] li{scroll-snap-align:center;padding-inline:4px}
+.works[data-mode=gallery] li .cap{display:none}
+.works[data-mode=gallery] li .rowline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px}
+.works[data-mode=gallery] .rl-tag,.works[data-mode=gallery] .rl-cat,.works[data-mode=gallery] .rl-year{display:none}
+.works[data-mode=gallery] .rl-brand{font-size:15px}
+.works[data-mode=gallery] .thumb{aspect-ratio:auto;height:min(56vh,480px);display:flex;align-items:center;justify-content:center}
+.works[data-mode=gallery] .thumb img{max-height:100%;max-width:100%;width:auto;height:auto}
+@media(min-width:1024px){.works[data-mode=gallery]{grid-auto-columns:min(42vw,600px);gap:40px}}
+/* surroundings dim — Kononenko fade, never disappear */
+@media(hover:hover){
+  .works:has(li:hover) li:not(:hover):not(:focus-within){opacity:.28}
+}
+/* floating pill — the single control */
+.pill{position:fixed;bottom:18px;inset-inline:0;margin-inline:auto;width:max-content;z-index:80;display:flex;gap:4px;padding:6px;background:#1A1A1A;border:1px solid var(--line);border-radius:999px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pill button{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);padding:11px 20px;border-radius:999px;transition:color .3s,background .4s var(--ease)}
+.pill button:hover{color:var(--fg)}
+.pill button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:500}
+/* floating preview */
+.float{position:fixed;top:0;left:0;z-index:70;width:min(300px,26vw);pointer-events:none;opacity:0;transform:translate3d(-600px,-600px,0) scale(.94);transition:opacity .35s var(--ease),transform .35s var(--ease);border:1px solid rgba(255,255,255,.18);background:rgba(18,18,18,.9)}
+.float.on{opacity:1}
+.float img{width:100%;height:auto}
+
+/* ---------- brands ---------- */
+.brands-list{border-top:1px solid var(--line)}
+.brands-list li{border-bottom:1px solid var(--line-soft)}
+.brow{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:20px;width:100%;padding:14px 4px;transition:background .3s}
+@media(hover:hover){.brow:hover{background:rgba(255,255,255,.035)}}
+.blogo{width:64px;height:44px;background:var(--paper);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:7px}
+.blogo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.blogo .binit{font:800 15px var(--disp);color:var(--ink)}
+.bname{font:600 17px var(--sans)}
+.bcount{font:500 12px var(--sans);color:var(--fg2);font-variant-numeric:tabular-nums;white-space:nowrap}
+html[lang=en] .bcount{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- CV ---------- */
+.cv-grid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:1024px){.cv-grid{grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(48px,6vw,120px)}}
+.cv-side{align-self:start}
+@media(min-width:1024px){.cv-side{position:sticky;top:110px}}
+.cv-side h2{font:800 clamp(34px,5vw,64px)/1.15 var(--disp);margin-top:14px}
+html[lang=en] .cv-side h2{font-family:var(--lat);font-weight:700;letter-spacing:-.02em}
+.cv-role{margin-top:12px;color:var(--fg2);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:13px 24px;transition:border-color .3s,background .4s var(--ease)}
+.btn:hover{border-color:var(--fg)}
+.btn svg{width:11px;height:11px}
+.cv-sec{border-top:1px solid var(--line);padding:30px 0 40px}
+.cv-sec:first-child{border-top:0;padding-top:0}
+.cv-sec h3{font:700 20px var(--sans);margin-bottom:20px;display:flex;align-items:baseline;gap:14px}
+.cv-sec h3 .mono{font-size:10px;color:var(--fg3)}
+.cv-bio{max-width:70ch;color:var(--fg2);font-size:15.5px}
+.cv-list{display:grid;gap:12px;max-width:76ch}
+.cv-list li{display:flex;gap:16px;color:var(--fg2);font-size:15px;line-height:1.7}
+.cv-list li .mono{flex:none;padding-top:4px;color:var(--fg3)}
+.cv-list li b{color:var(--fg);font-weight:600}
+.cv-exp{display:grid;gap:0}
+.cv-exp li{display:grid;grid-template-columns:1fr;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.cv-exp .y{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--fg3);direction:ltr;unicode-bidi:isolate}
+.cv-exp .r{font:600 17px var(--sans)}
+.cv-exp .d{color:var(--fg2);font-size:14.5px;max-width:68ch}
+@media(min-width:768px){.cv-exp li{grid-template-columns:170px 1fr;gap:6px 28px}.cv-exp .d{grid-column:2}}
+.cv-tools{color:var(--fg2);font-size:15px;max-width:76ch}
+
+/* ---------- contact & footer ---------- */
+.contact{padding-bottom:clamp(72px,10vh,120px)}
+.contact h2{font:800 clamp(30px,4.8vw,64px)/1.2 var(--disp);max-width:18ch;margin-top:18px}
+html[lang=en] .contact h2{font-family:var(--lat);font-weight:700;letter-spacing:-.02em}
+.email{display:inline-block;margin-top:36px;font:700 clamp(19px,3.6vw,52px)/1.3 var(--lat);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;border-bottom:2px solid var(--line);padding-bottom:8px;transition:border-color .3s,color .3s}
+.email:hover{border-color:var(--fg)}
+.contact-sub{margin-top:26px;color:var(--fg2);font-size:15px}
+.soc{margin-top:14px}
+.soc a{font:500 12px var(--mono);letter-spacing:.16em;color:var(--fg2);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .3s}
+.soc a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line-soft);padding:34px var(--gutter) 46px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+footer img{height:18px;width:auto;opacity:.9}
+footer .fbase{font:500 13px var(--sans);color:var(--fg2);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s}
+footer .fbase:hover{color:var(--fg)}
+footer .mono{margin-inline-start:auto;color:var(--fg3)}
+
+/* ---------- lightbox ---------- */
+dialog#lb{border:0;padding:0;background:var(--bg);color:var(--fg);width:100vw;height:100dvh;max-width:100vw;max-height:100dvh}
+dialog#lb::backdrop{background:rgba(0,0,0,.75)}
+.lb-in{height:100%;display:flex;flex-direction:column;animation:lbIn .5s var(--ease)}
+@keyframes lbIn{from{opacity:0;transform:scale(.985)}}
+.lb-top{display:flex;align-items:center;gap:20px;padding:18px var(--gutter);border-bottom:1px solid var(--line-soft)}
+.lb-top .mono{color:var(--fg3)}
+.lb-x{margin-inline-start:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:center;transition:border-color .3s}
+.lb-x:hover{border-color:var(--fg)}
+.lb-x svg{width:14px;height:14px}
+.lb-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr;overflow:auto}
+.lb-stage{display:flex;align-items:center;justify-content:center;padding:24px var(--gutter);min-height:0}
+.lb-stage img{max-width:100%;max-height:calc(100dvh - 260px);width:auto;height:auto;opacity:0;transition:opacity .45s var(--ease)}
+.lb-stage img.in{opacity:1}
+.lb-meta{border-top:1px solid var(--line-soft);padding:22px var(--gutter) 34px;display:grid;gap:18px;align-content:start}
+.lb-meta h3{font:800 24px/1.3 var(--disp)}
+html[lang=en] .lb-meta h3{font-family:var(--lat);font-weight:700}
+.lb-meta .lb-tag{color:var(--fg2);font-size:14.5px}
+.lb-rows{display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-variant-numeric:tabular-nums}
+.lb-rows dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);padding-top:3px}
+.lb-rows dd{font:500 13.5px var(--sans);color:var(--fg2)}
+.lb-beh{justify-self:start;font:500 11px var(--mono);letter-spacing:.16em;color:var(--fg);border-bottom:1px solid var(--fg3);padding-bottom:3px;transition:color .3s,border-color .3s}
+.lb-beh:hover{border-color:var(--fg)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:50px;height:50px;border:1px solid var(--line);border-radius:999px;background:rgba(18,18,18,.72);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.lb-nav:hover{border-color:var(--fg);background:#1d1d1d}
+.lb-nav svg{width:16px;height:16px}
+#lbPrev{inset-inline-start:14px}
+#lbNext{inset-inline-end:14px}
+/* directional icons flip in RTL only */
+[dir=rtl] .icon-flip{transform:scaleX(-1)}
+@media(min-width:900px){
+  .lb-main{grid-template-columns:1fr minmax(280px,340px);overflow:hidden}
+  .lb-stage{padding:32px}
+  .lb-stage img{max-height:calc(100dvh - 120px)}
+  .lb-meta{border-top:0;border-inline-start:1px solid var(--line-soft);overflow:auto;padding:34px}
+}
+
+/* ---------- print — A4 CV ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important}
+  body{padding:0!important}
+  .nav,.pill,.float,dialog,.menu,.skip,footer{display:none!important}
+  main>section:not(#cv){display:none!important}
+  #cv{display:block;padding:0;margin:0;color:#000;background:#fff}
+  #cv *{color:#000!important;background:transparent!important;border-color:#c8c8c8!important;box-shadow:none!important}
+  #cv{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.55}
+  #cv .cv-grid{display:block!important;gap:0}
+  #cv .cv-side{position:static!important}
+  #cv .cv-side h2{font-size:17pt;font-family:Arial,Helvetica,sans-serif;font-weight:700}
+  #cv .cv-role{font-size:11pt}
+  #cv .cv-sec{padding:14pt 0 18pt;border-top:.5pt solid #c8c8c8}
+  #cv .cv-sec:first-child{border-top:0;padding-top:0}
+  #cv h3{font-size:12.5pt;margin-bottom:8pt}
+  #cv .cv-bio,#cv .cv-list li,#cv .cv-exp .d,#cv .cv-tools{font-size:10.5pt;color:#000!important;max-width:none}
+  #cv .cv-exp li{display:block;padding:8pt 0}
+  #cv .cv-exp .y,#cv .cv-exp .r,#cv .cv-exp .d{display:block}
+  #cv .cv-exp .y{margin-bottom:2pt}
+  #cv .cv-exp .r{font-size:11pt}
+  #cv .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  #cv .cv-list li .mono,#cv .label,#cv .cv-exp .y{font-family:Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#333!important;font-size:9pt}
+  #cv a{color:#000!important;text-decoration:none}
+  .no-print{display:none!important}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:859px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav-lang{margin-inline-start:auto}
+  .hero-cue{display:none}
+}
+@media(max-width:599px){
+  body{padding-bottom:96px}
+  .works[data-mode=grid]{gap:40px}
+  .cap-brand{font-size:15px}
+  .brow{grid-template-columns:52px 1fr auto;gap:14px}
+  .blogo{width:52px;height:38px}
+  .bname{font-size:15px}
+  .pill{bottom:12px}
+  .pill button{padding:10px 14px;font-size:10px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none!important;width:auto;flex-wrap:wrap}
+  .works li{opacity:1!important;transform:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .float{display:none!important}
+  .hero-cue svg{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#works" data-i18n="skip">تخطَّ إلى الأعمال</a>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="M Designer — الرئيسية">
+    <img src="assets/brand/m-lockup-white.png" alt="M Designer" width="120" height="20">
+    <span class="mono">V4 — DARK</span>
+  </a>
+  <nav class="nav-links" aria-label="رئيسي">
+    <a href="#works" data-i18n="nWorks">الأعمال</a>
+    <a href="#brands" data-i18n="nBrands">العلامات</a>
+    <a href="#cv" data-i18n="nCv">السيرة</a>
+    <a href="#contact" data-i18n="nContact">تواصل</a>
+  </nav>
+  <button class="nav-lang" data-action="lang" aria-label="Switch language">EN</button>
+  <button class="burger" data-action="menu" aria-expanded="false" aria-controls="menu" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <img src="assets/brand/m-lockup-white.png" alt="M Designer" width="120" height="20">
+    <button class="menu-x" data-action="menu-close" aria-label="إغلاق القائمة">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+  </div>
+  <nav aria-label="قائمة الجوال">
+    <a href="#works" data-menu-link><span data-i18n="nWorks">الأعمال</span><span class="mono num">01</span></a>
+    <a href="#brands" data-menu-link><span data-i18n="nBrands">العلامات</span><span class="mono num">02</span></a>
+    <a href="#cv" data-menu-link><span data-i18n="nCv">السيرة</span><span class="mono num">03</span></a>
+    <a href="#contact" data-menu-link><span data-i18n="nContact">تواصل</span><span class="mono num">04</span></a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:muhammedwork7623@gmail.com" dir="ltr">MUHAMMEDWORK7623@GMAIL.COM</a>
+    <a href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener">BEHANCE ↗</a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="مقدمة">
+    <div class="hero-inner container">
+      <p class="label">MECCA · SAUDI ARABIA · ARABIC AD DESIGN</p>
+      <h1 class="hero-name" data-i18n="name">محمد المصري</h1>
+      <p class="hero-tag" data-i18n="tag">تصميم إعلانات توقف التمرير</p>
+      <ul class="hero-stats">
+        <li><span class="stat-num num" data-n="71">0</span><span class="sw" data-i18n="stWorks">WORKS</span></li>
+        <li><span class="stat-num num" data-n="39">0</span><span class="sw" data-i18n="stBrands">BRANDS</span></li>
+        <li><span class="stat-num num" data-n="9">0</span><span class="sw" data-i18n="stFields">FIELDS</span></li>
+      </ul>
+    </div>
+    <p class="hero-cue mono" aria-hidden="true"><span data-i18n="cue">SCROLL</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v10M2 7l4 4 4-4"/></svg></p>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="label">01 — SELECTED WORK</p>
+        <h2 id="worksTitle" data-i18n="wTitle">الأعمال</h2>
+        <div class="sec-count">
+          <button class="clear-btn" id="clearBtn" data-action="clear"><span data-i18n="clear">إزالة الفلتر</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l8 8M9 1L1 9"/></svg></button>
+          <span class="mono num" id="worksCount" aria-live="polite">71 / 71</span>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="فلترة المجالات"></div>
+    </div>
+    <div class="works-wrap container">
+      <ul class="works" id="worksList" data-mode="grid" tabindex="0" role="region" aria-label="معرض الأعمال — أسهم يمين ويسار للتنقل في العرض الأفقي"></ul>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section id="brands" aria-labelledby="brandsTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="label">02 — BRANDS &amp; CLIENTS</p>
+        <h2 id="brandsTitle" data-i18n="bTitle">العلامات</h2>
+        <div class="sec-count"><span class="mono num" id="brandsCount">39</span></div>
+      </div>
+      <ul class="brands-list" id="brandsList"></ul>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv" aria-labelledby="cvTitle"></section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="cTitle">
+    <div class="container">
+      <p class="label">04 — CONTACT</p>
+      <h2 id="cTitle" data-i18n="cTitle">لنصنع إعلانًا يوقف التمرير</h2>
+      <a class="email reveal" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a>
+      <p class="contact-sub reveal" data-i18n="cSub">للاستفسار عن مشروع أو حملة — ردّ سريع، وتسليم بكل المقاسات.</p>
+      <p class="soc"><a href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener">BEHANCE ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/brand/m-mark-blue.png" alt="M Designer" width="18" height="18">
+  <a class="fbase" href="index.html" data-i18n="fBase">النسخة الأساسية</a>
+  <span class="mono">© M DESIGNER — MECCA, SA</span>
+</footer>
+
+<!-- floating preview -->
+<div class="float" id="float" aria-hidden="true"></div>
+
+<!-- mode pill -->
+<div class="pill" role="group" aria-label="وضع عرض الأعمال">
+  <button data-action="mode" data-mode="grid" aria-pressed="true" data-i18n-aria="mGrid">GRID</button>
+  <button data-action="mode" data-mode="list" aria-pressed="false" data-i18n-aria="mList">LIST</button>
+  <button data-action="mode" data-mode="gallery" aria-pressed="false" data-i18n-aria="mGallery">GALLERY</button>
+</div>
+
+<!-- lightbox -->
+<dialog id="lb" aria-label="تفاصيل العمل">
+  <div class="lb-in">
+    <div class="lb-top">
+      <span class="mono num" id="lbCount">— / —</span>
+      <button class="lb-x" id="lbX" data-action="lb-close" aria-label="إغلاق">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg>
+      </button>
+    </div>
+    <div class="lb-main">
+      <figure class="lb-stage" id="lbStage"></figure>
+      <div class="lb-meta">
+        <h3 id="lbBrand"></h3>
+        <p class="lb-tag" id="lbTag"></p>
+        <dl class="lb-rows">
+          <dt>FIELD</dt><dd id="lbCat"></dd>
+          <dt>YEAR</dt><dd class="num" id="lbYear"></dd>
+          <dt>SIZE</dt><dd class="num" id="lbSize"></dd>
+          <dt>WORK</dt><dd class="num" id="lbWork"></dd>
+        </dl>
+        <a class="lb-beh" id="lbBeh" href="#" target="_blank" rel="noopener">BEHANCE ↗</a>
+      </div>
+    </div>
+    <button class="lb-nav" id="lbPrev" data-action="lb-prev" aria-label="السابق">
+      <svg class="icon-flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2L4 8l6 6"/></svg>
+    </button>
+    <button class="lb-nav" id="lbNext" data-action="lb-next" aria-label="التالي">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2L4 8l6 6"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+'use strict';
+var D=window.MD_DATA, BR=window.MD_BRANDS||{};
+if(!D||!D.works){return}
+var works=D.works, cats=D.cats, meta=D.meta;
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+var hoverFine=window.matchMedia('(hover: hover) and (pointer: fine)');
+var docEl=document.documentElement;
+
+/* ---------- i18n ---------- */
+var T={
+ar:{skip:'تخطَّ إلى الأعمال',nWorks:'الأعمال',nBrands:'العلامات',nCv:'السيرة',nContact:'تواصل',
+name:'محمد المصري',tag:'تصميم إعلانات توقف التمرير',
+stWorks:'عملاً',stBrands:'علامة',stFields:'مجالات',cue:'مرّر',
+wTitle:'الأعمال',bTitle:'العلامات',clear:'إزالة الفلتر',catAll:'الكل',
+unitWorks:'أعمال',ariaWorks:'عملاً',
+mGrid:'شبكة',mList:'قائمة',mGallery:'معرض',
+cTitle:'لنصنع إعلانًا يوقف التمرير',cSub:'للاستفسار عن مشروع أو حملة — ردّ سريع، وتسليم بكل المقاسات.',
+fBase:'النسخة الأساسية',
+lbPrev:'السابق',lbNext:'التالي',lbClose:'إغلاق',menu:'القائمة',menuClose:'إغلاق القائمة',
+countAria:'عدد الأعمال المعروضة من الإجمالي',
+print:'نسخة قابلة للطباعة'},
+en:{skip:'Skip to the work',nWorks:'Work',nBrands:'Brands',nCv:'CV',nContact:'Contact',
+name:'MUHAMMAD AL-MASRI',tag:'Ads that stop the scroll',
+stWorks:'WORKS',stBrands:'BRANDS',stFields:'FIELDS',cue:'SCROLL',
+wTitle:'Work',bTitle:'Brands',clear:'Clear filter',catAll:'All',
+unitWorks:'WORKS',ariaWorks:'works',
+mGrid:'Grid',mList:'List',mGallery:'Gallery',
+cTitle:"Let's make an ad that stops the scroll",cSub:'For a project or a campaign — quick reply, delivered in every size.',
+fBase:'Basic version',
+lbPrev:'Previous',lbNext:'Next',lbClose:'Close',menu:'Menu',menuClose:'Close menu',
+countAria:'Shown works out of total',
+print:'Printable version'}};
+
+var CV={
+ar:{kicker:'03 — CURRICULUM VITAE',title:'السيرة',role:'مصمم جرافيك — إعلانات السوشيال ميديا بالعربي',
+bio:'مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير. أبني الإعلان من الجملة أولًا — صياغة عربية تُقرأ في ثانية واحدة — ثم منتج يبدو شهيًا داخل الكادر، ثم تكوين يحمّل الفكرة كاملة دون زحمة. ثلاث سنوات على Photoshop، وسنتان على Illustrator، ومونتاج إعلاني على CapCut، وسنتان على إنتاج الصور بالذكاء الاصطناعي (نماذج جوجل) مع معالجة يدوية لكل ناتج.',
+hBio:'نبذة',hApproach:'منهج العمل',approach:['الجملة أولًا: العنوان العربي يُقرأ في ثانية.','المنتج بطل: عنصر واحد مسيطر.','لون العلامة يقود الخلفية.','إضاءة وظل حقيقيان.','التايبوغرافي العربي بلا تمييز حروف.','تسليم الحملة كاملة: مربع 1:1 · طولي 4:5 · عرضي 16:9.'],
+hSkills:'المهارات الأساسية',skills:['تصميم إعلانات السوشيال','التايبوغرافي العربي','تكوين ودمج المنتجات والقصّ الدقيق','الهوية وأنظمة السوشيال','مونتاج الفيديو الإعلاني (CapCut)','إنتاج الصور بالذكاء الاصطناعي مع معالجة يدوية'],
+hExp:'الخبرة',exp:[
+{y:'2022 — الآن',r:'مصمم جرافيك مستقل — إعلانات السوشيال ميديا',d:'إنتاج تصاميم إعلانية بالعربي لعلامات في المطاعم والأغذية والمشروبات والسلع الاستهلاكية والتجزئة والسياحة، وتسليم كل حملة بكل المقاسات.'},
+{y:'2021 — 2024',r:'أنظمة هوية ومحتوى — مشروع شخصي',d:'هوية بصرية كاملة وإطار محتوى موحّد، أسّست الدقة في التسليم المتكرر.'},
+{y:'فبراير 2025 — الآن',r:'النشر المهني على بيهاينس',d:'معرض أعمال منسّق، مشروع لكل حملة، أكثر من 60 إعلانًا منشورًا لعلامات سعودية، و12 مشروعًا موثّقًا.'}],
+hTools:'الأدوات',tools:'Photoshop (+3 سنوات) · Illustrator (+سنتان) · CapCut (+سنتان) · Nano Banana 2 و Nano Banana Pro (جوجل) · ImageFX · Whisk AI · UpScayl + معالجة يدوية.',
+hPath:'مسار التعلّم 2021 — 2026',path:[{y:'2021',t:'البداية: أساسيات فوتوشوب.'},{y:'2022',t:'فوتوشوب بعمق وأول هوية + بداية إليستريتور.'},{y:'2023',t:'أنظمة محتوى وسوشيال بالعربي.'},{y:'2024',t:'احتراف إليستريتور + مونتاج كاب كات.'},{y:'2025',t:'إعلانات العلامات السعودية والنشر على بيهاينس.'},{y:'2026',t:'الذكاء الاصطناعي التوليدي — واليوم.'}]},
+en:{kicker:'03 — CURRICULUM VITAE',title:'CV',role:'Graphic designer — Arabic social media advertising',
+bio:'Muhammad Al-Masri, a graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising. The ad is built from the sentence first — Arabic copy that reads in one second — then an appetising product inside the frame, then a composition that carries the idea. Three years of Photoshop, two of Illustrator, ad editing in CapCut, and two years of generative imagery with hand finishing on every output.',
+hBio:'Profile',hApproach:'Working method',approach:['Sentence first: the Arabic headline reads in one second.','The product is the hero: one dominant element.','The brand color drives the background.','Real lighting and real shadows.','Arabic typography without breaking letterforms.','Full campaign delivery: square 1:1 · portrait 4:5 · landscape 16:9.'],
+hSkills:'Core skills',skills:['Social media ad design','Arabic typography','Composition, product compositing & precise cutouts','Brand identity & social systems','Ad video editing (CapCut)','Generative imagery with hand finishing'],
+hExp:'Experience',exp:[
+{y:'2022 — Present',r:'Freelance graphic designer — social media ads',d:'Arabic ad design for brands across restaurants, food & beverages, FMCG, retail and tourism; every campaign delivered in all sizes.'},
+{y:'2021 — 2024',r:'Identity & content systems — personal project',d:'A complete visual identity and a unified content framework; built the discipline of consistent, repeatable delivery.'},
+{y:'Feb 2025 — Present',r:'Professional publishing on Behance',d:'A curated body of work, one project per campaign, 60+ published ads for Saudi brands and 12 documented projects.'}],
+hTools:'Tools',tools:'Photoshop (3+ yrs) · Illustrator (2+ yrs) · CapCut (2+ yrs) · Nano Banana 2 & Nano Banana Pro (Google) · ImageFX · Whisk AI · UpScayl + hand finishing.',
+hPath:'Learning path 2021 — 2026',path:[{y:'2021',t:'Started with Photoshop basics.'},{y:'2022',t:'Photoshop in depth, first identity + start of Illustrator.'},{y:'2023',t:'Arabic content & social systems.'},{y:'2024',t:'Illustrator mastery + CapCut editing.'},{y:'2025',t:'Saudi brand ads & publishing on Behance.'},{y:'2026',t:'Generative AI — and today.'}]}};
+
+/* ---------- state ---------- */
+function storeGet(k){try{return window[k==='mdv4-mode'?'sessionStorage':'localStorage'].getItem(k)}catch(e){return null}}
+function storeSet(k,v){try{window[k==='mdv4-mode'?'sessionStorage':'localStorage'].setItem(k,v)}catch(e){}}
+var lang=(storeGet('mdv4-lang')==='en')?'en':'ar';
+var state={cat:'all',brand:null,mode:(function(){var m=storeGet('mdv4-mode');return (m==='grid'||m==='list'||m==='gallery')?m:'grid'})()};
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function catName(c){return cats[c]?(cats[c][lang]||cats[c].ar):''}
+function alt(w){return lang==='en'?('Ad for '+w.brand.en+' — '+w.tag.en):('إعلان '+w.brand.ar+' — '+w.tag.ar)}
+
+/* ---------- build works ---------- */
+var worksUl=$('#worksList'), liEls=[];
+(function buildWorks(){
+  var frag=document.createDocumentFragment();
+  works.forEach(function(w,gi){
+    var im=w.imgs[0];
+    var li=document.createElement('li');
+    li.dataset.i=gi;
+    li.innerHTML=
+      '<button class="hit" data-action="open-work" data-idx="'+gi+'">'+
+        '<span class="thumb" style="aspect-ratio:'+im.tw+'/'+im.th+'">'+
+          '<img src="assets/img/'+im.stem+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" loading="lazy" alt="'+esc(alt(w))+'">'+
+        '</span>'+
+        '<span class="cap">'+
+          '<span><span class="cap-brand"></span><span class="cap-tag"></span></span>'+
+          '<span class="cap-idx mono num">'+pad(gi+1)+'</span>'+
+        '</span>'+
+        '<span class="rowline">'+
+          '<span class="rl-num mono num">'+pad(gi+1)+'</span>'+
+          '<span class="rl-brand"></span>'+
+          '<span class="rl-tag"></span>'+
+          '<span class="rl-cat"></span>'+
+          '<span class="rl-year num">'+w.year+'</span>'+
+        '</span>'+
+      '</button>';
+    frag.appendChild(li); liEls.push(li);
+  });
+  worksUl.appendChild(frag);
+})();
+
+function refreshWorkTexts(){
+  liEls.forEach(function(li,gi){
+    var w=works[gi], img=li.querySelector('img');
+    li.querySelector('.cap-brand').textContent=w.brand[lang];
+    li.querySelector('.cap-tag').textContent=w.tag[lang];
+    li.querySelector('.rl-brand').textContent=w.brand[lang];
+    li.querySelector('.rl-tag').textContent=w.tag[lang];
+    li.querySelector('.rl-cat').textContent=catName(w.cat);
+    img.alt=alt(w);
+  });
+}
+
+/* ---------- filters ---------- */
+var filtersEl=$('#filters');
+(function buildFilters(){
+  var items=[{k:'all',ar:T.ar.catAll,en:T.en.catAll}].concat(Object.keys(cats).map(function(k){return {k:k,ar:cats[k].ar,en:cats[k].en}}));
+  filtersEl.innerHTML=items.map(function(it){
+    return '<button class="chip" data-action="filter" data-cat="'+it.k+'" aria-pressed="'+(it.k==='all')+'">'+esc(it[lang])+'</button>';
+  }).join('');
+})();
+function refreshFilterTexts(){
+  $$('#filters .chip').forEach(function(b){
+    var k=b.dataset.cat;
+    b.textContent=k==='all'?T[lang].catAll:catName(k);
+  });
+}
+
+/* ---------- brands ---------- */
+var brandsUl=$('#brandsList');
+(function buildBrands(){
+  var groups={};
+  works.forEach(function(w){var b=w.brand.en;(groups[b]=groups[b]||[]).push(w)});
+  var rows=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length||a.localeCompare(b)});
+  brandsUl.innerHTML=rows.map(function(b){
+    var w0=groups[b][0], rec=BR[b];
+    var logo;
+    if(rec&&rec.light){logo='assets/brands/'+rec.light}
+    else if(rec){logo='assets/brands/'+rec.file}
+    else{logo=''}
+    var inner=logo?'<img src="'+logo+'" alt="'+esc(w0.brand[lang]||b)+'" loading="lazy" width="284" height="128">':'<span class="binit">'+esc(b.split(' ').map(function(p){return p.charAt(0)}).join('').slice(0,2).toUpperCase())+'</span>';
+    return '<li><button class="brow" data-action="brand-filter" data-brand="'+esc(b)+'">'+
+      '<span class="blogo">'+inner+'</span>'+
+      '<span class="bname"></span>'+
+      '<span class="bcount num"></span>'+
+    '</button></li>';
+  }).join('');
+  brandsUl._rows=rows.map(function(b){return {b:b,n:groups[b].length,w:groups[b][0]}});
+})();
+function refreshBrandTexts(){
+  var data=brandsUl._rows||[];
+  $$('#brandsList .brow').forEach(function(btn,i){
+    var d=data[i];
+    btn.querySelector('.bname').textContent=d.w.brand[lang];
+    btn.querySelector('.bcount').textContent=(lang==='en')?(d.n+' '+T.en.unitWorks):(''+d.n+' '+T.ar.unitWorks);
+    var img=btn.querySelector('.blogo img'); if(img){img.alt=(lang==='en'?'Logo of ':'شعار ')+d.w.brand[lang]}
+  });
+  $('#brandsCount').textContent=Object.keys((function(){var g={};works.forEach(function(w){g[w.brand.en]=1});return g})()).length;
+}
+
+/* ---------- mode ---------- */
+function setMode(m){
+  state.mode=m; storeSet('mdv4-mode',m);
+  var sec=document.getElementById('works');
+  var before=sec.getBoundingClientRect().top;
+  worksUl.dataset.mode=m;
+  $$('.pill button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});
+  if(m!=='list'){hideFloat()}
+  applyFilter();
+  /* keep the works section anchored in view when its height changes */
+  requestAnimationFrame(function(){
+    var d=sec.getBoundingClientRect().top-before;
+    if(Math.abs(d)>2){window.scrollBy({top:Math.round(d),behavior:'auto'})}
+  });
+}
+function applyModeUI(){$$('.pill button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode))});worksUl.dataset.mode=state.mode}
+
+/* ---------- filtering + count + offsets ---------- */
+function visibleWorks(){
+  return liEls.filter(function(li){
+    var w=works[li.dataset.i];
+    return (state.cat==='all'||w.cat===state.cat)&&(!state.brand||w.brand.en===state.brand);
+  });
+}
+function applyFilter(){
+  var vis=visibleWorks(), visSet=new Set(vis);
+  var vi=0;
+  liEls.forEach(function(li){
+    var on=visSet.has(li);
+    li.hidden=!on;
+    if(on){li.classList.toggle('alt',vi%2===1);vi++}
+  });
+  $('#worksCount').textContent=vis.length+' / '+works.length;
+  var cb=$('#clearBtn');
+  if(state.brand||state.cat!=='all'){cb.classList.add('on')}else{cb.classList.remove('on')}
+  $$('#filters .chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===state.cat))});
+}
+
+/* ---------- entrance reveal (animation-based; hover dim stays transition-based) ---------- */
+var reduceNow=function(){return reduce.matches};
+function enterLi(li,delay){
+  li.style.animationDelay=delay+'ms';
+  li.classList.add('in');
+  li.addEventListener('animationend',function h(){
+    li.classList.remove('in');li.classList.add('done');li.style.animationDelay='';
+    li.removeEventListener('animationend',h);
+  });
+}
+if(!reduceNow()&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    var batch=0;
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      enterLi(en.target,(batch++%10)*60);
+      io.unobserve(en.target);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6%'});
+  liEls.forEach(function(li){io.observe(li)});
+}else{
+  liEls.forEach(function(li){li.classList.add('done')});
+}
+/* section reveals */
+(function(){
+  var els=$$('.reveal');
+  if(reduceNow()||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io2=new IntersectionObserver(function(es){
+    var i=0;
+    es.forEach(function(en){if(en.isIntersecting){en.target.style.transitionDelay=(i++%6)*60+'ms';en.target.classList.add('in');en.target.addEventListener('transitionend',function(){en.target.style.transitionDelay=''},{once:true});io2.unobserve(en.target)}});
+  },{threshold:.14,rootMargin:'0px 0px -8%'});
+  els.forEach(function(e){io2.observe(e)});
+})();
+
+/* ---------- floating preview (list rows + brand rows) ---------- */
+var floatEl=$('#float'), floatImg=null;
+function floatImgEl(){
+  if(!floatImg){floatImg=document.createElement('img');floatImg.alt='';floatEl.appendChild(floatImg);}
+  return floatImg;
+}
+var fp={active:false,raf:0,x:0,y:0};
+var fpOn=function(){return hoverFine.matches&&!reduce.matches};
+function moveFloat(){
+  fp.raf=0;
+  var w=floatEl.offsetWidth||300, h=Math.round(w*parseFloat((floatImg&&floatImg.dataset.r)||'0.75'));
+  var x=fp.x+26; if(x+w>innerWidth-12){x=fp.x-w-26}
+  var y=fp.y+22; if(y+h>innerHeight-12){y=fp.y-h-22}
+  floatEl.style.transform='translate3d('+x+'px,'+y+'px,0)'+(floatEl.classList.contains('on')?' scale(1)':' scale(.94)');
+}
+function showFloat(w){
+  if(!fpOn()||!w)return;
+  var im=w.imgs[0]; var floatImg=floatImgEl();
+  if(floatImg.dataset.stem!==im.stem){
+    floatImg.dataset.stem=im.stem;
+    floatImg.dataset.r=(im.th/im.tw).toFixed(4);
+    floatImg.src='assets/img/'+im.stem+'-thumb.webp';
+    floatImg.width=im.tw; floatImg.height=im.th;
+  }
+  floatEl.classList.add('on');
+  if(!fp.raf){fp.raf=requestAnimationFrame(moveFloat)}
+}
+function hideFloat(){floatEl.classList.remove('on');floatEl.style.transform='translate3d(-600px,-600px,0) scale(.94)'}
+document.addEventListener('pointermove',function(e){
+  fp.x=e.clientX;fp.y=e.clientY;
+  if(floatEl.classList.contains('on')&&!fp.raf){fp.raf=requestAnimationFrame(moveFloat)}
+},{passive:true});
+worksUl.addEventListener('pointerover',function(e){
+  if(state.mode!=='list')return;
+  var li=e.target.closest('li'); if(!li)return;
+  showFloat(works[li.dataset.i]);
+});
+worksUl.addEventListener('pointerleave',hideFloat);
+brandsUl.addEventListener('pointerover',function(e){
+  var btn=e.target.closest('.brow'); if(!btn)return;
+  var d=(brandsUl._rows||[]).filter(function(r){return r.b===btn.dataset.brand})[0];
+  showFloat(d&&d.w);
+});
+brandsUl.addEventListener('pointerleave',hideFloat);
+
+/* ---------- gallery drag (scroll-snap + mouse bridge) ---------- */
+(function(){
+  var ul=worksUl, down=false, sx=0, sl=0, moved=false, suppress=false;
+  ul.addEventListener('dragstart',function(e){e.preventDefault()});
+  ul.addEventListener('pointerdown',function(e){
+    if(state.mode!=='gallery'||e.button!==0)return;
+    down=true;sx=e.clientX;sl=ul.scrollLeft;moved=false;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down)return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>6)moved=true;
+    if(moved){ul.classList.add('dragging');ul.scrollLeft=sl+dx}
+  });
+  function end(cancelled){
+    if(down&&moved&&!cancelled){suppress=true;setTimeout(function(){suppress=false},0)}
+    down=false;ul.classList.remove('dragging');
+  }
+  window.addEventListener('pointerup',function(){end(false)});
+  window.addEventListener('pointercancel',function(){end(true)});
+  document.addEventListener('click',function(e){
+    if(suppress){e.stopPropagation();e.preventDefault();suppress=false}
+  },true);
+  ul.addEventListener('keydown',function(e){
+    if(state.mode!=='gallery')return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var li=ul.querySelector('li:not([hidden])'); if(!li)return;
+    var step=li.getBoundingClientRect().width+28;
+    var beh=reduce.matches?'auto':'smooth';
+    if(e.key==='ArrowLeft'){ul.scrollBy({left:-step,behavior:beh})}
+    else{ul.scrollBy({left:step,behavior:beh})}
+    e.preventDefault();
+  });
+})();
+
+/* ---------- lightbox ---------- */
+var flat=[];
+works.forEach(function(w,wi){w.imgs.forEach(function(im,ii){flat.push({w:w,im:im,wi:wi,ii:ii})})});
+var lb=$('#lb'), lastFocus=null, cur=0, floatImg=null;
+function lbImgEl(){
+  var img=document.getElementById("lbImg");
+  if(!img){img=document.createElement("img");img.id="lbImg";document.querySelector("#lb .lb-stage").appendChild(img);}
+  return img;
+}
+function renderLB(){
+  var f=flat[cur]; if(!f)return;
+  var w=f.w, im=f.im;
+  var lbImg=lbImgEl();
+  lbImg.classList.remove('in');
+  lbImg.onload=function(){requestAnimationFrame(function(){lbImg.classList.add('in')})};
+  lbImg.src='assets/img/'+im.stem+'.webp';
+  lbImg.alt=alt(w);
+  $('#lbBrand').textContent=w.brand[lang];
+  $('#lbTag').textContent=w.tag[lang];
+  $('#lbCat').textContent=catName(w.cat);
+  $('#lbYear').textContent=w.year;
+  $('#lbSize').textContent=im.orig;
+  $('#lbWork').textContent=pad(f.wi+1)+' / '+works.length;
+  $('#lbCount').textContent=pad(cur+1)+' / '+flat.length+' IMG';
+  var beh=$('#lbBeh');
+  if(w.behance){beh.href=w.behance;beh.style.display=''}else{beh.style.display='none'}
+  lb.setAttribute('aria-label',(lang==='en'?'Work details: ':'تفاصيل العمل: ')+w.brand[lang]);
+}
+function openLB(i,opener){
+  cur=i;lastFocus=opener||null;
+  renderLB();
+  if(typeof lb.showModal==='function'){lb.showModal()}else{lb.setAttribute('open','')}
+  docEl.classList.add('lock');
+}
+function closeLB(){if(lb.open)lb.close()}
+function navLB(d){cur=(cur+d+flat.length)%flat.length;renderLB()}
+lb.addEventListener('close',function(){
+  docEl.classList.remove('lock');
+  if(lastFocus&&lastFocus.focus){try{lastFocus.focus()}catch(e){}}
+});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLB()});
+document.addEventListener('keydown',function(e){
+  if(!lb.open)return;
+  if(e.key==='ArrowLeft'){navLB(lang==='en'?-1:1);e.preventDefault()}
+  else if(e.key==='ArrowRight'){navLB(lang==='en'?1:-1);e.preventDefault()}
+});
+
+/* ---------- delegated actions ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-action]'); if(!el)return;
+  var a=el.dataset.action;
+  if(a==='open-work'){openLB(+el.dataset.idx,el)}
+  else if(a==='lb-close'){closeLB()}
+  else if(a==='lb-prev'){navLB(-1)}
+  else if(a==='lb-next'){navLB(1)}
+  else if(a==='mode'){setMode(el.dataset.mode)}
+  else if(a==='filter'){state.cat=el.dataset.cat;applyFilter()}
+  else if(a==='brand-filter'){
+    var b=el.dataset.brand;
+    state.brand=(state.brand===b)?null:b; state.cat='all';
+    applyFilter();
+    document.getElementById('works').scrollIntoView({behavior:reduce.matches?'auto':'smooth'});
+  }
+  else if(a==='clear'){state.cat='all';state.brand=null;applyFilter()}
+  else if(a==='lang'){setLang(lang==='ar'?'en':'ar')}
+  else if(a==='print'){window.print()}
+  else if(a==='menu'){openMenu(true)}
+  else if(a==='menu-close'){openMenu(false)}
+});
+$$('[data-menu-link]').forEach(function(a){a.addEventListener('click',function(){openMenu(false)})});
+var burger=$('.burger'), menuEl=$('#menu');
+function openMenu(on){
+  menuEl.classList.toggle('on',on);
+  menuEl.setAttribute('aria-hidden',String(!on));
+  burger.setAttribute('aria-expanded',String(on));
+  docEl.classList.toggle('lock',on);
+  if(on){menuEl.querySelector('a').focus()}
+  else{burger.focus()}
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&menuEl.classList.contains('on')){openMenu(false)}
+});
+
+/* ---------- lang ---------- */
+function applyI18n(){
+  var t=T[lang];
+  $$('[data-i18n]').forEach(function(el){
+    var k=el.dataset.i18n; if(t[k]!=null)el.textContent=t[k];
+  });
+  $$('[data-i18n-aria]').forEach(function(el){
+    var k=el.dataset.i18nAria; if(t[k]!=null)el.setAttribute('aria-label',t[k]);
+  });
+  $('.nav-lang').textContent=lang==='ar'?'EN':'عربي';
+  burger.setAttribute('aria-label',t.menu);
+  $('#lbX').setAttribute('aria-label',t.lbClose);
+  $('#lbPrev').setAttribute('aria-label',t.lbPrev);
+  $('#lbNext').setAttribute('aria-label',t.lbNext);
+  $('#worksCount').setAttribute('aria-label',t.countAria);
+  document.title=lang==='en'
+    ?'Muhammad Al-Masri — Arabic Social Ads Designer | Portfolio v4'
+    :'محمد المصري — مصمم إعلانات السوشيال | Muhammad Al-Masri';
+}
+function renderCV(){
+  var c=CV[lang], monoN=function(i){return '<span class="mono num">'+pad(i)+'</span>'};
+  $('#cv').innerHTML=
+  '<div class="container">'+
+   '<div class="cv-grid">'+
+    '<div class="cv-side reveal">'+
+      '<p class="label">'+c.kicker+'</p>'+
+      '<h2 id="cvTitle">'+esc(c.title)+'</h2>'+
+      '<p class="cv-role">'+esc(c.role)+'</p>'+
+      '<button class="btn no-print" data-action="print">'+esc(c.v_print||T[lang].print)+
+        '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5V1h6v4M3 9H1V5h10v4H9M3 7h6v4H3z"/></svg>'+
+      '</button>'+
+    '</div>'+
+    '<div class="cv-body">'+
+      '<section class="cv-sec reveal"><h3><span class="mono">A</span>'+esc(c.hBio)+'</h3>'+
+        '<p class="cv-bio">'+esc(c.bio)+'</p></section>'+
+      '<section class="cv-sec reveal"><h3><span class="mono">B</span>'+esc(c.hApproach)+'</h3>'+
+        '<ol class="cv-list">'+c.approach.map(function(p,i){return '<li>'+monoN(i+1)+'<span>'+esc(p)+'</span></li>'}).join('')+'</ol></section>'+
+      '<section class="cv-sec reveal"><h3><span class="mono">C</span>'+esc(c.hSkills)+'</h3>'+
+        '<ol class="cv-list">'+c.skills.map(function(p,i){return '<li>'+monoN(i+1)+'<span>'+esc(p)+'</span></li>'}).join('')+'</ol></section>'+
+      '<section class="cv-sec reveal"><h3><span class="mono">D</span>'+esc(c.hExp)+'</h3>'+
+        '<ul class="cv-exp">'+c.exp.map(function(x){return '<li><span class="y">'+esc(x.y)+'</span><span class="r">'+esc(x.r)+'</span><span class="d">'+esc(x.d)+'</span></li>'}).join('')+'</ul></section>'+
+      '<section class="cv-sec reveal"><h3><span class="mono">E</span>'+esc(c.hTools)+'</h3>'+
+        '<p class="cv-tools">'+esc(c.tools)+'</p></section>'+
+      '<section class="cv-sec reveal"><h3><span class="mono">F</span>'+esc(c.hPath)+'</h3>'+
+        '<ol class="cv-list">'+c.path.map(function(p){return '<li><span class="mono num">'+esc(p.y)+'</span><span>'+esc(p.t)+'</span></li>'}).join('')+'</ol></section>'+
+    '</div>'+
+   '</div>'+
+  '</div>';
+}
+function setLang(l){
+  lang=l; storeSet('mdv4-lang',l);
+  docEl.lang=l; docEl.dir=(l==='en'?'ltr':'rtl');
+  applyI18n(); refreshWorkTexts(); refreshFilterTexts(); refreshBrandTexts(); renderCV(); buildMarquee(); fitName();
+  if('IntersectionObserver' in window&&!reduce.matches){
+    $$('#cv .reveal').forEach(function(e){io2observe(e)});
+  }else{$$('#cv .reveal').forEach(function(e){e.classList.add('in')})}
+  if(lb.open){renderLB()}
+}
+var _io2=null;
+function io2observe(e){ if(_io2){_io2.observe(e)} else{e.classList.add('in')} }
+
+/* ---------- marquee ---------- */
+function buildMarquee(){
+  var names=works.map(function(w){return w.brand[lang]});
+  var seen={}, uniq=[];
+  names.forEach(function(n){if(!seen[n]){seen[n]=1;uniq.push(n)}});
+  var seg=uniq.map(function(n){return '<span>'+esc(n)+'</span><i>●</i>'}).join('');
+  $('#marquee').innerHTML='<div style="display:flex;align-items:center">'+seg+'</div><div style="display:flex;align-items:center" aria-hidden="true">'+seg+'</div>';
+}
+/* marquee is rebuilt in buildMarquee() above */
+
+/* ---------- hero name — fit one line ---------- */
+function fitName(){
+  var el=document.querySelector('.hero-name'); if(!el)return;
+  el.style.fontSize='';
+  var max=el.clientWidth; /* parent width via own block width */
+  var w=el.scrollWidth, fs=parseFloat(getComputedStyle(el).fontSize);
+  if(w>max&&fs>0){el.style.fontSize=Math.floor(fs*max/w*100)/100+'px'}
+}
+window.addEventListener('resize',fitName);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitName)}
+setTimeout(fitName,300);
+
+/* ---------- nav scroll + spy ---------- */
+var nav=$('#nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>20)},{passive:true});
+(function(){
+  var links=$$('.nav-links a');
+  if(!('IntersectionObserver' in window))return;
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      links.forEach(function(a){a.removeAttribute('aria-current')});
+      var a=links.filter(function(x){return x.getAttribute('href')==='#'+en.target.id})[0];
+      if(a)a.setAttribute('aria-current','true');
+    });
+  },{rootMargin:'-40% 0px -55%'});
+  ['works','brands','cv','contact'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
+})();
+
+/* ---------- hero counters ---------- */
+(function(){
+  var nums=$$('.stat-num'), done=false;
+  function run(){
+    if(done)return; done=true;
+    nums.forEach(function(el){
+      var target=+el.dataset.n;
+      if(reduce.matches){el.textContent=target;return}
+      var t0=performance.now(), dur=2000;
+      (function tick(now){
+        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1)requestAnimationFrame(tick); else el.textContent=target;
+      })(t0);
+    });
+  }
+  if('IntersectionObserver' in window&&!reduce.matches){
+    var io3=new IntersectionObserver(function(es){if(es.some(function(en){return en.isIntersecting})){run();io3.disconnect()}},{threshold:.3});
+    io3.observe($('.hero-stats'));
+  }else{run()}
+})();
+
+/* ---------- init ---------- */
+applyI18n();
+refreshWorkTexts();
+refreshFilterTexts();
+refreshBrandTexts();
+renderCV();
+buildMarquee();
+applyModeUI();
+setMode(state.mode);
+if('IntersectionObserver' in window&&!reduceNow()){
+  _io2=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');_io2.unobserve(en.target)}});
+  },{threshold:.14,rootMargin:'0px 0px -8%'});
+  $$('#cv .reveal').forEach(function(e){io2observe(e)});
+}else{
+  $$('#cv .reveal').forEach(function(e){e.classList.add('in')});
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير</title>
+<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة — تصميم إعلانات السوشيال ميديا بالعربي. 71 تصميمًا مسلَّمًا لـ 39 علامة تجارية.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --cream:#FBF6EC; --paper:#FFFDF8; --cream2:#F4EAD9; --sand:#EADCC4;
+  --terra:#B2553D; --terra2:#E08B6D;
+  --forest:#2E3A2C; --ink:#42392C; --line:#E7D6C0;
+  --r:22px; --shadow:0 26px 50px -28px rgba(95,80,55,.45);
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --nav-h:72px; --gutter:clamp(20px,5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+html.lock{overflow:hidden}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;
+  font-size:16px;line-height:1.7;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;letter-spacing:normal}
+[dir="ltr"] h1,[dir="ltr"] h2,[dir="ltr"] h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif}
+p{margin:0}
+ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ============ Reveal ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============ Skip link ============ */
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:200;background:var(--terra);color:#fff;
+  padding:10px 20px;border-radius:0 0 var(--r) var(--r);text-decoration:none;font-weight:600;transition:top .2s}
+.skip:focus{top:0}
+
+/* ============ Nav ============ */
+.nav{position:fixed;inset-inline:0;top:0;z-index:100;transition:background .25s,box-shadow .25s}
+.nav.scrolled{background:var(--paper);box-shadow:0 1px 0 var(--line),0 12px 30px -24px rgba(95,80,55,.35)}
+.nav-in{max-width:1200px;margin:0 auto;height:var(--nav-h);padding-inline:var(--gutter);
+  display:flex;align-items:center;gap:24px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px}
+.brand img{width:32px;height:32px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);opacity:.8;
+  padding-block:6px;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
+.nav-links a:hover{opacity:1}
+.nav-links a.cur{opacity:1;color:var(--terra);border-bottom-color:var(--terra)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;
+  font-weight:700;font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.lang:hover{border-color:var(--terra);color:var(--terra)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+  align-items:center;justify-content:center;background:var(--paper)}
+.burger svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.mmenu{position:absolute;inset-inline:var(--gutter);top:calc(var(--nav-h) + 8px);background:var(--paper);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;z-index:99}
+.mmenu a{display:block;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px}
+.mmenu a:hover{background:var(--cream2)}
+.mmenu a.cur{color:var(--terra)}
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;
+  font-weight:700;font-size:16px;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .2s}
+.btn-p{background:var(--terra);color:#fff;box-shadow:0 14px 28px -14px rgba(178,85,61,.55)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 20px 34px -14px rgba(178,85,61,.6)}
+.btn-o{border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.btn-o:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-3px)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir="rtl"] .btn .arw{transform:scaleX(-1)}
+
+/* ============ Layout ============ */
+main{display:block}
+section{padding-block:96px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{color:var(--terra);font-weight:700;font-size:14px;margin-bottom:12px}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(32px,4.5vw,44px);font-weight:700}
+
+/* ============ Hero ============ */
+.hero{padding-block:0;min-height:100svh;display:flex;align-items:center}
+.hero-in{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter);
+  padding-top:calc(var(--nav-h) + 32px);padding-bottom:64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;width:100%}
+.hero-copy h1{font-size:clamp(48px,7.4vw,112px);font-weight:700;line-height:1.12;margin-bottom:10px}
+.hero-tag{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;color:var(--terra);
+  font-size:clamp(20px,2.4vw,28px);font-weight:600;margin-bottom:20px}
+[dir="ltr"] .hero-tag{font-family:"Plus Jakarta Sans",sans-serif}
+.hero-p{max-width:46ch;color:rgba(66,57,44,.85);margin-bottom:36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* بطاقة البورتريه البديلة */
+.hero-visual{position:relative}
+.board{position:relative;width:min(100%,500px);aspect-ratio:1/1.02;margin-inline:auto;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow)}
+.sheet{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:10px 10px 14px;box-shadow:0 18px 40px -22px rgba(95,80,55,.5)}
+.sheet img{width:100%;border-radius:8px}
+.sheet figcaption{font-size:12px;color:rgba(66,57,44,.65);padding-top:8px;text-align:center}
+.sheet.s1{width:42%;top:5%;inset-inline-start:7%;transform:rotate(-5deg)}
+.sheet.s2{width:44%;bottom:5%;inset-inline-end:7%;transform:rotate(4deg)}
+.sheet.s3{width:56%;top:50%;left:50%;transform:translate(-50%,-52%) rotate(-1.2deg);z-index:2}
+
+.badge{position:absolute;z-index:3;display:flex;flex-direction:column;gap:1px;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 30px -16px rgba(95,80,55,.5);padding:10px 16px;font-size:13px;line-height:1.45;white-space:nowrap}
+.badge .b-l{font-size:12px;font-weight:600;color:rgba(66,57,44,.6)}
+.badge .b-v{font-weight:700}
+.badge .b-v .num{font-weight:700}
+.b1{top:5%;inset-inline-start:-20px}
+.b2{top:-16px;inset-inline-end:14%}
+.b3{top:40%;inset-inline-end:-26px}
+.b4{bottom:32%;inset-inline-start:-26px}
+.b5{bottom:5%;inset-inline-end:-20px}
+.b6{bottom:-16px;inset-inline-start:10%}
+
+/* ============ Stats ============ */
+.stats{padding-block:8px 72px}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  border-block:1px solid var(--line);padding-block:40px}
+.stat{text-align:center}
+.stat-n{display:block;font-family:"El Messiri","Plus Jakarta Sans",sans-serif;
+  font-size:clamp(40px,5vw,72px);font-weight:700;line-height:1.1;color:var(--ink)}
+.stat-l{font-size:14px;font-weight:600;color:rgba(66,57,44,.7)}
+
+/* ============ Marquee ============ */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--paper);padding-block:18px}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-set{display:flex;align-items:center;gap:36px;padding-inline:18px}
+.mq-i{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:.08em;color:rgba(66,57,44,.75);white-space:nowrap}
+.mq-dot{width:5px;height:5px;border-radius:50%;background:var(--terra);opacity:.65;flex:none}
+
+/* ============ Method accordion ============ */
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:20px;padding:24px 4px;text-align:start;
+  transition:color .2s}
+.acc-btn:hover{color:var(--terra)}
+.acc-n{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;color:var(--terra);
+  letter-spacing:.1em;flex:none}
+.acc-t{flex:1;font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-size:clamp(20px,2.4vw,28px);
+  font-weight:600}
+[dir="ltr"] .acc-t{font-family:"Plus Jakarta Sans",sans-serif}
+.acc-ic{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease),background .2s,border-color .2s}
+.acc-ic svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.acc-btn[aria-expanded="true"] .acc-ic{transform:rotate(45deg);background:var(--terra);border-color:var(--terra);color:#fff}
+.acc-panel{padding:0 4px 28px;max-width:62ch}
+.acc-panel p{color:rgba(66,57,44,.85)}
+
+/* ============ Work ============ */
+.w-tools{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;
+  font-size:14px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .35s var(--ease)}
+.chip:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.wcount{font-size:14px;font-weight:600;color:rgba(66,57,44,.75);flex:none}
+.wcount .num{font-weight:700;color:var(--ink)}
+.wgrid{columns:3 300px;column-gap:24px}
+.wcard{position:relative;display:block;width:100%;break-inside:avoid;margin-bottom:24px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .35s var(--ease)}
+.wcard.in{transition:opacity .7s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.wcard.in:hover,.wcard.in:focus-visible{transform:translateY(-6px);box-shadow:var(--shadow)}
+.wcard img{width:100%}
+.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,22,15,.88) 0%,rgba(28,22,15,.32) 30%,rgba(28,22,15,0) 55%)}
+.wmeta{position:absolute;inset-inline:0;bottom:0;padding:18px;display:flex;flex-direction:column;gap:2px;text-align:start}
+.wb{color:#fff;font-weight:700;font-size:17px}
+.wt{color:rgba(255,255,255,.85);font-size:13px;line-height:1.5}
+.wy{position:absolute;inset-inline-end:18px;top:18px;color:#fff;font-size:12px;font-weight:700;
+  background:rgba(28,22,15,.5);border-radius:999px;padding:4px 10px}
+
+/* ============ CV (dark) ============ */
+.cvwrap{padding-block:32px 96px}
+.cv{max-width:1200px;margin-inline:auto;background:var(--forest);color:var(--cream);
+  border-radius:40px;margin-inline:max(26px,calc((100% - 1200px)/2 + 26px));padding:clamp(40px,6vw,88px);
+  box-shadow:var(--shadow)}
+.cv .eyebrow{color:var(--terra2)}
+.cv-head{max-width:640px;margin-bottom:64px}
+.cv-head h2{font-size:clamp(36px,5vw,56px);color:#fff;margin-bottom:8px}
+.cv-role{color:rgba(251,246,236,.75);font-size:17px}
+.cv-head .btn{margin-top:28px}
+.cv-head .btn-p{background:var(--paper);color:var(--ink);box-shadow:none}
+.cv-head .btn-p:hover{color:var(--terra)}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}
+.cv-block{min-width:0}
+.cv-block.wide{grid-column:1/-1}
+.cv-block h3{color:#fff;font-size:22px;font-weight:600;margin-bottom:18px;
+  padding-bottom:12px;border-bottom:1px solid rgba(251,246,236,.14)}
+.cv-block p{color:rgba(251,246,236,.85)}
+.cv-list li{position:relative;padding-inline-start:28px;padding-block:7px;color:rgba(251,246,236,.85)}
+.cv-list li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:8px;height:8px;
+  border-radius:50%;background:var(--terra2)}
+.cv-num li{counter-increment:cvi;padding-inline-start:44px}
+.cv-num li::before{content:counter(cvi,decimal-leading-zero);width:auto;height:auto;top:.35em;
+  inset-inline-start:0;background:none;border-radius:0;color:var(--terra2);
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em}
+.cv-exp-item{padding-block:20px;border-bottom:1px solid rgba(251,246,236,.14)}
+.cv-exp-item:last-child{border-bottom:0}
+.cv-exp-item h4{margin:0 0 4px;font-size:17px;font-weight:700;color:#fff}
+.cv-exp-item .cv-date{font-size:14px;color:var(--terra2);font-weight:600}
+.cv-exp-item p{font-size:15px;margin-top:8px}
+.cv-tools li{display:flex;align-items:baseline;gap:10px;padding-block:7px;color:rgba(251,246,236,.85)}
+.cv-tools .tname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;color:#fff;white-space:nowrap}
+.cv-tools .tnote{font-size:14px;color:rgba(251,246,236,.65)}
+.cv-path li{display:flex;gap:14px;align-items:baseline;padding-block:7px;color:rgba(251,246,236,.85)}
+.cv-path .lp-y{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;color:var(--terra2);flex:none}
+
+/* ============ Contact ============ */
+.contact{text-align:center;padding-block:112px}
+.contact h2{font-size:clamp(36px,5vw,56px);margin-bottom:24px}
+.c-mail{display:inline-block;font-family:"Plus Jakarta Sans",sans-serif;direction:ltr;unicode-bidi:isolate;
+  font-size:clamp(19px,3vw,28px);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;
+  text-underline-offset:8px;text-decoration-color:var(--terra);margin-bottom:32px;transition:color .2s}
+.c-mail:hover{color:var(--terra)}
+
+/* ============ Footer ============ */
+footer{border-top:1px solid var(--line);padding-block:40px 48px}
+.foot-in{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-in img{height:34px;width:auto}
+.f-right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.f-line{font-size:14px;color:rgba(66,57,44,.7)}
+.f-basic{font-size:13px;color:rgba(66,57,44,.7);text-decoration:underline;text-underline-offset:4px}
+.f-basic:hover{color:var(--terra)}
+
+/* ============ Lightbox ============ */
+.lb{border:0;padding:0;background:transparent;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh}
+.lb::backdrop{background:rgba(30,25,18,.92)}
+.lb-in{width:100%;height:100%;display:flex;flex-direction:column;padding:16px}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.85);margin-bottom:12px}
+.lb-count{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
+.lb-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;
+  display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb-x:hover{background:rgba(255,255,255,.22)}
+.lb-x svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.lb-body{flex:1;display:grid;grid-template-columns:1fr 320px;gap:20px;min-height:0}
+.lb-stage{display:flex;align-items:center;justify-content:center;min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.lb-side{background:var(--paper);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;
+  gap:20px;overflow:auto;color:var(--ink)}
+.lb-brandrow{display:flex;align-items:center;gap:14px}
+.lb-plate{flex:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  min-width:96px;display:flex;align-items:center;justify-content:center}
+.lb-plate img{max-height:38px;width:auto}
+.lb-init{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;color:var(--ink)}
+.lb-brandrow h3{font-size:20px}
+.lb-brandrow p{font-size:14px;color:rgba(66,57,44,.75)}
+.lb-meta div{display:flex;justify-content:space-between;gap:12px;padding-block:8px;border-bottom:1px solid var(--line)}
+.lb-meta dt{font-size:14px;color:rgba(66,57,44,.65);font-weight:600}
+.lb-meta dd{font-size:14px;font-weight:700}
+.lb-be{margin-top:auto;justify-content:center;font-size:14px;padding:12px 20px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb-nav:hover{background:rgba(255,255,255,.25)}
+.lb-nav svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lb-prev{inset-inline-start:16px}
+.lb-next{inset-inline-end:16px}
+[dir="rtl"] .lb-prev svg{transform:scaleX(-1)}
+[dir="rtl"] .lb-next svg{transform:scaleX(-1)}
+
+/* ============ Responsive ============ */
+@media (max-width:1024px){
+  .lb-body{grid-template-columns:1fr 280px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-in{grid-template-columns:1fr;gap:56px;padding-bottom:80px}
+  .hero-visual{max-width:480px;margin-inline:auto;width:100%}
+  .stats-in{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .cv{margin-inline:16px;border-radius:28px;padding:40px 24px}
+  .cv-grid{grid-template-columns:1fr;gap:44px}
+  section{padding-block:72px}
+}
+@media (max-width:600px){
+  .board{width:min(100%,360px)}
+  .badge{padding:8px 12px;font-size:12px}
+  .b2,.b3,.b4,.b6{display:none}
+  .b1{top:2%;inset-inline-start:4px}
+  .b5{bottom:2%;inset-inline-end:4px}
+  .w-tools{flex-direction:column;align-items:flex-start}
+  .lb-body{grid-template-columns:1fr;gap:14px;overflow:auto}
+  .lb-stage{min-height:0}
+  .lb-stage img{max-height:52vh}
+  .lb-side{padding:18px}
+  .lb-nav{top:auto;bottom:14px;transform:none}
+  .lb-prev{inset-inline-start:calc(50% - 60px)}
+  .lb-next{inset-inline-end:calc(50% - 60px)}
+  .cvwrap{padding-block:16px 64px}
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .mq-track{animation:none}
+  .reveal,.wcard{opacity:1!important;transform:none!important}
+}
+
+/* ============ Print (A4) ============ */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#000;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;font-size:11pt;line-height:1.55;overflow:visible}
+  .no-print{display:none!important}
+  .cvwrap{padding:0}
+  .cv{background:#fff!important;color:#000!important;border-radius:0;box-shadow:none;margin:0;padding:0;max-width:100%}
+  .cv *,h1,h2,h3,h4{color:#000!important}
+  .cv .eyebrow{color:#000!important}
+  .cv-head{margin-bottom:32px}
+  .cv-head h2{font-size:20pt;font-family:Arial,"IBM Plex Sans Arabic",sans-serif}
+  .cv-grid{display:block;gap:0}
+  .cv-block{margin-bottom:22px;page-break-inside:avoid}
+  .cv-block h3{border-bottom:1px solid #999;font-size:13pt;margin-bottom:10px;padding-bottom:4px;color:#000!important}
+  .cv-list li,.cv-tools li,.cv-path li{color:#000!important;padding-block:3px}
+  .cv-list li::before{background:#000!important}
+  .cv-num li::before,.cv-exp-item .cv-date,.cv-tools .tnote,.cv-path .lp-y{color:#000!important}
+  .cv-exp-item{border-bottom:1px solid #ccc;padding-block:10px;page-break-inside:avoid}
+  .cv-tools .tname{color:#000!important}
+  a{text-decoration:none;color:#000!important}
+}
+</style>
+</head>
+<body>
+<a class="skip no-print" href="#main" data-i="skip" data-ia="skipA">تخطَّ إلى المحتوى</a>
+
+<!-- ======== NAV ======== -->
+<header class="nav no-print" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand" aria-label="M Designer">
+      <img src="assets/brand/m-mark-blue.png" alt="M Designer" width="32" height="32">
+      <span>M Designer</span>
+    </a>
+    <nav class="nav-links" data-ia="navA" aria-label="أقسام الصفحة">
+      <a href="#work" data-i="navWork" data-sec="work">الأعمال</a>
+      <a href="#method" data-i="navMethod" data-sec="method">المنهج</a>
+      <a href="#cv" data-i="navCv" data-sec="cv">السيرة</a>
+      <a href="#contact" data-i="navContact" data-sec="contact">تواصل</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="langBtn" class="lang" data-i="langT" data-ia="langA">EN</button>
+      <button type="button" id="burger" class="burger" aria-expanded="false" aria-controls="mmenu" data-ia="menuA" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mmenu" id="mmenu" data-ia="navA" aria-label="أقسام الصفحة" hidden>
+    <a href="#work" data-i="navWork" data-mlink>الأعمال</a>
+    <a href="#method" data-i="navMethod" data-mlink>المنهج</a>
+    <a href="#cv" data-i="navCv" data-mlink>السيرة</a>
+    <a href="#contact" data-i="navContact" data-mlink>تواصل</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ======== HERO ======== -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i="heroEyebrow">مصمم جرافيك · إعلانات السوشيال ميديا</p>
+        <h1 data-i="heroTitle">مرحبًا، أنا محمد</h1>
+        <p class="hero-tag" data-i="heroTag">تصميم إعلانات توقف التمرير</p>
+        <p class="hero-p" data-i="heroP">مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير.</p>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#work"><span data-i="ctaWork">شاهد الأعمال</span>
+            <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-o" href="#contact"><span data-i="ctaContact">تواصل</span></a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="board">
+          <figure class="sheet s1">
+            <img src="assets/img/almarai-labneh-heart-0-thumb.webp" width="720" height="720" decoding="async" data-w="almarai-labneh-heart" alt="">
+          </figure>
+          <figure class="sheet s2">
+            <img src="assets/img/kinza-cola-splash-0-thumb.webp" width="720" height="720" decoding="async" data-w="kinza-cola-splash" alt="">
+          </figure>
+          <figure class="sheet s3">
+            <img src="assets/img/albaik-love-of-the-years-0-thumb.webp" width="720" height="720" decoding="async" data-w="albaik-love-of-the-years" alt="">
+            <figcaption data-i="boardCap">من سجل الأعمال — 2025</figcaption>
+          </figure>
+          <span class="badge b1"><span class="b-l" data-i="b1l">القاعدة</span><span class="b-v" data-i="b1v">مكة المكرمة</span></span>
+          <span class="badge b2"><span class="b-v"><span class="num">+3</span> <span data-i="b2u">سنوات Photoshop</span></span></span>
+          <span class="badge b3"><span class="b-v"><span class="num" id="bN71">71</span> <span data-i="b3u">تصميمًا مسلَّمًا</span></span></span>
+          <span class="badge b4"><span class="b-v"><span class="num" id="bN39">39</span> <span data-i="b4u">علامة تجارية</span></span></span>
+          <span class="badge b5"><span class="b-l" data-i="b5l">الحالة</span><span class="b-v" data-i="b5v">متاح للعمل</span></span>
+          <span class="badge b6"><span class="b-v"><span class="num">12</span> <span data-i="b6u">مشروعًا على بيهاينس</span></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== STATS ======== -->
+  <section class="stats no-print" data-ia="statsA" aria-label="أرقام سريعة">
+    <div class="wrap stats-in">
+      <div class="stat reveal"><span class="stat-n num" data-count="works">0</span><span class="stat-l" data-i="s1">تصميمًا مسلَّمًا</span></div>
+      <div class="stat reveal"><span class="stat-n num" data-count="brands">0</span><span class="stat-l" data-i="s2">علامة تجارية</span></div>
+      <div class="stat reveal"><span class="stat-n num" data-count="cats">0</span><span class="stat-l" data-i="s3">مجالات</span></div>
+      <div class="stat reveal"><span class="stat-n num" data-count="versions">0</span><span class="stat-l" data-i="s4">نسخة تصميم</span></div>
+    </div>
+  </section>
+
+  <!-- ======== MARQUEE ======== -->
+  <div class="marquee no-print" role="presentation">
+    <div class="mq-track" aria-hidden="true">
+      <div class="mq-set" id="mqSet">
+        <span class="mq-i">Photoshop</span><span class="mq-dot"></span>
+        <span class="mq-i">Illustrator</span><span class="mq-dot"></span>
+        <span class="mq-i">CapCut</span><span class="mq-dot"></span>
+        <span class="mq-i">Nano Banana 2</span><span class="mq-dot"></span>
+        <span class="mq-i">Nano Banana Pro</span><span class="mq-dot"></span>
+        <span class="mq-i">ImageFX</span><span class="mq-dot"></span>
+        <span class="mq-i">Whisk</span><span class="mq-dot"></span>
+        <span class="mq-i">UpScayl</span><span class="mq-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== METHOD ======== -->
+  <section class="no-print" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="mEyebrow">منهج العمل</p>
+        <h2 data-i="mTitle">كيف يُبنى الإعلان</h2>
+        <p class="hero-p" style="margin-top:16px" data-i="mSub">ست قواعد أشتغل بها في كل تصميم.</p>
+      </div>
+      <div class="acc" id="acc"></div>
+    </div>
+  </section>
+
+  <!-- ======== WORK ======== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="wEyebrow">سجل الأعمال</p>
+        <h2 data-i="wTitle">الأعمال</h2>
+        <p class="hero-p" style="margin-top:16px"><span class="num" id="wSubN1">71</span> <span data-i="wSubA">تصميمًا</span> · <span class="num" id="wSubN2">9</span> <span data-i="wSubB">مجالات</span> · <span class="num" id="wSubN3">83</span> <span data-i="wSubC">نسخة</span></p>
+      </div>
+      <div class="w-tools">
+        <div class="filters" id="filters" role="group" data-ia="filtersA" aria-label="تصفية حسب المجال"></div>
+        <p class="wcount" aria-live="polite"><span class="num" id="wcountN">71</span> <span id="wcountTxt">من 71</span></p>
+      </div>
+      <div class="wgrid" id="wgrid"></div>
+    </div>
+  </section>
+
+  <!-- ======== CV (dark) ======== -->
+  <section class="cvwrap" id="cv">
+    <div class="cv">
+      <header class="cv-head">
+        <p class="eyebrow" data-i="cvEyebrow">السيرة الذاتية</p>
+        <h2 data-i="cvName">محمد المصري</h2>
+        <p class="cv-role" data-i="cvRole">مصمم جرافيك — إعلانات السوشيال ميديا · مكة المكرمة، السعودية</p>
+        <button type="button" id="printBtn" class="btn btn-p no-print" data-i="printBtn" data-ia="printA">نسخة قابلة للطباعة</button>
+      </header>
+      <div class="cv-grid">
+        <div class="cv-block wide">
+          <h3 data-i="cvAbout">نبذة</h3>
+          <p data-i="bio"></p>
+        </div>
+        <div class="cv-block">
+          <h3 data-i="cvMethod">منهج العمل</h3>
+          <ol class="cv-list cv-num" id="cvMethodList"></ol>
+        </div>
+        <div class="cv-block">
+          <h3 data-i="cvSkills">المهارات الأساسية</h3>
+          <ul class="cv-list" id="cvSkillList"></ul>
+        </div>
+        <div class="cv-block wide">
+          <h3 data-i="cvExp">الخبرة</h3>
+          <div id="cvExpList"></div>
+        </div>
+        <div class="cv-block">
+          <h3 data-i="cvTools">الأدوات</h3>
+          <ul class="cv-tools" id="cvToolList"></ul>
+        </div>
+        <div class="cv-block">
+          <h3 id="cvPathTitle"></h3>
+          <ol class="cv-path" id="cvPathList"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CONTACT ======== -->
+  <section class="contact no-print" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-i="cEyebrow">لنعمل معًا</p>
+      <h2 data-i="cTitle">تواصل معي</h2>
+      <p style="margin-bottom:28px"><a class="c-mail" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a></p>
+      <a class="btn btn-o" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" data-ia="beA" aria-label="حساب بيهاينس">
+        <span data-i="cBe">بيهاينس</span>
+        <svg class="arw" viewBox="0 0 24 24" aria-hidden="true" style="transform:none"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ======== FOOTER ======== -->
+<footer class="no-print">
+  <div class="foot-in">
+    <img src="assets/brand/m-lockup-ink.png" alt="M Designer" width="120" height="34">
+    <div class="f-right">
+      <p class="f-line" id="fLine"></p>
+      <a class="f-basic" href="index.html" data-i="fBasic" data-ia="fBasicA">النسخة الأساسية</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ======== LIGHTBOX ======== -->
+<dialog id="lb" class="lb" data-ia="lbA" aria-label="تفاصيل العمل">
+  <div class="lb-in">
+    <div class="lb-bar">
+      <span class="lb-count num" id="lbCount" aria-live="polite">1 / 1</span>
+      <button type="button" class="lb-x" id="lbClose" data-ia="lbCloseA" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-body">
+      <div class="lb-stage" id="lbStage"></div>
+      <aside class="lb-side">
+        <div class="lb-brandrow">
+          <span class="lb-plate" id="lbPlate"></span>
+          <div><h3 id="lbBrand"></h3><p id="lbTag"></p></div>
+        </div>
+        <dl class="lb-meta">
+          <div><dt data-i="lbField">المجال</dt><dd id="lbCat"></dd></div>
+          <div><dt data-i="lbYear">السنة</dt><dd class="num" id="lbYear"></dd></div>
+          <div><dt data-i="lbSize">المقاس الأصلي</dt><dd class="num" id="lbSize"></dd></div>
+        </dl>
+        <a id="lbBehance" class="btn btn-o lb-be" target="_blank" rel="noopener" data-i="lbBehance">مشاهدة على بيهاينس</a>
+      </aside>
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" data-ia="lbPrevA" aria-label="السابق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" data-ia="lbNextA" aria-label="التالي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.MD_DATA, BR = window.MD_BRANDS || {};
+var META = D.meta;
+var TOTAL = META.totalWorks, CATS = Object.keys(D.cats);
+
+/* ---------- i18n ---------- */
+var T = {
+ar:{
+ skip:"تخطَّ إلى المحتوى", skipA:"تخطَّ إلى المحتوى الرئيسي",
+ navA:"أقسام الصفحة", navWork:"الأعمال", navMethod:"المنهج", navCv:"السيرة", navContact:"تواصل",
+ menuA:"القائمة", langA:"التبديل إلى الإنجليزية", langT:"EN",
+ title:"محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير",
+ heroEyebrow:"مصمم جرافيك · إعلانات السوشيال ميديا", heroTitle:"مرحبًا، أنا محمد",
+ heroTag:"تصميم إعلانات توقف التمرير",
+ heroP:"مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير.",
+ ctaWork:"شاهد الأعمال", ctaContact:"تواصل",
+ boardCap:"من سجل الأعمال — 2025",
+ b1l:"القاعدة", b1v:"مكة المكرمة", b2u:"سنوات Photoshop", b3u:"تصميمًا مسلَّمًا",
+ b4u:"علامة تجارية", b5l:"الحالة", b5v:"متاح للعمل", b6u:"مشروعًا على بيهاينس",
+ statsA:"أرقام سريعة", s1:"تصميمًا مسلَّمًا", s2:"علامة تجارية", s3:"مجالات", s4:"نسخة تصميم",
+ mEyebrow:"منهج العمل", mTitle:"كيف يُبنى الإعلان", mSub:"ست قواعد أشتغل بها في كل تصميم.",
+ m:[
+  ["الجملة أولًا","العنوان العربي يُقرأ في ثانية واحدة؛ الصياغة تُبنى قبل أي شكل، لأن الإعلان الذي لا يُقرأ لا يوقف التمرير."],
+  ["المنتج بطل","عنصر واحد مسيطر على الكادر — المنتج — وكل ما حوله يخدمه ولا ينافسه."],
+  ["لون العلامة يقود الخلفية","الخلفية تُبنى من لون العلامة نفسه حتى يُحفَظ الإعلان بعلامته لا بأسلوبي."],
+  ["إضاءة وظل حقيقيان","الدمج يُنجَز بإضاءة وظل متسقين مع مصدر واحد، حتى يبدو المنتج موجودًا فعلًا داخل الكادر."],
+  ["تايبوغرافي عربي بلا تمييز حروف","بلا تباعد أحرف ولا تمديد يفصل الحروف المتصلة؛ العربية تُصمَّم كما تُكتب، ووزن الخط يُرفع درجة لأن العربي أرقّ بصريًا."],
+  ["تسليم الحملة كاملة","كل حملة تُسلَّم بكل مقاساتها: مربع 1:1 · طولي 4:5 · عرضي 16:9 — جاهزة للنشر فورًا."]
+ ],
+ wEyebrow:"سجل الأعمال", wTitle:"الأعمال", wSubA:"تصميمًا", wSubB:"مجالات", wSubC:"نسخة",
+ filtersA:"تصفية حسب المجال", fAll:"الكل", ofTxt:"من",
+ altPre:"إعلان", of:"من",
+ lbA:"تفاصيل العمل", lbCloseA:"إغلاق", lbPrevA:"السابق", lbNextA:"التالي",
+ lbField:"المجال", lbYear:"السنة", lbSize:"المقاس الأصلي", lbBehance:"مشاهدة على بيهاينس",
+ cvEyebrow:"السيرة الذاتية", cvName:"محمد المصري",
+ cvRole:"مصمم جرافيك — إعلانات السوشيال ميديا · مكة المكرمة، السعودية",
+ printBtn:"نسخة قابلة للطباعة", printA:"طباعة السيرة على ورق A4",
+ cvAbout:"نبذة", cvMethod:"منهج العمل", cvSkills:"المهارات الأساسية", cvExp:"الخبرة", cvTools:"الأدوات",
+ cvPath:"مسار التعلّم 2021 — 2026",
+ bio:"مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير. أبني الإعلان من الجملة أولًا — صياغة عربية تُقرأ في ثانية واحدة — ثم منتج يبدو شهيًا داخل الكادر، ثم تكوين يحمّل الفكرة كاملة دون زحمة. ثلاث سنوات على Photoshop، وسنتان على Illustrator، ومونتاج إعلاني على CapCut، وسنتان على إنتاج الصور بالذكاء الاصطناعي (نماذج جوجل) مع معالجة يدوية لكل ناتج.",
+ sk:["تصميم إعلانات السوشيال","التايبوغرافي العربي","تكوين ودمج المنتجات والقصّ الدقيق","الهوية وأنظمة السوشيال","مونتاج الفيديو الإعلاني (CapCut)","إنتاج الصور بالذكاء الاصطناعي مع معالجة يدوية"],
+ exp:[
+  ["مصمم جرافيك مستقل — إعلانات السوشيال ميديا","2022 — حتى الآن","إنتاج تصاميم إعلانية بالعربي لعلامات في المطاعم والأغذية والمشروبات والسلع الاستهلاكية والتجزئة والسياحة، وتسليم كل حملة بكل المقاسات."],
+  ["أنظمة هوية ومحتوى — مشروع شخصي","2021 — 2024","هوية بصرية كاملة وإطار محتوى موحّد، أسّست الدقة في التسليم المتكرر."],
+  ["النشر المهني على بيهاينس","فبراير 2025 — حتى الآن","معرض أعمال منسّق، مشروع لكل حملة، أكثر من 60 إعلانًا منشورًا لعلامات سعودية، و12 مشروعًا موثّقًا."]
+ ],
+ tools:[["Photoshop","+3 سنوات"],["Illustrator","+سنتان"],["CapCut","+سنتان"],
+        ["Nano Banana 2 و Nano Banana Pro","(نماذج جوجل)"],["ImageFX",""],["Whisk AI",""],["UpScayl","+ معالجة يدوية"]],
+ path:[["2021","البداية — أساسيات فوتوشوب"],["2022","فوتوشوب بعمق وأول هوية + بداية إليستريتور"],
+       ["2023","أنظمة محتوى وسوشيال بالعربي"],["2024","احتراف إليستريتور + مونتاج كاب كات"],
+       ["2025","إعلانات العلامات السعودية والنشر على بيهاينس"],["2026","الذكاء الاصطناعي التوليدي — واليوم"]],
+ cEyebrow:"لنعمل معًا", cTitle:"تواصل معي", cBe:"بيهاينس", beA:"حساب بيهاينس",
+ fLine:"محمد المصري — مصمم جرافيك، مكة المكرمة", fBasic:"النسخة الأساسية", fBasicA:"النسخة الأساسية للموقع"
+},
+en:{
+ skip:"Skip to content", skipA:"Skip to main content",
+ navA:"Page sections", navWork:"Work", navMethod:"Method", navCv:"CV", navContact:"Contact",
+ menuA:"Menu", langA:"Switch to Arabic", langT:"عربي",
+ title:"Muhammad Al-Masri — Graphic Designer | Ads that stop the scroll",
+ heroEyebrow:"Graphic designer · Social media ads", heroTitle:"Hi, I'm Muhammad",
+ heroTag:"Ads that stop the scroll",
+ heroP:"A graphic designer in Mecca, Saudi Arabia — my core work is Arabic social advertising: a post that stops the finger mid-scroll.",
+ ctaWork:"See the work", ctaContact:"Contact",
+ boardCap:"From the work archive — 2025",
+ b1l:"Based in", b1v:"Mecca, Saudi Arabia", b2u:"years of Photoshop", b3u:"delivered designs",
+ b4u:"brands", b5l:"Status", b5v:"Available for work", b6u:"projects on Behance",
+ statsA:"Quick numbers", s1:"Delivered designs", s2:"Brands", s3:"Fields", s4:"Design versions",
+ mEyebrow:"Method", mTitle:"How the ad is built", mSub:"Six rules I work by in every design.",
+ m:[
+  ["The sentence first","The Arabic headline reads in one second; the copy is written before any shape, because an ad that can't be read can't stop the scroll."],
+  ["The product is the hero","One element owns the frame — the product — and everything around it serves it and never competes."],
+  ["The brand color leads the background","Backgrounds are built from the brand's own color, so the ad is remembered as theirs, not mine."],
+  ["Real light, real shadow","Compositing follows consistent light and shadow from a single source, so the product actually sits inside the frame."],
+  ["Arabic typography with no broken letterforms","No letter-spacing or stretching that breaks connected letterforms; Arabic is designed the way it's written, with one weight step up because Arabic renders lighter."],
+  ["Full campaign delivery","Every campaign ships in every format: square 1:1 · portrait 4:5 · landscape 16:9 — ready to publish immediately."]
+ ],
+ wEyebrow:"Work archive", wTitle:"The work", wSubA:"designs", wSubB:"fields", wSubC:"versions",
+ filtersA:"Filter by field", fAll:"All", ofTxt:"of",
+ altPre:"Ad for", of:"of",
+ lbA:"Work details", lbCloseA:"Close", lbPrevA:"Previous", lbNextA:"Next",
+ lbField:"Field", lbYear:"Year", lbSize:"Original size", lbBehance:"View on Behance",
+ cvEyebrow:"Curriculum vitae", cvName:"Muhammad Al-Masri",
+ cvRole:"Graphic designer — social media ads · Mecca, Saudi Arabia",
+ printBtn:"Printable version", printA:"Print the CV on A4",
+ cvAbout:"About", cvMethod:"Method of work", cvSkills:"Core skills", cvExp:"Experience", cvTools:"Tools",
+ cvPath:"Learning path 2021 — 2026",
+ bio:"Muhammad Al-Masri, a graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising. The ad is built from the sentence first — Arabic copy that reads in one second — then an appetising product inside the frame, then a composition that carries the idea. Three years of Photoshop, two of Illustrator, ad editing in CapCut, and two years of generative imagery with hand finishing on every output.",
+ sk:["Social media ad design","Arabic typography","Composition, product compositing & precise cutouts","Brand identity & social systems","Ad video editing (CapCut)","Generative imagery with hand finishing"],
+ exp:[
+  ["Freelance graphic designer — social media ads","2022 — present","Producing Arabic ad designs for brands across restaurants, food & beverage, consumer goods, retail and tourism — every campaign delivered in every format."],
+  ["Identity & content systems — personal project","2021 — 2024","Complete visual identities and a unified content framework — the foundation of repeatable, precise delivery."],
+  ["Professional publishing on Behance","Feb 2025 — present","A curated portfolio: one project per campaign, 60+ published ads for Saudi brands, and 12 documented projects."]
+ ],
+ tools:[["Photoshop","3+ years"],["Illustrator","2+ years"],["CapCut","2+ years"],
+        ["Nano Banana 2 & Nano Banana Pro","(Google models)"],["ImageFX",""],["Whisk AI",""],["UpScayl","+ hand finishing"]],
+ path:[["2021","Start — Photoshop basics"],["2022","Deeper Photoshop & first identity — Illustrator begins"],
+       ["2023","Arabic content & social systems"],["2024","Illustrator mastery & CapCut editing"],
+       ["2025","Saudi brand ads & Behance publishing"],["2026","Generative AI — and today"]],
+ cEyebrow:"Let's work together", cTitle:"Get in touch", cBe:"Behance", beA:"Behance profile",
+ fLine:"Muhammad Al-Masri — graphic designer, Mecca", fBasic:"Basic version", fBasicA:"The basic version of the site"
+}};
+var lang = "ar";
+try{ lang = localStorage.getItem("mdv3-lang") === "en" ? "en" : "ar"; }catch(e){}
+var t = function(k){ return T[lang][k]; };
+var dict = T[lang];
+
+/* ---------- helpers ---------- */
+function $(s,c){ return (c||document).querySelector(s); }
+function $$(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+function logoSrc(be){
+  var x = BR[be]; if(!x) return null;
+  return "assets/brands/" + (x.light ? x.light : x.file);
+}
+function workById(id){
+  for(var i=0;i<D.works.length;i++) if(D.works[i].id===id) return D.works[i];
+  return null;
+}
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(RM) document.documentElement.classList.add("rm");
+
+/* ---------- static text binding ---------- */
+function bindStatic(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.title = t("title");
+  $$("[data-i]").forEach(function(el){
+    var k = el.getAttribute("data-i");
+    if(k==="langT") return; // handled separately
+    if(T[lang][k]!==undefined) el.textContent = T[lang][k];
+  });
+  $$("[data-ia]").forEach(function(el){
+    var k = el.getAttribute("data-ia");
+    if(T[lang][k]!==undefined) el.setAttribute("aria-label", T[lang][k]);
+  });
+  $("#langBtn").textContent = t("langT");
+  $("#langBtn").setAttribute("aria-label", t("langA"));
+  // hero sheets alt
+  $$(".sheet img[data-w]").forEach(function(img){
+    var w = workById(img.getAttribute("data-w"));
+    if(w) img.alt = t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang];
+  });
+  // footer line with year from meta
+  var y = String(META.published||"2026").slice(0,4);
+  $("#fLine").innerHTML = '<span class="num">© '+esc(y)+'</span> '+esc(t("fLine"));
+  $("#wcountTxt").textContent = t("ofTxt")+" "+TOTAL;
+  $("#cvPathTitle").textContent = t("cvPath");
+}
+
+/* ---------- numbers ---------- */
+function fillStaticNumbers(){
+  $("#bN71").textContent = TOTAL;
+  $("#bN39").textContent = META.brands;
+  $("#wSubN1").textContent = TOTAL;
+  $("#wSubN2").textContent = CATS.length;
+  $("#wSubN3").textContent = META.versions;
+}
+
+/* ---------- marquee: duplicate set ---------- */
+(function(){
+  var track = $(".mq-track"), set = $("#mqSet");
+  var clone = set.cloneNode(true);
+  clone.removeAttribute("id");
+  track.appendChild(clone);
+})();
+
+/* ---------- counters ---------- */
+function initCounters(){
+  var vals = {works:TOTAL, brands:META.brands, cats:CATS.length, versions:META.versions};
+  var els = $$("[data-count]");
+  function run(el){
+    var target = vals[el.getAttribute("data-count")] || 0;
+    if(RM){ el.textContent = target; return; }
+    var t0 = null, dur = 2000;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts-t0)/dur, 1);
+      var e = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(target*e);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if(!("IntersectionObserver" in window) || RM){ els.forEach(run); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ run(en.target); io.unobserve(en.target); }
+    });
+  }, {threshold:.4});
+  els.forEach(function(el){ io.observe(el); });
+}
+
+/* ---------- reveal ---------- */
+var revealIO = null;
+function initReveal(){
+  if(RM || !("IntersectionObserver" in window)){
+    $$(".reveal, .wcard").forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en, i){
+      if(en.isIntersecting){
+        var el = en.target;
+        el.style.transitionDelay = ((i%4)*60)+"ms";
+        el.classList.add("in");
+        revealIO.unobserve(el);
+        el.addEventListener("transitionend", function h(){
+          el.style.transitionDelay = "";
+          el.removeEventListener("transitionend", h);
+        });
+      }
+    });
+  }, {threshold:.14, rootMargin:"0px 0px -8%"});
+  $$(".reveal").forEach(function(el){ revealIO.observe(el); });
+}
+function observeCards(cards){
+  if(!revealIO || RM){ cards.forEach(function(c){ c.classList.add("in"); }); return; }
+  cards.forEach(function(c){ revealIO.observe(c); });
+}
+
+/* ---------- nav: scrolled + active section ---------- */
+(function(){
+  var nav = $("#nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY>20); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  var links = $$(".nav-links a, .mmenu a");
+  if("IntersectionObserver" in window){
+    var secIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.classList.toggle("cur", a.getAttribute("data-sec")===en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-35% 0px -55%"});
+    ["work","method","cv","contact"].forEach(function(id){
+      var s = document.getElementById(id); if(s) secIO.observe(s);
+    });
+  }
+})();
+
+/* ---------- mobile menu ---------- */
+(function(){
+  var btn = $("#burger"), menu = $("#mmenu"), open = false;
+  function set(o){
+    open = o;
+    menu.hidden = !o;
+    btn.setAttribute("aria-expanded", String(o));
+    $("#nav").classList.toggle("scrolled", o || window.scrollY>20);
+  }
+  btn.addEventListener("click", function(){
+    set(!open);
+    if(open){ var f = $("a", menu); if(f) f.focus(); }
+  });
+  $$("a", menu).forEach(function(a){
+    a.addEventListener("click", function(){ set(false); btn.focus(); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && open){ set(false); btn.focus(); }
+  });
+  document.addEventListener("click", function(e){
+    if(open && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
+})();
+
+/* ---------- accordion ---------- */
+function buildAccordion(){
+  var acc = $("#acc"), html = "";
+  T[lang].m.forEach(function(item, i){
+    var n = String(i+1).padStart(2,"0");
+    html += '<div class="acc-item">'
+      +'<h3 style="margin:0"><button type="button" class="acc-btn" id="acb'+i+'" aria-expanded="false" aria-controls="acp'+i+'">'
+      +'<span class="acc-n num">'+n+'</span><span class="acc-t">'+esc(item[0])+'</span>'
+      +'<span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>'
+      +'</button></h3>'
+      +'<div class="acc-panel" id="acp'+i+'" role="region" aria-labelledby="acb'+i+'" hidden><p>'+esc(item[1])+'</p></div>'
+      +'</div>';
+  });
+  acc.innerHTML = html;
+  var btns = $$(".acc-btn", acc);
+  function toggle(i){
+    btns.forEach(function(b, j){
+      var openi = (j===i) ? !btns[j].__open : false;
+      // single-open behavior
+    });
+  }
+  btns.forEach(function(b, i){
+    b.addEventListener("click", function(){
+      var wasOpen = b.getAttribute("aria-expanded")==="true";
+      btns.forEach(function(x, j){
+        x.setAttribute("aria-expanded","false");
+        document.getElementById("acp"+j).hidden = true;
+      });
+      if(!wasOpen){
+        b.setAttribute("aria-expanded","true");
+        document.getElementById("acp"+i).hidden = false;
+      }
+    });
+  });
+  // roving focus with arrow keys
+  acc.addEventListener("keydown", function(e){
+    if(e.key!=="ArrowDown" && e.key!=="ArrowUp") return;
+    var idx = btns.indexOf(document.activeElement);
+    if(idx<0) return;
+    e.preventDefault();
+    var next = e.key==="ArrowDown" ? (idx+1)%btns.length : (idx-1+btns.length)%btns.length;
+    btns[next].focus();
+  });
+  // open first by default
+  btns[0].setAttribute("aria-expanded","true");
+  document.getElementById("acp0").hidden = false;
+}
+
+/* ---------- work grid + filters ---------- */
+var wcards = [];      // rendered card elements, index = work index
+var curCat = "all";
+var flat = [];        // flattened visible images for lightbox
+var cardFlat = [];    // first flat index per card
+
+function cardAlt(w){ return t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang]; }
+
+function buildGrid(){
+  var grid = $("#wgrid");
+  grid.innerHTML = "";
+  wcards = []; cardFlat = [];
+  var html = "";
+  D.works.forEach(function(w, i){
+    var im = w.imgs[0];
+    html += '<button type="button" class="wcard" data-wi="'+i+'">'
+      +'<img src="assets/img/'+esc(im.stem)+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" loading="lazy" decoding="async" alt="'+esc(cardAlt(w))+'">'
+      +'<span class="scrim" aria-hidden="true"></span>'
+      +'<span class="wy num">'+esc(w.year)+'</span>'
+      +'<span class="wmeta"><span class="wb">'+esc(w.brand[lang])+'</span><span class="wt">'+esc(w.tag[lang])+'</span></span>'
+      +'</button>';
+  });
+  grid.innerHTML = html;
+  wcards = $$(".wcard", grid);
+  wcards.forEach(function(c){ c.addEventListener("click", onCardClick); });
+  applyFilter(true);
+}
+
+function buildFilters(){
+  var box = $("#filters");
+  box.innerHTML = "";
+  var mk = function(key, label){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.setAttribute("data-cat", key);
+    b.setAttribute("aria-pressed", key===curCat ? "true" : "false");
+    b.addEventListener("click", function(){
+      curCat = key;
+      $$(".chip", box).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+      applyFilter(false);
+    });
+    box.appendChild(b);
+  };
+  mk("all", t("fAll"));
+  CATS.forEach(function(k){ mk(k, D.cats[k][lang]); });
+}
+
+function applyFilter(initial){
+  var visible = [];
+  wcards.forEach(function(c){
+    var w = D.works[+c.getAttribute("data-wi")];
+    var show = curCat==="all" || w.cat===curCat;
+    c.hidden = !show;
+    if(show) visible.push(c);
+  });
+  // flattened image list of visible works
+  flat = []; cardFlat = [];
+  D.works.forEach(function(w, i){
+    var c = wcards[i];
+    if(c.hidden) return;
+    cardFlat[i] = flat.length;
+    w.imgs.forEach(function(im){ flat.push({w:w, im:im}); });
+  });
+  var n = visible.length;
+  $("#wcountN").textContent = n;
+  $("#wcountTxt").textContent = t("ofTxt")+" "+TOTAL;
+  if(!initial) observeCards(visible);
+}
+
+function onCardClick(e){
+  var c = e.currentTarget;
+  var wi = +c.getAttribute("data-wi");
+  openLb(cardFlat[wi], c);
+}
+
+/* ---------- lightbox ---------- */
+var lb = $("#lb"), lbFlatIdx = 0, opener = null;
+function lbImgEl(){
+  var img = document.getElementById("lbImg");
+  if (!img) {
+    img = document.createElement("img");
+    img.id = "lbImg";
+    $("#lbStage").appendChild(img);
+  }
+  return img;
+}
+
+function initials(name){
+  var parts = String(name).trim().split(/\s+/);
+  var s = parts.map(function(p){ return p.charAt(0); }).join("");
+  return s.slice(0,2).toUpperCase();
+}
+function showFlat(i){
+  if(!flat.length) return;
+  lbFlatIdx = (i + flat.length) % flat.length;
+  var it = flat[lbFlatIdx], w = it.w, im = it.im;
+  var lbImg = lbImgEl();
+  lbImg.src = "assets/img/"+im.stem+".webp";
+  lbImg.width = im.fw; lbImg.height = im.fh;
+  lbImg.alt = t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang];
+  $("#lbCount").textContent = (lbFlatIdx+1)+" / "+flat.length;
+  $("#lbBrand").textContent = w.brand[lang];
+  $("#lbTag").textContent = w.tag[lang];
+  $("#lbCat").textContent = D.cats[w.cat][lang];
+  $("#lbYear").textContent = w.year;
+  $("#lbSize").textContent = im.orig;
+  var plate = $("#lbPlate"), src = logoSrc(w.brand.en);
+  plate.innerHTML = src
+    ? '<img src="'+esc(src)+'" alt="'+esc(w.brand[lang])+'" width="96" height="43">'
+    : '<span class="lb-init">'+esc(initials(w.brand.en))+'</span>';
+  var be = $("#lbBehance");
+  if(w.behance){ be.href = w.behance; be.hidden = false; }
+  else { be.hidden = true; }
+}
+function openLb(i, from){
+  opener = from || null;
+  showFlat(i);
+  document.documentElement.classList.add("lock");
+  lb.showModal();
+}
+function closeLb(){
+  lb.close();
+}
+lb.addEventListener("close", function(){
+  document.documentElement.classList.remove("lock");
+  if(opener){ opener.focus(); opener = null; }
+});
+$("#lbClose").addEventListener("click", closeLb);
+$("#lbPrev").addEventListener("click", function(){ showFlat(lbFlatIdx-1); });
+$("#lbNext").addEventListener("click", function(){ showFlat(lbFlatIdx+1); });
+lb.addEventListener("keydown", function(e){
+  if(e.key==="ArrowRight" || e.key==="ArrowLeft"){
+    var rtl = document.documentElement.dir==="rtl";
+    var fwd = rtl ? e.key==="ArrowLeft" : e.key==="ArrowRight";
+    e.preventDefault();
+    showFlat(lbFlatIdx + (fwd?1:-1));
+  }
+});
+/* touch swipe on stage */
+(function(){
+  var sx=0, sy=0, on=false;
+  lb.addEventListener("touchstart", function(e){
+    if(e.touches.length!==1) return;
+    on=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY;
+  }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if(!on) return; on=false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
+      var rtl = document.documentElement.dir==="rtl";
+      var fwd = rtl ? dx>0 : dx<0;
+      showFlat(lbFlatIdx + (fwd?1:-1));
+    }
+  }, {passive:true});
+})();
+
+/* ---------- CV blocks ---------- */
+function buildCv(){
+  $("#cvMethodList").innerHTML = T[lang].m.map(function(m){
+    return "<li>"+esc(m[0])+"</li>";
+  }).join("");
+  $("#cvSkillList").innerHTML = T[lang].sk.map(function(s){
+    return "<li>"+esc(s)+"</li>";
+  }).join("");
+  $("#cvExpList").innerHTML = T[lang].exp.map(function(x){
+    return '<div class="cv-exp-item"><h4>'+esc(x[0])+'</h4><p class="cv-date">'+esc(x[1])+'</p><p>'+esc(x[2])+'</p></div>';
+  }).join("");
+  $("#cvToolList").innerHTML = T[lang].tools.map(function(x){
+    return "<li><span class='tname' dir='auto'>"+esc(x[0])+"</span>"+(x[1]?"<span class='tnote'>"+esc(x[1])+"</span>":"")+"</li>";
+  }).join("");
+  $("#cvPathList").innerHTML = T[lang].path.map(function(p){
+    return '<li><span class="lp-y num">'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';
+  }).join("");
+}
+
+/* ---------- language toggle ---------- */
+function applyLang(){
+  dict = T[lang];
+  bindStatic();
+  buildFilters();
+  buildGrid();
+  buildAccordion();
+  buildCv();
+  if(lb.open || lbImg.getAttribute("src")) showFlat(lbFlatIdx); // keep lightbox content in the active language
+  try{ localStorage.setItem("mdv3-lang", lang); }catch(e){}
+}
+$("#langBtn").addEventListener("click", function(){
+  lang = lang==="ar" ? "en" : "ar";
+  applyLang();
+});
+
+/* ---------- print ---------- */
+$("#printBtn").addEventListener("click", function(){ window.print(); });
+
+/* ---------- init ---------- */
+fillStaticNumbers();
+bindStatic();
+buildFilters();
+initReveal();
+buildGrid();
+buildAccordion();
+buildCv();
+initCounters();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير</title>
+<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة متخصص في إعلانات السوشيال ميديا بالعربي — 71 تصميمًا لـ 39 علامة.">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0D0D0B; --ink-2:#090907; --ink-3:#12110D;
+  --paper:#FFF6E9; --paper-2:#F6EAD8; --paper-line:#E4D5BE;
+  --lead:#FFD633; --pink:#FF77BD;
+  --tx:var(--paper); --tx-dim:rgba(255,246,233,.68); --tx-faint:rgba(255,246,233,.42);
+  --line:rgba(255,246,233,.10); --line-strong:rgba(255,246,233,.24);
+  --shadow-card:0 30px 60px -20px rgba(18,13,3,.55), 0 10px 24px -12px rgba(18,13,3,.4);
+  --radius:14px;
+  --gutter:clamp(20px,4.5vw,72px);
+  --nav-h:68px;
+  --f-display:'Alexandria',sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Bricolage Grotesque',sans-serif;
+  --f-latin:'Bricolage Grotesque',sans-serif;
+  --f-mono:'IBM Plex Mono',monospace;
+  --eo:cubic-bezier(.16,1,.3,1);
+  --es:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+html.locked{overflow:hidden}
+body{
+  margin:0;background:var(--ink);color:var(--tx);
+  font-family:var(--f-body);font-size:16px;line-height:1.75;font-weight:500;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+html[dir="ltr"] body{font-family:var(--f-latin);font-weight:400;letter-spacing:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+::selection{background:var(--lead);color:#141008}
+:focus-visible{outline:2px solid var(--lead);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:800;line-height:1.25;margin:0;letter-spacing:normal}
+html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] h4{font-family:var(--f-latin);font-weight:800}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tx-faint);font-weight:500}
+/* Arabic never takes letter-spacing — Latin labels keep it via explicit dir */
+html[dir="rtl"] .mono:not([dir]){letter-spacing:normal !important}
+.num{direction:ltr;unicode-bidi:isolate;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+/* bilingual visibility — single-attr elements hide; dual-attr elements swap text via JS */
+html[dir="rtl"] [data-en]:not([data-ar]){display:none !important}
+html[dir="ltr"] [data-ar]:not([data-en]){display:none !important}
+
+/* skip link */
+.skip{position:fixed;top:-60px;inset-inline-start:16px;z-index:200;background:var(--lead);color:#141008;
+  padding:10px 18px;border-radius:8px;font-weight:700;transition:top .3s var(--eo)}
+.skip:focus{top:12px}
+
+/* ============ NAV ============ */
+.nav{position:fixed;inset-inline:0;top:0;z-index:100;height:var(--nav-h);
+  display:flex;align-items:center;gap:24px;padding-inline:var(--gutter);
+  background:var(--ink);border-bottom:1px solid transparent;transition:border-color .4s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{height:26px;width:auto}
+.nav-logo b{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.22em;font-weight:500;color:var(--tx-dim)}
+.nav-links{display:flex;gap:4px;margin-inline-start:auto}
+.nav-links a{position:relative;text-decoration:none;color:var(--tx-dim);font-size:.92rem;font-weight:600;
+  padding:8px 14px;border-radius:8px;transition:color .25s,transform .25s var(--eo)}
+.nav-links a::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;background:var(--lead);
+  transform:scaleX(0);transform-origin:center;transition:transform .3s var(--eo);border-radius:2px}
+.nav-links a:hover{color:var(--tx)}
+.nav-links a.active{color:var(--tx)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-lang{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--tx-dim);
+  border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;transition:.25s}
+.nav-lang:hover{color:var(--ink);background:var(--lead);border-color:var(--lead)}
+.burger{display:none;width:44px;height:44px;position:relative;margin-inline-start:8px}
+.burger span{position:absolute;inset-inline:8px;height:2px;background:var(--tx);border-radius:2px;
+  transition:transform .35s var(--eo),opacity .25s}
+.burger span:nth-child(1){top:17px}
+.burger span:nth-child(2){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+/* mobile menu */
+.menu{position:fixed;inset:0;z-index:90;background:var(--ink-2);display:none;
+  flex-direction:column;justify-content:center;padding:96px var(--gutter) 48px}
+.menu.open{display:flex}
+.menu a{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,9vw,3rem);text-decoration:none;
+  color:var(--tx);padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:16px;
+  transition:color .25s,transform .3s var(--eo)}
+.menu a:hover{color:var(--lead);transform:translateX(-8px)}
+html[dir="ltr"] .menu a:hover{transform:translateX(8px)}
+.menu a .mono{min-width:36px}
+.menu-foot{margin-top:32px;display:flex;flex-direction:column;gap:6px}
+
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:calc(var(--nav-h) + 48px) var(--gutter) 48px;position:relative;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:auto;padding-top:12px}
+.hero h1{font-size:clamp(2.75rem,12vw,13vw);font-weight:900;line-height:1.12;letter-spacing:normal;
+  margin:24px 0 28px;color:var(--tx)}
+.hero h1 .hl{color:var(--lead)}
+.hero h1.wrap{white-space:normal;text-wrap:balance}
+.hero-sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--tx-dim);font-size:1.05rem;font-weight:600}
+.hero-sub .dot{width:5px;height:5px;border-radius:50%;background:var(--lead);flex:none}
+.hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.btn-mail{display:inline-flex;align-items:center;gap:12px;background:var(--paper);color:#141008;
+  text-decoration:none;font-weight:700;font-size:1rem;padding:16px 28px;border-radius:999px;
+  transition:transform .3s var(--es),box-shadow .3s}
+.btn-mail:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.btn-mail .arr{transition:transform .3s var(--es)}
+.btn-mail:hover .arr{transform:translate(3px,-3px)}
+html[dir="rtl"] .arr-i{transform:scaleX(-1)}
+html[dir="rtl"] .btn-mail:hover .arr{transform:translate(-3px,-3px) scaleX(-1)}
+.link-ghost{color:var(--tx-dim);text-decoration:none;font-weight:600;font-size:.95rem;
+  border-bottom:1px solid var(--line-strong);padding-bottom:3px;transition:.25s}
+.link-ghost:hover{color:var(--pink);border-color:var(--pink)}
+.hero-cue{position:absolute;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+html[dir="rtl"] .hero-cue{transform:translateX(50%)}
+.hero-cue i{width:1px;height:34px;background:var(--line-strong);position:relative;overflow:hidden}
+.hero-cue i::after{content:"";position:absolute;inset-inline:0;top:-50%;height:50%;background:var(--lead);
+  animation:cue 2.2s var(--eo) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(220%)}}
+
+/* ============ SECTION FRAME ============ */
+.sec{padding:clamp(72px,9vw,128px) var(--gutter);border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800}
+.sec-head .kicker{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.sec-head .kicker .idx{font-family:var(--f-display);font-weight:700;color:var(--lead);font-size:.95rem}
+
+/* ============ STATS (signature) ============ */
+.stats-row{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,32px);
+  padding:clamp(16px,3vw,40px) 0;flex-wrap:nowrap}
+.stat{--tilt:-3deg;aspect-ratio:63/88;width:clamp(128px,19vw,236px);flex:none;
+  background:var(--paper);color:#141008;border-radius:calc(clamp(128px,19vw,236px)*.07);
+  box-shadow:var(--shadow-card);padding:clamp(12px,1.6vw,22px);
+  display:flex;flex-direction:column;text-align:start;
+  transform:rotate(var(--tilt)) translateY(46px);opacity:0;
+  transition:transform .9s var(--eo),opacity .7s,box-shadow .4s}
+.stat.in{transform:rotate(calc(var(--tilt)*.4)) translateY(0);opacity:1}
+.stat:nth-child(1){--tilt:-4.5deg}
+.stat:nth-child(2){--tilt:3deg}
+.stat:nth-child(3){--tilt:-2.5deg}
+.stat:nth-child(4){--tilt:4deg}
+@media(hover:hover){
+  .stat:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 40px 70px -22px rgba(18,13,3,.65)}
+  .stat:hover .stat-line{background:var(--pink)}
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-top .mono{color:rgba(20,16,8,.5);letter-spacing:.14em}
+.stat-num{font-family:var(--f-display);font-weight:900;font-size:clamp(2.5rem,5.4vw,4.4rem);
+  line-height:1.1;margin-top:auto;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:left}
+html[dir="rtl"] .stat-num{text-align:right}
+.stat-unit{font-weight:700;font-size:clamp(.85rem,1.3vw,1.05rem);margin-top:2px}
+.stat-line{height:3px;width:34px;background:#141008;border-radius:3px;margin:10px 0 8px;transition:background .3s}
+.stat-desc{font-size:clamp(.68rem,1vw,.8rem);line-height:1.55;color:rgba(20,16,8,.66);font-weight:600}
+.stats-note{margin-top:36px;color:var(--tx-faint);font-size:.85rem;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stats-note .dot{width:4px;height:4px;border-radius:50%;background:var(--lead)}
+
+/* ============ WORKS ============ */
+.works-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  scroll-padding-inline:var(--gutter);padding:4px;margin:-4px;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;
+  font-size:.86rem;font-weight:600;color:var(--tx-dim);
+  transition:transform .25s var(--eo),color .25s,border-color .25s,background .25s}
+.chip .n{font-family:var(--f-mono);font-size:.68rem;color:var(--tx-faint);font-variant-numeric:tabular-nums}
+.chip:hover{transform:translateY(-2px);color:var(--pink);border-color:var(--pink)}
+.chip[aria-pressed="true"]{border-color:var(--lead);color:var(--lead)}
+.chip[aria-pressed="true"] .n{color:var(--lead)}
+.modes{display:flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;flex:none}
+.mode{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
+  font-size:.85rem;font-weight:600;color:var(--tx-dim);transition:.25s}
+.mode svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mode[aria-pressed="true"]{background:var(--paper);color:#141008}
+.count-line{margin-bottom:28px;display:flex;align-items:center;gap:10px;color:var(--tx-dim);font-size:.9rem;font-weight:600}
+.count-line .num{color:var(--tx);font-size:.9rem}
+
+/* grid mode — cream cards, native ratios, masonry */
+#grid{columns:300px 3;column-gap:24px}
+#grid .card{break-inside:avoid;display:block;width:100%;text-align:start;background:var(--paper);
+  color:#141008;border-radius:var(--radius);padding:10px 10px 0;margin-bottom:24px;
+  box-shadow:0 0 0 0 rgba(18,13,3,0);transition:transform .35s var(--eo),box-shadow .35s}
+#grid .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
+.card-media{display:block;border-radius:8px;overflow:hidden;background:var(--paper-2)}
+.card-media img{width:100%;height:auto}
+#grid .card-cap{display:flex;align-items:baseline;gap:10px;padding:12px 6px 14px}
+.card-brand{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-tag{color:rgba(20,16,8,.55);font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.card-meta{font-family:var(--f-mono);font-size:.66rem;color:rgba(20,16,8,.5);flex:none;font-variant-numeric:tabular-nums}
+/* binder mode */
+#binder{display:none}
+[data-mode="binder"] #grid{display:none}
+[data-mode="binder"] #binder{display:block}
+.page{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line);align-items:center}
+.page-no{font-family:var(--f-mono);font-size:.72rem;color:var(--tx-faint);letter-spacing:.1em;
+  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start;padding-top:6px}
+.page-media{display:block;background:var(--paper);border-radius:10px;padding:14px;
+  height:min(58vh,520px);width:100%;transition:transform .35s var(--eo)}
+.page-media:hover{transform:scale(1.008)}
+.page-media img{height:100%;width:auto;max-width:100%;margin-inline:auto;object-fit:contain}
+.page-cap{grid-column:2;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;color:var(--tx-dim);font-size:.88rem;font-weight:600}
+.page-cap b{color:var(--tx);font-weight:700}
+.page-cap .mono{letter-spacing:.1em}
+.works-empty{padding:60px 0;color:var(--tx-faint)}
+
+/* ============ BRANDS ============ */
+.brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.brand-plate{background:var(--paper);border-radius:12px;min-height:88px;display:flex;align-items:center;justify-content:center;
+  padding:16px;position:relative;transition:transform .3s var(--eo)}
+.brand-plate::after{content:"";position:absolute;inset-inline:16px;bottom:12px;height:2px;background:var(--pink);
+  border-radius:2px;transform:scaleX(0);transition:transform .35s var(--eo)}
+@media(hover:hover){.brand-plate:hover{transform:translateY(-4px)}.brand-plate:hover::after{transform:scaleX(1)}}
+.brand-plate img{max-height:34px;width:auto;max-width:82%;object-fit:contain}
+.brand-plate .fallback{font-family:var(--f-display);font-weight:800;color:#141008;font-size:1rem}
+
+/* ============ CV — dark drawers ============ */
+#cv{background:var(--ink-2)}
+.cv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+.btn-print{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-strong);border-radius:999px;
+  padding:12px 22px;font-weight:600;font-size:.9rem;color:var(--tx-dim);transition:.3s}
+.btn-print svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.btn-print:hover{background:var(--lead);border-color:var(--lead);color:#141008}
+.drawer{border-top:1px solid var(--line)}
+.drawer:last-of-type{border-bottom:1px solid var(--line)}
+.drawer-head{width:100%;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px;
+  padding:26px 0;text-align:start}
+.drawer-head .d-idx{font-family:var(--f-display);font-weight:700;color:var(--lead);font-size:1.05rem}
+.drawer-head .d-title{font-family:var(--f-display);font-weight:800;font-size:clamp(1.25rem,3vw,1.9rem);
+  color:var(--tx);transition:transform .35s var(--eo),color .3s}
+html[dir="ltr"] .drawer-head .d-title{font-family:var(--f-latin)}
+.drawer-head:hover .d-title{color:var(--lead);transform:translateX(-8px)}
+html[dir="ltr"] .drawer-head:hover .d-title{transform:translateX(8px)}
+.d-x{width:36px;height:36px;border:1px solid var(--line-strong);border-radius:50%;display:flex;
+  align-items:center;justify-content:center;transition:transform .4s var(--eo),border-color .3s}
+.d-x svg{width:14px;height:14px;stroke:var(--tx-dim);stroke-width:1.8;fill:none}
+.drawer-head[aria-expanded="true"] .d-x{transform:rotate(45deg);border-color:var(--lead)}
+.drawer-head[aria-expanded="true"] .d-x svg{stroke:var(--lead)}
+.drawer-body{padding:4px 0 40px 72px;color:var(--tx-dim)}
+.cv-bio{max-width:62ch;font-size:1.05rem;line-height:1.95}
+.cv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px;counter-reset:pr}
+.cv-list li{position:relative;padding-inline-start:40px;counter-increment:pr;line-height:1.7}
+.cv-list li::before{content:counter(pr,decimal-leading-style);font-family:var(--f-display);font-weight:800;
+  color:var(--lead);position:absolute;inset-inline-start:0;top:0;font-size:.95rem}
+@counter-style decimal-leading-style{system:numeric;symbols:"٠" "١" "٢" "٣" "٤" "٥" "٦" "٧" "٨" "٩";pad:2 "٠"}
+.skill-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px}
+.skill-list li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--tx)}
+.xp{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.xp:first-child{border-top:0;padding-top:0}
+.xp .xp-when{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--tx-faint);
+  direction:ltr;unicode-bidi:isolate;text-align:start;padding-top:5px}
+html[dir="rtl"] .xp .xp-when{text-align:end}
+.xp b{display:block;color:var(--tx);font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.xp p{font-size:.95rem;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tool{border:1px solid var(--line-strong);border-radius:999px;padding:10px 18px;font-size:.88rem;font-weight:600;color:var(--tx)}
+.tool small{color:var(--tx-faint);font-family:var(--f-mono);font-size:.66rem;margin-inline-start:6px}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;inset-inline-start:7px;top:10px;bottom:10px;width:1px;background:var(--line-strong)}
+.path li{position:relative;padding:0 0 26px 0;padding-inline-start:40px}
+.path li:last-child{padding-bottom:0}
+.path i{position:absolute;inset-inline-start:0;top:7px;width:15px;height:15px;border-radius:50%;
+  border:1px solid var(--line-strong);background:var(--ink-2)}
+.path li:last-child i{background:var(--lead);border-color:var(--lead)}
+.path b{color:var(--tx);font-weight:700}
+.path .yr{font-family:var(--f-mono);font-size:.7rem;color:var(--lead);direction:ltr;unicode-bidi:isolate;margin-inline-end:10px}
+.print-head{display:none}
+
+/* ============ CONTACT / FOOTER ============ */
+#contact{background:var(--lead);color:#141008;border-top:0;padding:clamp(64px,8vw,110px) var(--gutter) 28px}
+#contact .mono{color:rgba(20,16,8,.55)}
+#contact h2{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:900;max-width:14ch;margin:14px 0 32px;letter-spacing:normal}
+html[dir="ltr"] #contact h2{max-width:18ch}
+.mail-big{display:inline-block;color:#141008;text-decoration:none;font-weight:700;
+  font-family:var(--f-mono);font-size:clamp(1rem,3.2vw,1.7rem);letter-spacing:0;
+  border-bottom:3px solid #141008;padding-bottom:6px;transition:.25s}
+.mail-big:hover{color:#7a1449;border-color:#7a1449}
+.contact-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
+.contact-links a{color:rgba(20,16,8,.72);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(20,16,8,.35);padding-bottom:2px;transition:.25s}
+.contact-links a:hover{color:#7a1449;border-color:#7a1449}
+.foot{margin-top:clamp(48px,7vw,88px);padding-top:22px;border-top:1px solid rgba(20,16,8,.2);
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot img{height:46px;width:auto}
+.foot .rights{color:rgba(20,16,8,.6);font-size:.85rem;font-weight:600}
+.foot .base-link{margin-inline-start:auto;color:#141008;font-weight:700;font-size:.85rem;text-decoration:none;
+  border-bottom:1px solid rgba(20,16,8,.4);padding-bottom:2px;transition:.25s}
+.foot .base-link:hover{color:#7a1449;border-color:#7a1449}
+
+/* ============ LIGHTBOX ============ */
+dialog#lb{border:0;padding:0;background:var(--ink-2);color:var(--tx);max-width:none;width:100%;height:100%;
+  max-height:none;margin:auto;inset:0}
+dialog#lb::backdrop{background:rgba(9,9,7,.88)}
+.lb-wrap{display:grid;grid-template-columns:1fr 320px;height:100%}
+.lb-stage{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px);min-width:0;min-height:0}
+.lb-stage img{max-width:100%;max-height:calc(100svh - 96px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+.lb-info{border-inline-start:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.lb-logo{align-self:flex-start;background:var(--paper);border-radius:10px;padding:10px 16px;min-height:52px;
+  display:flex;align-items:center}
+.lb-logo img{max-height:30px;width:auto;max-width:150px;object-fit:contain}
+.lb-logo .fallback{font-family:var(--f-display);font-weight:800;color:#141008;font-size:.9rem}
+.lb-brand{font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:var(--tx);line-height:1.4}
+.lb-tag{color:var(--tx-dim);font-size:1rem;font-weight:600}
+.lb-rows{border-top:1px solid var(--line)}
+.lb-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.lb-row .k{color:var(--tx-faint);font-weight:600}
+.lb-row .v{color:var(--tx);font-weight:600;text-align:end}
+.lb-row .v.num{font-size:.8rem}
+.lb-behance{display:inline-flex;align-items:center;gap:10px;color:var(--lead);text-decoration:none;font-weight:700;
+  border:1px solid rgba(255,214,51,.4);border-radius:999px;padding:11px 20px;font-size:.88rem;transition:.25s;align-self:flex-start}
+.lb-behance:hover{background:var(--lead);color:#141008}
+.lb-behance .arr{transition:transform .25s}
+.lb-behance:hover .arr{transform:translate(2px,-2px)}
+html[dir="rtl"] .lb-behance .arr{transform:scaleX(-1)}
+html[dir="rtl"] .lb-behance:hover .arr{transform:translate(-2px,-2px) scaleX(-1)}
+.lb-nav{position:fixed;bottom:22px;inset-inline:0;display:flex;justify-content:center;gap:10px;z-index:5}
+.lb-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-strong);background:var(--ink);
+  display:flex;align-items:center;justify-content:center;transition:.25s}
+.lb-btn svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:1.8}
+.lb-btn:hover{border-color:var(--pink);background:var(--ink-3)}
+.lb-btn:hover svg{stroke:var(--pink)}
+.lb-close{position:fixed;top:18px;inset-inline-end:18px;z-index:6}
+.lb-count{position:fixed;top:26px;inset-inline-start:26px;z-index:5;font-family:var(--f-mono);
+  font-size:.78rem;color:var(--tx-dim);letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .lb-count{inset-inline-start:auto;inset-inline-end:26px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--eo)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  #grid{columns:260px 2}
+  .lb-wrap{grid-template-columns:1fr 280px}
+}
+@media(max-width:820px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .stats-row{flex-wrap:wrap;gap:16px}
+  .stat{width:calc(50% - 8px)}
+  .page{grid-template-columns:1fr}
+  .page-no{padding-top:0;order:-1}
+  .page-cap{grid-column:1}
+  .lb-wrap{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .lb-stage{padding-bottom:8px}
+  .lb-stage img{max-height:calc(100svh - 240px)}
+  .lb-info{border-inline-start:0;border-top:1px solid var(--line);padding:18px 20px 96px;max-height:38vh}
+  .lb-rows{display:none}
+  .cv-list,.skill-list{grid-template-columns:1fr}
+  .drawer-body{padding-inline-start:0;padding-inline-end:0}
+  .xp{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:560px){
+  #grid{columns:1}
+  .stat{width:calc(50% - 8px)}
+  .hero h1{margin:16px 0 20px}
+  .sec{padding-inline:20px}
+}
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal,.stat{opacity:1;transform:none}
+  .stat{transform:rotate(calc(var(--tilt)*.4))}
+  .hero-cue i::after{animation:none}
+}
+/* ============ PRINT (A4) ============ */
+@page{size:A4;margin:14mm}
+@media print{
+  html,body{background:#fff !important;color:#000 !important}
+  body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;font-weight:400}
+  .nav,.menu,.hero,#numbers,#works,#brands,#contact,dialog#lb,.skip,.btn-print,.hero-cue{display:none !important}
+  #cv{background:#fff !important;color:#000 !important;padding:0;border-top:0}
+  .print-head{display:block;margin-bottom:10mm}
+  .print-head h1{font-size:20pt;font-weight:700;color:#000;font-family:Arial,sans-serif}
+  .print-head p{font-size:10.5pt;color:#333}
+  .sec-head,.cv-head{margin-bottom:6mm}
+  .sec-head h2{font-size:15pt;color:#000;font-family:Arial,sans-serif}
+  .sec-head .kicker .idx,.drawer-head .d-idx,.cv-list li::before,.path .yr{color:#000 !important}
+  .drawer{border-top:1pt solid #999;break-inside:avoid-page}
+  .drawer-head{padding:4mm 0;grid-template-columns:10mm 1fr}
+  .d-x{display:none}
+  .drawer-head .d-title{color:#000;font-family:Arial,sans-serif;font-size:12.5pt;font-weight:700;transform:none !important}
+  .drawer[hidden]{display:block !important}
+  .drawer-body{display:block !important;padding:2mm 0 6mm 10mm;color:#222 !important}
+  .cv-bio{font-size:10.5pt;max-width:none}
+  .cv-list,.skill-list{grid-template-columns:1fr;gap:1mm}
+  .cv-list li::before{content:counter(pr) ". "}
+  .counter-reset-hack{display:none}
+  .skill-list li,.xp{border-color:#ccc}
+  .xp{grid-template-columns:32mm 1fr;gap:2mm;break-inside:avoid}
+  .xp .xp-when{color:#444;font-family:Arial;font-size:9pt}
+  .xp b{color:#000;font-size:10.5pt}
+  .xp p,.path li,.cv-list li,.skill-list li{font-size:10pt;color:#222}
+  .tools .tool{border-color:#bbb;color:#000;font-size:9.5pt;padding:1mm 3mm}
+  .tool small{color:#555}
+  .path::before{background:#bbb}
+  .path i{background:#fff;border-color:#888}
+  .path li:last-child i{background:#000;border-color:#000}
+  .path b{color:#000}
+  a{color:#000;text-decoration:none}
+  #contact .mono{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#works" data-ar="تخطَّ إلى الأعمال" data-en="Skip to works">تخطَّ إلى الأعمال</a>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="M Designer">
+    <img src="assets/brand/m-mark-blue.png" alt="شعار M Designer" width="37" height="26">
+    <b>M·DESIGNER</b>
+  </a>
+  <nav class="nav-links" aria-label="التنقل الرئيسي">
+    <a href="#works" data-spy="works"><span data-ar="الأعمال" data-en="Works">الأعمال</span></a>
+    <a href="#brands" data-spy="brands"><span data-ar="العلامات" data-en="Brands">العلامات</span></a>
+    <a href="#cv" data-spy="cv"><span data-ar="السيرة" data-en="Résumé">السيرة</span></a>
+    <a href="#contact" data-spy="contact"><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
+  </nav>
+  <button class="nav-lang" id="langBtn" aria-label="Switch language">EN</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="فتح القائمة"><span></span><span></span></button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="القائمة">
+  <a href="#works"><span class="num">01</span><span data-ar="الأعمال" data-en="Works">الأعمال</span></a>
+  <a href="#brands"><span class="num">02</span><span data-ar="العلامات" data-en="Brands">العلامات</span></a>
+  <a href="#cv"><span class="num">03</span><span data-ar="السيرة" data-en="Résumé">السيرة</span></a>
+  <a href="#contact"><span class="num">04</span><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
+  <div class="menu-foot">
+    <a class="link-ghost" style="font-size:1rem" href="mailto:muhammedwork7623@gmail.com" dir="ltr">muhammedwork7623@gmail.com</a>
+    <a class="link-ghost" style="font-size:1rem" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" dir="ltr">Behance ↗</a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-top">
+      <span class="mono" dir="ltr">M·DESIGNER — SOCIAL ADS, MECCA</span>
+      <span class="mono" dir="ltr">EST. 2021 — <span id="heroWorks">71</span> ADS</span>
+    </div>
+    <h1 id="heroTitle"><span id="heroFit">
+      <span data-ar>تصميم إعلانات <span class="hl">توقف التمرير</span></span>
+      <span data-en dir="ltr">Ads that <span class="hl">stop the scroll</span></span>
+    </span></h1>
+    <div class="hero-sub">
+      <span data-ar>محمد المصري — مصمم جرافيك، إعلانات السوشيال ميديا</span>
+      <span data-en dir="ltr">Muhammad Al-Masri — Graphic designer, social media ads</span>
+      <i class="dot" aria-hidden="true"></i>
+      <span data-ar>مكة المكرمة</span>
+      <span data-en dir="ltr">Mecca, Saudi Arabia</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-mail" href="mailto:muhammedwork7623@gmail.com">
+        <span dir="ltr">muhammedwork7623@gmail.com</span>
+        <span class="arr arr-i" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-ghost" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener">
+        <span data-ar>سجل الأعمال على بيهاينس</span>
+        <span data-en dir="ltr">Full portfolio on Behance</span> ↗
+      </a>
+    </div>
+    <div class="hero-cue" aria-hidden="true"><span class="mono" data-ar="مرِّر" data-en="SCROLL">مرِّر</span><i></i></div>
+  </section>
+
+  <!-- STATS — signature -->
+  <section class="sec" id="numbers" aria-labelledby="numbersTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="idx num">٠٠</span><span class="mono" data-ar="التوقيع" data-en="SIGNATURE">التوقيع</span></div>
+        <h2 id="numbersTitle"><span data-ar>بالأرقام</span><span data-en dir="ltr">By the numbers</span></h2>
+      </div>
+      <p style="color:var(--tx-faint);max-width:36ch;font-size:.92rem" data-ar="أرقام موثّقة من سجل الحملات — انقر بطاقة لتنتقل إلى ما تقيسه." data-en="Numbers from the campaign log — click a card to jump to what it measures.">أرقام موثّقة من سجل الحملات — انقر بطاقة لتنتقل إلى ما تقيسه.</p>
+    </div>
+    <div class="stats-row" id="statsRow">
+      <button class="stat" data-goto="works-all" aria-label="71 تصميمًا — عرض كل الأعمال">
+        <span class="stat-top"><span class="mono" dir="ltr">ADS</span><span class="mono num" dir="ltr">01</span></span>
+        <span class="stat-num" data-count="71">0</span>
+        <span class="stat-unit" data-ar="تصميمًا إعلانيًا" data-en="Ad designs">تصميمًا إعلانيًا</span>
+        <span class="stat-line" aria-hidden="true"></span>
+        <span class="stat-desc" data-ar="كل تصميم بجملته العربية ومقاسه الكامل" data-en="Each with its Arabic line and full sizes">كل تصميم بجملته العربية ومقاسه الكامل</span>
+      </button>
+      <button class="stat" data-goto="brands" aria-label="39 علامة — الانتقال إلى شريط العلامات">
+        <span class="stat-top"><span class="mono" dir="ltr">BRANDS</span><span class="mono num" dir="ltr">02</span></span>
+        <span class="stat-num" data-count="39">0</span>
+        <span class="stat-unit" data-ar="علامة اشتغلت معها" data-en="Brands designed for">علامة اشتغلت معها</span>
+        <span class="stat-line" aria-hidden="true"></span>
+        <span class="stat-desc" data-ar="مطاعم وتطبيقات وألبان ومشروبات وتجزئة" data-en="Food, apps, dairy, drinks and retail">مطاعم وتطبيقات وألبان ومشروبات وتجزئة</span>
+      </button>
+      <button class="stat" data-goto="works-cats" aria-label="9 مجالات — تصفّح مجالات المعرض">
+        <span class="stat-top"><span class="mono" dir="ltr">FIELDS</span><span class="mono num" dir="ltr">03</span></span>
+        <span class="stat-num" data-count="9">0</span>
+        <span class="stat-unit" data-ar="مجالات إعلانية" data-en="Ad fields">مجالات إعلانية</span>
+        <span class="stat-line" aria-hidden="true"></span>
+        <span class="stat-desc" data-ar="من البيك والمراعي إلى القدية ودبي" data-en="From Al Baik and Almarai to Qiddiya and Dubai">من البيك والمراعي إلى القدية ودبي</span>
+      </button>
+      <button class="stat" data-goto="works-binder" aria-label="83 نسخة — فتح المعرض بوضع الدفتر">
+        <span class="stat-top"><span class="mono" dir="ltr">VERSIONS</span><span class="mono num" dir="ltr">04</span></span>
+        <span class="stat-num" data-count="83">0</span>
+        <span class="stat-unit" data-ar="نسخة ومقاسًا" data-en="Versions &amp; sizes">نسخة ومقاسًا</span>
+        <span class="stat-line" aria-hidden="true"></span>
+        <span class="stat-desc" data-ar="مربع 1:1 · طولي 4:5 · عرضي 16:9 لكل حملة" data-en="1:1 square · 4:5 portrait · 16:9 landscape">مربع 1:1 · طولي 4:5 · عرضي 16:9 لكل حملة</span>
+      </button>
+    </div>
+    <p class="stats-note"><span class="dot" aria-hidden="true"></span><span data-ar="مصدر الأرقام: سجل الإنتاج — 71 عملًا · 83 صورة · 39 علامة · 38 عميلًا" data-en="Source: production log — 71 works · 83 images · 39 brands · 38 clients">مصدر الأرقام: سجل الإنتاج — 71 عملًا · 83 صورة · 39 علامة · 38 عميلًا</span></p>
+  </section>
+
+  <!-- WORKS -->
+  <section class="sec" id="works" aria-labelledby="worksTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="idx num">٠١</span><span class="mono" data-ar="المعرض" data-en="GALLERY">المعرض</span></div>
+        <h2 id="worksTitle"><span data-ar>سجل الأعمال</span><span data-en dir="ltr">The work log</span></h2>
+      </div>
+      <div class="modes" role="group" aria-label="وضع العرض">
+        <button class="mode" data-mode="grid" aria-pressed="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.4" height="5.4" rx="1"/><rect x="9.1" y="1.5" width="5.4" height="5.4" rx="1"/><rect x="1.5" y="9.1" width="5.4" height="5.4" rx="1"/><rect x="9.1" y="9.1" width="5.4" height="5.4" rx="1"/></svg>
+          <span data-ar="شبكة" data-en="Grid">شبكة</span>
+        </button>
+        <button class="mode" data-mode="binder" aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h4"/></svg>
+          <span data-ar="دفتر" data-en="Binder">دفتر</span>
+        </button>
+      </div>
+    </div>
+    <div class="works-bar">
+      <div class="chips" id="chips" role="group" aria-label="فلترة المجالات"></div>
+    </div>
+    <p class="count-line"><span id="countTxt"></span><span aria-hidden="true">·</span><span data-ar="انقر أي عمل لعرضه بالكامل" data-en="Click any piece to view it in full">انقر أي عمل لعرضه بالكامل</span></p>
+    <div id="worksBox" data-mode="grid">
+      <div id="grid"></div>
+      <div id="binder"></div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="sec" id="brands" aria-labelledby="brandsTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="idx num">٠٢</span><span class="mono" data-ar="العلامات" data-en="BRANDS">العلامات</span></div>
+        <h2 id="brandsTitle"><span data-ar>على لوحات ورقية</span><span data-en dir="ltr">On paper plates</span></h2>
+      </div>
+      <p style="color:var(--tx-faint);max-width:34ch;font-size:.92rem" data-ar="الشعارات الرسمية للعلامات التي اشتغلت معها — دائمًا على ورق فاتح، لا على داكن." data-en="Official logos of the brands I worked with — always on light paper, never on dark.">الشعارات الرسمية للعلامات التي اشتغلت معها — دائمًا على ورق فاتح، لا على داكن.</p>
+    </div>
+    <div class="brands-grid" id="brandsGrid"></div>
+  </section>
+
+  <!-- CV -->
+  <section class="sec" id="cv" aria-labelledby="cvTitle">
+    <div class="print-head">
+      <h1>محمد المصري — Muhammad Al-Masri</h1>
+      <p>مصمم جرافيك، إعلانات السوشيال ميديا — مكة المكرمة، السعودية · muhammedwork7623@gmail.com · behance.net/M_Designer_Original</p>
+    </div>
+    <div class="cv-head">
+      <div>
+        <div class="kicker"><span class="idx num">٠٣</span><span class="mono" data-ar="السيرة الذاتية" data-en="RÉSUMÉ">السيرة الذاتية</span></div>
+        <h2 id="cvTitle"><span data-ar>السيرة، فصلًا فصلًا</span><span data-en dir="ltr">The résumé, chapter by chapter</span></h2>
+      </div>
+      <button class="btn-print" id="printBtn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V1.5h8V6M4 11H1.5V6h13v5H12M4 8.5h8v6H4z"/></svg>
+        <span data-ar="نسخة قابلة للطباعة" data-en="Printable version">نسخة قابلة للطباعة</span>
+      </button>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv1">
+        <span class="d-idx num">٠١</span><span class="d-title"><span data-ar="نبذة" data-en="Profile">نبذة</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv1" hidden>
+        <p class="cv-bio">
+          <span data-ar>مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير. أبني الإعلان من الجملة أولًا — صياغة عربية تُقرأ في ثانية واحدة — ثم منتج يبدو شهيًا داخل الكادر، ثم تكوين يحمّل الفكرة كاملة دون زحمة. ثلاث سنوات على Photoshop، وسنتان على Illustrator، ومونتاج إعلاني على CapCut، وسنتان على إنتاج الصور بالذكاء الاصطناعي (نماذج جوجل) مع معالجة يدوية لكل ناتج.</span>
+          <span data-en dir="ltr">Muhammad Al-Masri, a graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising. The ad is built from the sentence first — Arabic copy that reads in one second — then an appetising product inside the frame, then a composition that carries the idea. Three years of Photoshop, two of Illustrator, ad editing in CapCut, and two years of generative imagery with hand finishing on every output.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv2">
+        <span class="d-idx num">٠٢</span><span class="d-title"><span data-ar="منهج العمل" data-en="Method">منهج العمل</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv2" hidden>
+        <ul class="cv-list">
+          <li><span data-ar><b>الجملة أولًا:</b> العنوان العربي يُقرأ في ثانية.</span><span data-en dir="ltr"><b>Sentence first:</b> the Arabic headline reads in one second.</span></li>
+          <li><span data-ar><b>المنتج بطل:</b> عنصر واحد مسيطر على الكادر.</span><span data-en dir="ltr"><b>The product is the hero:</b> one dominant element.</span></li>
+          <li><span data-ar><b>لون العلامة يقود الخلفية.</b></span><span data-en dir="ltr"><b>The brand color drives the background.</b></span></li>
+          <li><span data-ar><b>إضاءة وظل حقيقيان</b> — لا تعتيم شكلي.</span><span data-en dir="ltr"><b>Real light and real shadow</b> — no fake dimming.</span></li>
+          <li><span data-ar><b>التايبوغرافي العربي بلا تمييز حروف.</b></span><span data-en dir="ltr"><b>Arabic typography without letter distortion.</b></span></li>
+          <li><span data-ar><b>تسليم الحملة كاملة:</b> مربع 1:1 · طولي 4:5 · عرضي 16:9.</span><span data-en dir="ltr"><b>Full campaign delivery:</b> 1:1 square · 4:5 portrait · 16:9 landscape.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv3">
+        <span class="d-idx num">٠٣</span><span class="d-title"><span data-ar="المهارات الأساسية" data-en="Core skills">المهارات الأساسية</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv3" hidden>
+        <ul class="skill-list">
+          <li><span data-ar>تصميم إعلانات السوشيال ميديا</span><span data-en dir="ltr">Social media ad design</span></li>
+          <li><span data-ar>التايبوغرافي العربي</span><span data-en dir="ltr">Arabic typography</span></li>
+          <li><span data-ar>تكوين ودمج المنتجات والقصّ الدقيق</span><span data-en dir="ltr">Composition, product blending &amp; precise cutouts</span></li>
+          <li><span data-ar>الهوية وأنظمة السوشيال</span><span data-en dir="ltr">Brand identity &amp; social systems</span></li>
+          <li><span data-ar>مونتاج الفيديو الإعلاني (CapCut)</span><span data-en dir="ltr">Ad video editing (CapCut)</span></li>
+          <li><span data-ar>إنتاج الصور بالذكاء الاصطناعي مع معالجة يدوية</span><span data-en dir="ltr">Generative AI imagery with hand finishing</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv4">
+        <span class="d-idx num">٠٤</span><span class="d-title"><span data-ar="الخبرة" data-en="Experience">الخبرة</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv4" hidden>
+        <div class="xp">
+          <span class="xp-when">2022 — NOW</span>
+          <div><b><span data-ar>مصمم جرافيك مستقل — إعلانات السوشيال ميديا</span><span data-en dir="ltr">Independent graphic designer — social media ads</span></b>
+            <p><span data-ar>إنتاج تصاميم إعلانية بالعربي لعلامات في المطاعم والأغذية والمشروبات والسلع الاستهلاكية والتجزئة والسياحة، وتسليم كل حملة بكل المقاسات.</span><span data-en dir="ltr">Producing Arabic ad designs for brands across restaurants, food and beverage, FMCG, retail and tourism — every campaign delivered in every size.</span></p>
+          </div>
+        </div>
+        <div class="xp">
+          <span class="xp-when">2021 — 2024</span>
+          <div><b><span data-ar>أنظمة هوية ومحتوى — مشروع شخصي</span><span data-en dir="ltr">Identity &amp; content systems — personal project</span></b>
+            <p><span data-ar>هوية بصرية كاملة وإطار محتوى موحّد، أسّست الدقة في التسليم المتكرر.</span><span data-en dir="ltr">Full visual identities and a unified content frame — the foundation of repeatable, precise delivery.</span></p>
+          </div>
+        </div>
+        <div class="xp">
+          <span class="xp-when">FEB 2025 — NOW</span>
+          <div><b><span data-ar>النشر المهني على بيهاينس</span><span data-en dir="ltr">Professional publishing on Behance</span></b>
+            <p><span data-ar>معرض أعمال منسّق، مشروع لكل حملة، أكثر من 60 إعلانًا منشورًا لعلامات سعودية، و12 مشروعًا موثّقًا.</span><span data-en dir="ltr">A curated portfolio, one project per campaign, 60+ published ads for Saudi brands, and 12 documented case studies.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv5">
+        <span class="d-idx num">٠٥</span><span class="d-title"><span data-ar="الأدوات" data-en="Tools">الأدوات</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv5" hidden>
+        <div class="tools">
+          <span class="tool" dir="ltr">Photoshop<small>+3 YRS</small></span>
+          <span class="tool" dir="ltr">Illustrator<small>+2 YRS</small></span>
+          <span class="tool" dir="ltr">CapCut<small>+2 YRS</small></span>
+          <span class="tool" dir="ltr">Nano Banana 2 · Pro<small>GOOGLE</small></span>
+          <span class="tool" dir="ltr">ImageFX</span>
+          <span class="tool" dir="ltr">Whisk AI</span>
+          <span class="tool" dir="ltr">UpScayl<small>+ HAND FINISH</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer">
+      <button class="drawer-head" aria-expanded="false" aria-controls="cv6">
+        <span class="d-idx num">٠٦</span><span class="d-title"><span data-ar="مسار التعلّم" data-en="Learning path">مسار التعلّم</span></span>
+        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
+      </button>
+      <div class="drawer-body" id="cv6" hidden>
+        <ul class="path">
+          <li><i aria-hidden="true"></i><span class="yr">2021</span><span data-ar><b>البداية:</b> أساسيات فوتوشوب.</span><span data-en dir="ltr"><b>The start:</b> Photoshop fundamentals.</span></li>
+          <li><i aria-hidden="true"></i><span class="yr">2022</span><span data-ar><b>فوتوشوب بعمق</b> وأول هوية + بداية إليستريتور.</span><span data-en dir="ltr"><b>Deep Photoshop</b> and a first identity + Illustrator begins.</span></li>
+          <li><i aria-hidden="true"></i><span class="yr">2023</span><span data-ar><b>أنظمة محتوى وسوشيال بالعربي.</b></span><span data-en dir="ltr"><b>Content and social systems in Arabic.</b></span></li>
+          <li><i aria-hidden="true"></i><span class="yr">2024</span><span data-ar><b>احتراف إليستريتور</b> + مونتاج كاب كات.</span><span data-en dir="ltr"><b>Illustrator mastery</b> + CapCut editing.</span></li>
+          <li><i aria-hidden="true"></i><span class="yr">2025</span><span data-ar><b>إعلانات العلامات السعودية</b> والنشر على بيهاينس.</span><span data-en dir="ltr"><b>Saudi brand campaigns</b> and publishing on Behance.</span></li>
+          <li><i aria-hidden="true"></i><span class="yr">2026</span><span data-ar><b>الذكاء الاصطناعي التوليدي — واليوم.</b></span><span data-en dir="ltr"><b>Generative AI — and today.</b></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer class="sec" id="contact" aria-labelledby="contactTitle">
+    <span class="mono" data-ar="لنبدأ" data-en="LET'S TALK">لنبدأ</span>
+    <h2 id="contactTitle"><span data-ar>لنصنع إعلانًا يوقف التمرير.</span><span data-en dir="ltr">Let's make an ad that stops the scroll.</span></h2>
+    <a class="mail-big" href="mailto:muhammedwork7623@gmail.com" dir="ltr">muhammedwork7623@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" dir="ltr">Behance ↗</a>
+      <a href="mailto:muhammedwork7623@gmail.com"><span data-ar="راسلني مباشرة" data-en="Email me directly">راسلني مباشرة</span></a>
+    </div>
+    <div class="foot">
+      <img src="assets/brand/m-lockup-ink.png" alt="شعار M Designer" width="120" height="110">
+      <span class="rights"><span data-ar>© 2026 محمد المصري — مصمم جرافيك، مكة المكرمة</span><span data-en dir="ltr">© 2026 Muhammad Al-Masri — graphic designer, Mecca</span></span>
+      <a class="base-link" href="index.html"><span data-ar="النسخة الأساسية" data-en="Classic version">النسخة الأساسية</span> ↗</a>
+    </div>
+  </footer>
+</main>
+
+<!-- LIGHTBOX -->
+<dialog id="lb" aria-modal="true" aria-label="عرض العمل">
+  <div class="lb-wrap">
+    <div class="lb-stage" id="lbStage"></div>
+    <aside class="lb-info">
+      <span class="lb-logo" id="lbLogo"></span>
+      <h3 class="lb-brand" id="lbBrand"></h3>
+      <p class="lb-tag" id="lbTag"></p>
+      <div class="lb-rows">
+        <div class="lb-row"><span class="k" data-ar="المجال" data-en="Field">المجال</span><span class="v" id="lbCat"></span></div>
+        <div class="lb-row"><span class="k" data-ar="السنة" data-en="Year">السنة</span><span class="v num" id="lbYear"></span></div>
+        <div class="lb-row"><span class="k" data-ar="المقاس الأصلي" data-en="Original size">المقاس الأصلي</span><span class="v num" id="lbOrig"></span></div>
+      </div>
+      <a class="lb-behance" id="lbBehance" target="_blank" rel="noopener">
+        <span data-ar="المشروع على بيهاينس" data-en="Project on Behance">المشروع على بيهاينس</span><span class="arr" aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
+  <span class="lb-count" id="lbCount"></span>
+  <div class="lb-nav">
+    <button class="lb-btn" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 18 18" class="icon-dir"><path d="M11 3L5 9l6 6"/></svg></button>
+    <button class="lb-btn" id="lbNext" aria-label="التالي"><svg viewBox="0 0 18 18" class="icon-dir"><path d="M7 3l6 6-6 6"/></svg></button>
+  </div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق"><svg viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+"use strict";
+const D = window.MD_DATA, B = window.MD_BRANDS;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const LSK = "mdv2-lang";
+const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const state = {
+  lang: localStorage.getItem(LSK) === "en" ? "en" : "ar",
+  cat: "all",
+  mode: "grid",
+  works: [],      // filtered work list
+  imgs: [],       // flattened images of filtered works
+  dirty: { grid: true, binder: true },
+  lbIndex: -1,
+  opener: null
+};
+
+/* ---------- i18n dictionary (dynamic strings only) ---------- */
+const T = {
+  count: { ar: n => n + " من 71 عملًا", en: n => n + " of 71 works" },
+  countOne: { ar: "عمل واحد", en: "1 work" },
+  all: { ar: "الكل", en: "All" },
+  pageOf: null, // built inline
+  behance: { ar: "المشروع على بيهاينس", en: "Project on Behance" },
+  catLabel: { ar: "المجال", en: "Field" },
+  yearLabel: { ar: "السنة", en: "Year" },
+  origLabel: { ar: "المقاس الأصلي", en: "Original size" },
+  noBehance: { ar: "بلا مشروع منشور", en: "No published project" },
+  versionsBadge: { ar: "نسختان", en: "2 sizes" },
+  lbAria: { ar: "عرض العمل", en: "View work" },
+  selfBrand: { ar: "ذاتي", en: "Self-initiated" }
+};
+const L = () => state.lang;
+
+/* ---------- static text ---------- */
+function applyStaticLang(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.title = state.lang === "ar"
+    ? "محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير"
+    : "Muhammad Al-Masri — Graphic Designer | Ads that stop the scroll";
+  $("#langBtn").textContent = state.lang === "ar" ? "EN" : "ع";
+  $("#burger").setAttribute("aria-label", state.lang === "ar" ? "فتح القائمة" : "Open menu");
+  $("#menu").setAttribute("aria-label", state.lang === "ar" ? "القائمة" : "Menu");
+  $("#lb").setAttribute("aria-label", T.lbAria[state.lang]);
+  $$("#lbPrev,#lbNext").forEach((b,i)=> b.setAttribute("aria-label",
+    state.lang === "ar" ? (i===0?"السابق":"التالي") : (i===0?"Previous":"Next")));
+  $("#lbClose").setAttribute("aria-label", state.lang === "ar" ? "إغلاق" : "Close");
+  $$("[data-ar][data-en]").forEach(el => {
+    el.textContent = state.lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+    if (state.lang === "en") el.setAttribute("dir", "ltr"); else el.removeAttribute("dir");
+  });
+}
+
+/* ---------- helpers ---------- */
+const brandLogoSrc = en => {
+  const b = B[en];
+  if (!b) return null;
+  return "assets/brands/" + (b.light ? b.light : b.file);
+};
+const logoChip = (en, arName) => {
+  const src = brandLogoSrc(en);
+  if (src) return '<img src="' + src + '" alt="' + esc(arName) + '" loading="lazy">';
+  return '<span class="fallback">' + esc(state.lang === "ar" ? arName.slice(0,2) : en.split(" ").map(w=>w[0]).slice(0,2).join("")) + '</span>';
+};
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+function arDigits(s){ return String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
+
+/* ---------- filtering ---------- */
+function applyFilter(){
+  state.works = state.cat === "all" ? D.works.slice() : D.works.filter(w => w.cat === state.cat);
+  state.imgs = [];
+  state.works.forEach(w => w.imgs.forEach((im, k) => state.imgs.push({ w, im, k })));
+  state.dirty.grid = state.dirty.binder = true;
+  renderActive();
+  updateCount();
+}
+function updateCount(){
+  const el = $("#countTxt");
+  const n = state.works.length;
+  el.textContent = state.lang === "ar" ? (n === 1 ? T.countOne.ar : T.count.ar(n)) : (n === 1 ? T.countOne.en : T.count.en(n));
+}
+
+/* ---------- chips ---------- */
+function renderChips(){
+  const counts = {};
+  D.works.forEach(w => counts[w.cat] = (counts[w.cat] || 0) + 1);
+  const cats = Object.entries(D.cats);
+  const html = ['<button class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '"><span>' + T.all[L()] + '</span><span class="n num">' + D.works.length + '</span></button>']
+    .concat(cats.map(([k, c]) =>
+      '<button class="chip" data-cat="' + k + '" aria-pressed="' + (state.cat===k) + '"><span>' + esc(c[state.lang]) + '</span><span class="n num">' + counts[k] + '</span></button>'))
+    .join("");
+  $("#chips").innerHTML = html;
+  $$("#chips .chip").forEach(ch => ch.addEventListener("click", () => {
+    state.cat = ch.dataset.cat;
+    $$("#chips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === ch)));
+    applyFilter();
+  }));
+}
+
+/* ---------- grid ---------- */
+function cardHTML(w, i){
+  const im = w.imgs[0];
+  const eager = i < 8;
+  const alt = (state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en);
+  const meta = '<span class="num">' + w.year + (w.imgs.length > 1 ? " · ×" + w.imgs.length : "") + '</span>';
+  return '<button class="card reveal" data-gi="' + i + '" aria-label="' + esc(alt) + '">' +
+    '<span class="card-media"><img src="assets/img/' + im.stem + '-thumb.webp" width="' + im.tw + '" height="' + im.th + '" loading="' + (eager?"eager":"lazy") + '" decoding="async" alt="' + esc(alt) + '"></span>' +
+    '<span class="card-cap"><span class="card-brand">' + esc(w.brand[state.lang]) + '</span>' +
+    '<span class="card-tag">' + esc(w.tag[state.lang]) + '</span>' + meta + '</span></button>';
+}
+function renderGrid(){
+  $("#grid").innerHTML = state.works.map(cardHTML).join("");
+  state.dirty.grid = false;
+  $$("#grid .card").forEach(c => c.addEventListener("click", () => openLightbox(+c.dataset.gi, 0)));
+  observeReveals($("#grid"));
+}
+
+/* ---------- binder ---------- */
+function pageHTML(item, i){
+  const { w, im } = item;
+  const alt = (state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en);
+  const cat = D.cats[w.cat][state.lang];
+  return '<article class="page">' +
+    '<span class="page-no">' + pad2(i + 1) + ' / ' + state.imgs.length + '</span>' +
+    '<button class="page-media" data-bi="' + i + '" aria-label="' + esc(alt) + '">' +
+    '<img src="assets/img/' + im.stem + '-thumb.webp" width="' + im.tw + '" height="' + im.th + '" loading="lazy" decoding="async" alt="' + esc(alt) + '"></button>' +
+    '<div class="page-cap"><b>' + esc(w.brand[state.lang]) + '</b><span>' + esc(w.tag[state.lang]) + '</span>' +
+    '<span class="mono">' + esc(cat) + '</span><span class="num">' + w.year + '</span><span class="num">' + esc(im.orig) + '</span></div></article>';
+}
+function renderBinder(){
+  $("#binder").innerHTML = state.imgs.map(pageHTML).join("");
+  state.dirty.binder = false;
+  $$("#binder .page-media").forEach(p => p.addEventListener("click", () => openLightbox(-1, +p.dataset.bi)));
+}
+
+function renderActive(){
+  if (state.mode === "grid") { if (state.dirty.grid) renderGrid(); }
+  else { if (state.dirty.binder) renderBinder(); }
+}
+
+/* ---------- brands ---------- */
+function renderBrands(){
+  const seen = new Set(), items = [];
+  D.works.forEach(w => {
+    if (!seen.has(w.brand.en)) { seen.add(w.brand.en); items.push(w.brand); }
+  });
+  $("#brandsGrid").innerHTML = items.map(b => {
+    const src = brandLogoSrc(b.en);
+    const name = state.lang === "ar" ? b.ar : b.en;
+    if (src) return '<span class="brand-plate"><img src="' + src + '" alt="' + esc(name) + '" loading="lazy"></span>';
+    return '<span class="brand-plate"><span class="fallback">' + esc(state.lang === "ar" ? b.ar : b.en) + '</span></span>';
+  }).join("");
+}
+
+/* ---------- mode ---------- */
+function setMode(m){
+  state.mode = m;
+  $("#worksBox").dataset.mode = m;
+  $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+  renderActive();
+}
+$$(".mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+
+/* ---------- lightbox ---------- */
+const lb = $("#lb"), lbImg = $("#lbImg");
+function openLightbox(gi, bi){
+  state.opener = document.activeElement;
+  let idx;
+  if (gi >= 0) {
+    const w = state.works[gi];
+    idx = state.imgs.findIndex(it => it.w === w && it.k === 0);
+  } else idx = bi;
+  if (idx < 0) return;
+  state.lbIndex = idx;
+  fillLightbox();
+  if (typeof lb.showModal === "function") lb.showModal();
+  else lb.setAttribute("open", "");
+  document.documentElement.classList.add("locked");
+  $("#lbClose").focus();
+}
+function fillLightbox(){
+  const it = state.imgs[state.lbIndex];
+  if (!it) return;
+  const { w, im } = it;
+  let img = document.getElementById("lbImg");
+  if (!img) {
+    img = document.createElement("img");
+    img.id = "lbImg";
+    img.decoding = "async";
+    $("#lbStage").appendChild(img);
+  }
+  if (img.getAttribute("data-stem") !== im.stem) {
+    img.src = "assets/img/" + im.stem + ".webp";
+    img.setAttribute("data-stem", im.stem);
+  }
+  img.width = im.fw; img.height = im.fh;
+  img.alt = state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en;
+  $("#lbBrand").textContent = w.brand[state.lang];
+  $("#lbTag").textContent = w.tag[state.lang];
+  $("#lbCat").textContent = D.cats[w.cat][state.lang];
+  $("#lbYear").textContent = w.year;
+  $("#lbOrig").textContent = im.orig;
+  $("#lbCount").textContent = pad2(state.lbIndex + 1) + " / " + state.imgs.length;
+  $("#lbLogo").innerHTML = logoChip(w.brand.en, w.brand.ar);
+  const be = $("#lbBehance");
+  if (w.behance) { be.style.display = ""; be.href = w.behance; }
+  else { be.style.display = "none"; be.removeAttribute("href"); }
+}
+function closeLightbox(){
+  if (typeof lb.close === "function" && lb.open) lb.close();
+  else lb.removeAttribute("open");
+  document.documentElement.classList.remove("locked");
+  if (state.opener && state.opener.focus) state.opener.focus();
+}
+function step(dir){
+  const n = state.imgs.length;
+  state.lbIndex = (state.lbIndex + dir + n) % n;
+  fillLightbox();
+}
+$("#lbPrev").addEventListener("click", () => step(-1));
+$("#lbNext").addEventListener("click", () => step(1));
+$("#lbClose").addEventListener("click", closeLightbox);
+lb.addEventListener("cancel", e => { e.preventDefault(); closeLightbox(); });
+lb.addEventListener("close", () => {
+  document.documentElement.classList.remove("locked");
+  if (state.opener && state.opener.focus) state.opener.focus();
+});
+document.addEventListener("keydown", e => {
+  if (!lb.open) return;
+  if (e.key === "ArrowRight") step(document.documentElement.dir === "rtl" ? -1 : 1);
+  else if (e.key === "ArrowLeft") step(document.documentElement.dir === "rtl" ? 1 : -1);
+  else if (e.key === "Escape" && typeof lb.showModal !== "function") closeLightbox();
+});
+
+/* ---------- language switch ---------- */
+function applyLang(){
+  applyStaticLang();
+  renderChips();
+  renderBrands();
+  state.dirty.grid = state.dirty.binder = true;
+  applyFilter();
+  fitHero();
+}
+$("#langBtn").addEventListener("click", () => {
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem(LSK, state.lang); } catch(e){}
+  applyLang();
+});
+
+/* ---------- stats: straighten + count ---------- */
+function animateCount(el){
+  const target = +el.dataset.count;
+  if (rm) { el.textContent = target; return; }
+  const dur = 1400, t0 = performance.now();
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  (function tick(now){
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = Math.round(target * ease(p));
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+const statsIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll(".stat-num").forEach(animateCount);
+    statsIO.unobserve(en.target);
+  });
+}, { threshold: 0.3 });
+$$(".stat").forEach(s => statsIO.observe(s));
+
+$$(".stat").forEach(s => s.addEventListener("click", () => {
+  const g = s.dataset.goto;
+  if (g === "brands") { $("#brands").scrollIntoView({ behavior: rm ? "auto" : "smooth" }); return; }
+  if (g === "works-all") { if (state.cat !== "all") { state.cat = "all"; renderChips(); applyFilter(); } }
+  if (g === "works-binder") setMode("binder");
+  if (g === "works-cats") { /* keep current; chips visible at top of works */ }
+  $("#works").scrollIntoView({ behavior: rm ? "auto" : "smooth" });
+}));
+
+/* ---------- drawers ---------- */
+$$(".drawer-head").forEach(h => h.addEventListener("click", () => {
+  const open = h.getAttribute("aria-expanded") === "true";
+  h.setAttribute("aria-expanded", String(!open));
+  document.getElementById(h.getAttribute("aria-controls")).hidden = open;
+}));
+
+/* ---------- print ---------- */
+$("#printBtn").addEventListener("click", () => {
+  $$(".drawer-head").forEach(h => { h.setAttribute("aria-expanded", "true"); document.getElementById(h.getAttribute("aria-controls")).hidden = false; });
+  window.print();
+});
+
+/* ---------- mobile menu ---------- */
+const burger = $("#burger"), menu = $("#menu");
+function openMenu(){
+  menu.classList.add("open");
+  burger.setAttribute("aria-expanded", "true");
+  document.documentElement.classList.add("locked");
+  menu.querySelector("a").focus();
+}
+function closeMenu(){
+  menu.classList.remove("open");
+  burger.setAttribute("aria-expanded", "false");
+  document.documentElement.classList.remove("locked");
+  burger.focus();
+}
+burger.addEventListener("click", () => menu.classList.contains("open") ? closeMenu() : openMenu());
+$$(".menu a").forEach(a => a.addEventListener("click", () => { closeMenu(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) closeMenu(); });
+
+/* ---------- scrollspy ---------- */
+const spyIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      $$(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.spy === en.target.id));
+    }
+  });
+}, { rootMargin: "-38% 0px -55% 0px" });
+["works","brands","cv","contact"].forEach(id => { const s = document.getElementById(id); if (s) spyIO.observe(s); });
+const navEl = $("#nav");
+window.addEventListener("scroll", () => navEl.classList.toggle("scrolled", window.scrollY > 16), { passive: true });
+
+/* ---------- reveals ---------- */
+const revIO = ("IntersectionObserver" in window) && !rm ? new IntersectionObserver(entries => {
+  let i = 0;
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.style.transitionDelay = (i++ % 6) * 60 + "ms";
+    en.target.classList.add("in");
+    revIO.unobserve(en.target);
+    setTimeout(() => { en.target.style.transitionDelay = ""; }, 900);
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -6%" }) : null;
+function observeReveals(root){
+  if (!revIO) { root.querySelectorAll(".reveal").forEach(el => el.classList.add("in")); return; }
+  root.querySelectorAll(".reveal:not(.in)").forEach(el => revIO.observe(el));
+}
+
+/* ---------- hero fit (one line) ---------- */
+function fitHero(){
+  const box = $("#heroTitle"), span = $("#heroFit");
+  if (!box || !span) return;
+  const probe = 100;
+  span.style.display = "inline-block";
+  box.style.fontSize = probe + "px";
+  box.style.whiteSpace = "nowrap";
+  const w = span.getBoundingClientRect().width;
+  if (!w) return;
+  const avail = box.clientWidth;
+  let size = probe * avail / w;
+  const cap = Math.min(window.innerWidth * 0.13, 220);
+  if (size > cap) size = cap;
+  if (size < 46) { box.style.whiteSpace = "normal"; size = Math.max(size, 44); box.classList.add("wrap"); }
+  else box.classList.remove("wrap");
+  box.style.fontSize = size.toFixed(1) + "px";
+}
+let rT;
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(fitHero, 120); });
+
+/* ---------- boot ---------- */
+$("#heroWorks").textContent = D.meta.totalWorks;
+applyLang();
+observeReveals(document);
+fitHero();
+window.addEventListener("load", fitHero);
+})();
+</script>
+</body>
+</html>
