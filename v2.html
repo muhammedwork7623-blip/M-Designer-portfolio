@@ -1,1100 +1,859 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير</title>
-<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة متخصص في إعلانات السوشيال ميديا بالعربي — 71 تصميمًا لـ 39 علامة.">
+<meta name="robots" content="noindex,follow">
+<title>محمد المصري — بورتفوليو 2026 · النسخة اللونية</title>
+<meta name="description" content="محمد المصري، مصمم جرافيك وإعلانات سوشيال ميديا في مكة المكرمة. 71 تصميمًا، 39 علامة تجارية، 9 مجالات — بورتفوليو حيّ بالأرقام.">
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS ============ */
-:root{
-  --ink:#0D0D0B; --ink-2:#090907; --ink-3:#12110D;
-  --paper:#FFF6E9; --paper-2:#F6EAD8; --paper-line:#E4D5BE;
-  --lead:#FFD633; --pink:#FF77BD;
-  --tx:var(--paper); --tx-dim:rgba(255,246,233,.68); --tx-faint:rgba(255,246,233,.42);
-  --line:rgba(255,246,233,.10); --line-strong:rgba(255,246,233,.24);
-  --shadow-card:0 30px 60px -20px rgba(18,13,3,.55), 0 10px 24px -12px rgba(18,13,3,.4);
-  --radius:14px;
-  --gutter:clamp(20px,4.5vw,72px);
-  --nav-h:68px;
-  --f-display:'Alexandria',sans-serif;
-  --f-body:'IBM Plex Sans Arabic','Bricolage Grotesque',sans-serif;
-  --f-latin:'Bricolage Grotesque',sans-serif;
-  --f-mono:'IBM Plex Mono',monospace;
-  --eo:cubic-bezier(.16,1,.3,1);
-  --es:cubic-bezier(.34,1.56,.64,1);
-}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
-html.locked{overflow:hidden}
-body{
-  margin:0;background:var(--ink);color:var(--tx);
-  font-family:var(--f-body);font-size:16px;line-height:1.75;font-weight:500;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+:root{
+  --paper:#faf6ee; --paper2:#f3ede0; --ink:#14110f; --ink2:#2a2621;
+  --hot:#ff3d6e; --hot-d:#d81f50; --sun:#ffcf3f; --mint:#b7e4cb; --sky:#c2dcf5; --lilac:#d9d1ff; --peach:#ffd9c2;
+  --line:#e2dacb; --mut:#6f685e;
+  --f-disp:"Alexandria",system-ui,sans-serif; --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-en:"Bricolage Grotesque",ui-sans-serif,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(18px,4vw,60px); --r:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-html[dir="ltr"] body{font-family:var(--f-latin);font-weight:400;letter-spacing:0}
-img{max-width:100%;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-::selection{background:var(--lead);color:#141008}
-:focus-visible{outline:2px solid var(--lead);outline-offset:3px;border-radius:2px}
-h1,h2,h3,h4{font-family:var(--f-display);font-weight:800;line-height:1.25;margin:0;letter-spacing:normal}
-html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] h4{font-family:var(--f-latin);font-weight:800}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--hot);color:#fff}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2,h3,h4{margin:0;font-family:var(--f-disp);line-height:1.08;letter-spacing:normal}
+html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] h4{font-family:var(--f-en);letter-spacing:-.02em}
 p{margin:0}
-.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tx-faint);font-weight:500}
-/* Arabic never takes letter-spacing — Latin labels keep it via explicit dir */
-html[dir="rtl"] .mono:not([dir]){letter-spacing:normal !important}
-.num{direction:ltr;unicode-bidi:isolate;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-/* bilingual visibility — single-attr elements hide; dual-attr elements swap text via JS */
-html[dir="rtl"] [data-en]:not([data-ar]){display:none !important}
-html[dir="ltr"] [data-ar]:not([data-en]){display:none !important}
-
-/* skip link */
-.skip{position:fixed;top:-60px;inset-inline-start:16px;z-index:200;background:var(--lead);color:#141008;
-  padding:10px 18px;border-radius:8px;font-weight:700;transition:top .3s var(--eo)}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+html[lang="ar"] .mono{font-family:var(--f-body);letter-spacing:normal;text-transform:none;font-weight:500;font-size:12px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.skip{position:fixed;top:-70px;inset-inline-start:14px;z-index:300;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;transition:top .25s}
 .skip:focus{top:12px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}}
 
-/* ============ NAV ============ */
-.nav{position:fixed;inset-inline:0;top:0;z-index:100;height:var(--nav-h);
-  display:flex;align-items:center;gap:24px;padding-inline:var(--gutter);
-  background:var(--ink);border-bottom:1px solid transparent;transition:border-color .4s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.nav-logo img{height:26px;width:auto}
-.nav-logo b{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.22em;font-weight:500;color:var(--tx-dim)}
-.nav-links{display:flex;gap:4px;margin-inline-start:auto}
-.nav-links a{position:relative;text-decoration:none;color:var(--tx-dim);font-size:.92rem;font-weight:600;
-  padding:8px 14px;border-radius:8px;transition:color .25s,transform .25s var(--eo)}
-.nav-links a::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;background:var(--lead);
-  transform:scaleX(0);transform-origin:center;transition:transform .3s var(--eo);border-radius:2px}
-.nav-links a:hover{color:var(--tx)}
-.nav-links a.active{color:var(--tx)}
-.nav-links a.active::after{transform:scaleX(1)}
-.nav-lang{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--tx-dim);
-  border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;transition:.25s}
-.nav-lang:hover{color:var(--ink);background:var(--lead);border-color:var(--lead)}
-.burger{display:none;width:44px;height:44px;position:relative;margin-inline-start:8px}
-.burger span{position:absolute;inset-inline:8px;height:2px;background:var(--tx);border-radius:2px;
-  transition:transform .35s var(--eo),opacity .25s}
-.burger span:nth-child(1){top:17px}
-.burger span:nth-child(2){top:25px}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-/* mobile menu */
-.menu{position:fixed;inset:0;z-index:90;background:var(--ink-2);display:none;
-  flex-direction:column;justify-content:center;padding:96px var(--gutter) 48px}
-.menu.open{display:flex}
-.menu a{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,9vw,3rem);text-decoration:none;
-  color:var(--tx);padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:16px;
-  transition:color .25s,transform .3s var(--eo)}
-.menu a:hover{color:var(--lead);transform:translateX(-8px)}
-html[dir="ltr"] .menu a:hover{transform:translateX(8px)}
-.menu a .mono{min-width:36px}
-.menu-foot{margin-top:32px;display:flex;flex-direction:column;gap:6px}
+/* nav */
+.nav{position:sticky;top:0;z-index:80;background:rgba(250,246,238,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;gap:clamp(12px,3vw,34px);padding-inline:var(--pad)}
+.nav .brand{display:flex;align-items:center;gap:10px;flex:none}
+.nav .brand img{width:29px;height:auto}
+.nav .brand b{font-family:var(--f-disp);font-size:16px;font-weight:800;line-height:1}
+html[dir="ltr"] .nav .brand b{font-family:var(--f-en)}
+.nav-links{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.nav-links a{font-size:13.5px;padding:9px 14px;border-radius:999px;transition:background .25s,color .25s}
+.nav-links a:hover{background:var(--paper2)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;
+  font-size:13px;font-weight:600;transition:transform .3s var(--ease),background .3s}
+.nav-cta:hover{background:var(--hot);transform:translateY(-1px)}
+.lang{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;transition:.25s}
+.lang:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;place-items:center}
+.burger i{display:block;width:14px;height:1.5px;background:var(--ink);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;inset-inline:0;height:1.5px;background:var(--ink)}
+.burger i::before{top:-5px}.burger i::after{top:5px}
+@media(max-width:880px){.nav-links{display:none}.burger{display:grid}.nav-cta{display:none}}
+.menu{position:fixed;inset:0;z-index:95;background:var(--paper);display:flex;flex-direction:column;justify-content:center;
+  gap:2px;padding:var(--pad);visibility:hidden;opacity:0;transition:.35s}
+.menu.open{visibility:visible;opacity:1}
+.menu a{font-family:var(--f-disp);font-size:clamp(28px,7vw,44px);font-weight:800;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu .mx{position:absolute;top:16px;inset-inline-end:var(--pad);font-size:24px}
 
-/* ============ HERO ============ */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:calc(var(--nav-h) + 48px) var(--gutter) 48px;position:relative;overflow:hidden}
-.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:auto;padding-top:12px}
-.hero h1{font-size:clamp(2.75rem,12vw,13vw);font-weight:900;line-height:1.12;letter-spacing:normal;
-  margin:24px 0 28px;color:var(--tx)}
-.hero h1 .hl{color:var(--lead)}
-.hero h1.wrap{white-space:normal;text-wrap:balance}
-.hero-sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--tx-dim);font-size:1.05rem;font-weight:600}
-.hero-sub .dot{width:5px;height:5px;border-radius:50%;background:var(--lead);flex:none}
-.hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
-.btn-mail{display:inline-flex;align-items:center;gap:12px;background:var(--paper);color:#141008;
-  text-decoration:none;font-weight:700;font-size:1rem;padding:16px 28px;border-radius:999px;
-  transition:transform .3s var(--es),box-shadow .3s}
-.btn-mail:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
-.btn-mail .arr{transition:transform .3s var(--es)}
-.btn-mail:hover .arr{transform:translate(3px,-3px)}
-html[dir="rtl"] .arr-i{transform:scaleX(-1)}
-html[dir="rtl"] .btn-mail:hover .arr{transform:translate(-3px,-3px) scaleX(-1)}
-.link-ghost{color:var(--tx-dim);text-decoration:none;font-weight:600;font-size:.95rem;
-  border-bottom:1px solid var(--line-strong);padding-bottom:3px;transition:.25s}
-.link-ghost:hover{color:var(--pink);border-color:var(--pink)}
-.hero-cue{position:absolute;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-html[dir="rtl"] .hero-cue{transform:translateX(50%)}
-.hero-cue i{width:1px;height:34px;background:var(--line-strong);position:relative;overflow:hidden}
-.hero-cue i::after{content:"";position:absolute;inset-inline:0;top:-50%;height:50%;background:var(--lead);
-  animation:cue 2.2s var(--eo) infinite}
-@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(220%)}}
+/* hero */
+.hero{padding:clamp(20px,3.6vh,40px) var(--pad) 0;max-width:1500px;margin:0 auto;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,4vw,56px);align-items:center;min-height:calc(100svh - 246px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--sun);border-radius:999px;padding:8px 15px;
+  font-size:12px;font-weight:600;transform:rotate(-1.2deg);margin-bottom:clamp(14px,2.4vh,24px)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+h1.hero-h{font-weight:900;font-size:clamp(52px,8.6vw,124px);line-height:.94;letter-spacing:normal}
+h1.hero-h .row2{color:var(--hot);display:block}
+h1.hero-h .row2 em{font-style:normal;position:relative;white-space:nowrap;z-index:0;display:inline-block}
+h1.hero-h .row2 em::after{content:"";position:absolute;inset-inline:-4px;bottom:.08em;height:.34em;background:var(--sun);z-index:-1;border-radius:2px;transform:rotate(-1deg)}
+.hero-role{margin-top:clamp(18px,3vh,28px);font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--ink2)}
+.hero p.lede{margin-top:14px;max-width:48ch;color:var(--mut);font-size:14.5px;line-height:1.9}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,26px)}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-size:13.5px;font-weight:600;transition:transform .3s var(--ease),background .3s,color .3s}
+.pill.solid{background:var(--ink);color:#fff}
+.pill.solid:hover{background:var(--hot);transform:translateY(-2px)}
+.pill.line{border:1.5px solid var(--ink)}
+.pill.line:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(18px,3vh,28px);color:var(--mut);font-size:12px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--hot)}
+.collage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.4vw,16px);align-items:start;
+  align-content:center;min-height:clamp(340px,48vh,520px);padding-block:clamp(12px,3vh,30px)}
+.collage .shot{background:#fff;padding:8px 8px 27px;border-radius:8px;box-shadow:0 26px 60px -22px rgba(20,17,15,.42),0 6px 16px -8px rgba(20,17,15,.25);
+  transition:transform .7s var(--ease);position:relative;margin:0}
+.collage .shot img{width:100%;height:auto;border-radius:3px}
+.collage .shot .cap{position:absolute;bottom:6px;inset-inline-start:11px;font-family:var(--f-mono);font-size:9px;letter-spacing:.08em;color:#7a7268;text-transform:uppercase}
+.collage .s1{transform:rotate(-5deg);margin-top:clamp(12px,3vh,28px)}
+.collage .s2{transform:rotate(4deg)}
+.collage .s3{display:none}
+.collage .shot:hover{transform:rotate(0) scale(1.03);z-index:6}
+.collage .tag{position:absolute;z-index:5;background:var(--hot);color:#fff;font-weight:700;font-size:12px;
+  padding:10px 16px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 10px 24px -10px rgba(255,61,110,.7)}
+.collage .t1{top:0;inset-inline-start:4%}
+.collage .t2{bottom:2%;inset-inline-end:4%;background:var(--ink);color:#fff;transform:rotate(4deg)}
+.collage .stamp{position:absolute;z-index:6;bottom:6%;inset-inline-start:2%;width:100px;height:100px;border-radius:50%;
+  background:var(--mint);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;line-height:1.4;
+  transform:rotate(8deg);box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.collage .stamp b{display:block;font-family:var(--f-disp);font-size:24px;line-height:1}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:clamp(16px,2.6vh,26px);padding:12px 0;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.hero-foot .avail{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.hero-foot .avail b{width:8px;height:8px;border-radius:50%;background:#25b36b;box-shadow:0 0 0 4px rgba(37,179,107,.16)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;min-height:0}.collage{order:2;min-height:clamp(300px,46vh,420px);margin-bottom:18px}
+  .collage .shot{padding:7px 7px 24px}}
+@media(max-width:600px){h1.hero-h{font-size:clamp(46px,13vw,64px)}}
 
-/* ============ SECTION FRAME ============ */
-.sec{padding:clamp(72px,9vw,128px) var(--gutter);border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800}
-.sec-head .kicker{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
-.sec-head .kicker .idx{font-family:var(--f-display);font-weight:700;color:var(--lead);font-size:.95rem}
+/* ticker */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:11px 0;margin-top:clamp(8px,1.6vh,16px)}
+.ticker-track{display:flex;white-space:nowrap;animation:tk 38s linear infinite;will-change:transform}
+.ticker-track span{font-family:var(--f-disp);font-weight:700;font-size:13px;margin-inline:18px;display:inline-flex;align-items:center;gap:18px}
+.ticker-track b{color:var(--sun);font-size:15px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ============ STATS (signature) ============ */
-.stats-row{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,32px);
-  padding:clamp(16px,3vw,40px) 0;flex-wrap:nowrap}
-.stat{--tilt:-3deg;aspect-ratio:63/88;width:clamp(128px,19vw,236px);flex:none;
-  background:var(--paper);color:#141008;border-radius:calc(clamp(128px,19vw,236px)*.07);
-  box-shadow:var(--shadow-card);padding:clamp(12px,1.6vw,22px);
-  display:flex;flex-direction:column;text-align:start;
-  transform:rotate(var(--tilt)) translateY(46px);opacity:0;
-  transition:transform .9s var(--eo),opacity .7s,box-shadow .4s}
-.stat.in{transform:rotate(calc(var(--tilt)*.4)) translateY(0);opacity:1}
-.stat:nth-child(1){--tilt:-4.5deg}
-.stat:nth-child(2){--tilt:3deg}
-.stat:nth-child(3){--tilt:-2.5deg}
-.stat:nth-child(4){--tilt:4deg}
-@media(hover:hover){
-  .stat:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 40px 70px -22px rgba(18,13,3,.65)}
-  .stat:hover .stat-line{background:var(--pink)}
+/* stats */
+.stats{padding:clamp(40px,7vh,80px) var(--pad);max-width:1500px;margin:0 auto}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,4vh,36px)}
+.sec-top h2{font-weight:900;font-size:clamp(30px,4.4vw,60px);line-height:1}
+.sec-top .idx{font-family:var(--f-mono);font-size:11px;color:var(--mut)}
+.sec-top p{max-width:38ch;color:var(--mut);font-size:13.5px;line-height:1.8}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:clamp(22px,4vh,40px)}
+.stat{position:relative;padding:clamp(20px,3vw,34px) clamp(16px,2.2vw,28px);min-height:clamp(220px,30vh,330px);
+  display:flex;flex-direction:column;justify-content:space-between;border-inline-end:1px solid rgba(20,17,15,.14);
+  background:var(--paper);transition:transform .5s var(--ease),box-shadow .5s}
+.stat:last-child{border:0}
+.stat:nth-child(1){background:var(--sun)}
+.stat:nth-child(2){background:var(--mint)}
+.stat:nth-child(3){background:var(--sky)}
+.stat:nth-child(4){background:var(--peach)}
+.stat:hover{transform:translateY(-6px);box-shadow:0 22px 46px -24px rgba(20,17,15,.4);z-index:2}
+.stat .k{font-size:12px;font-weight:600;color:rgba(20,17,15,.66)}
+.stat .big{font-family:var(--f-disp);font-weight:900;font-size:clamp(60px,8.6vw,124px);line-height:.84;letter-spacing:-.03em;
+  transform:rotate(-4deg);transform-origin:right bottom;margin-block:auto;direction:ltr;text-align:start}
+.stat .cap{font-size:12px;color:rgba(20,17,15,.7);line-height:1.6}
+.stat .cap b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+@media(max-width:800px){.stat-grid{grid-template-columns:1fr 1fr}.stat{min-height:200px}.stat:nth-child(2){border-inline-end:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid rgba(20,17,15,.14)}}
+@media(max-width:440px){.stat-grid{grid-template-columns:1fr}.stat{min-height:170px;border-bottom:1px solid rgba(20,17,15,.14)}}
+
+/* spotlight */
+.spot{background:var(--paper2);padding:clamp(46px,8vh,90px) 0;border-block:1px solid var(--line);overflow:hidden}
+.spot-in{max-width:1500px;margin:0 auto;padding-inline:var(--pad)}
+.spot-stage{margin-top:clamp(6px,1.4vh,14px);display:grid;
+  grid-template-columns:1.05fr .95fr;align-items:end;gap:20px}
+.spot-name{position:static;margin:clamp(16px,3vh,30px) 0 clamp(12px,2vh,20px);font-family:var(--f-disp);font-weight:900;
+  font-size:clamp(56px,10.5vw,156px);line-height:.86;color:var(--hot);white-space:nowrap;letter-spacing:normal}
+.spot-name:empty{display:none}
+.spot-img{position:relative;z-index:2;grid-column:2;justify-self:center;width:min(84%,410px);background:#fff;padding:12px;
+  border-radius:10px;box-shadow:0 40px 80px -34px rgba(20,17,15,.5);transform:rotate(-2.5deg);
+  transition:transform .6s var(--ease),opacity .3s}
+.spot-img img{border-radius:4px;width:100%;height:auto}
+.spot-img:hover{transform:rotate(0) scale(1.015)}
+.spot-list{grid-column:1;z-index:3;list-style:none;padding:0;margin:0;align-self:end;width:100%;max-width:430px;justify-self:end}
+.spot-list button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:start;padding:13px 0;border-top:1px solid rgba(20,17,15,.25);transition:padding .3s,color .3s}
+.spot-list button:hover,.spot-list button[aria-current="true"]{padding-inline-start:10px;color:var(--hot)}
+.spot-list .no{font-family:var(--f-mono);font-size:10px;opacity:.6;flex:none}
+.spot-list .nm{font-family:var(--f-disp);font-weight:800;font-size:clamp(17px,1.7vw,24px);line-height:1.2}
+.spot-list .tg{font-size:11.5px;color:var(--mut);margin-inline-start:auto;text-align:end;flex:none;max-width:45%}
+.spot-list button:hover .tg{color:inherit}
+@media(max-width:900px){
+  .spot-stage{grid-template-columns:1fr;min-height:0;gap:24px}
+  .spot-name{position:static;transform:none;font-size:clamp(48px,15vw,90px);white-space:normal;margin-bottom:12px}
+  .spot-img{grid-column:1;width:min(88%,380px);transform:rotate(-1.5deg)}
+  .spot-list{grid-column:1;justify-self:stretch;max-width:none;align-self:auto}
+  .spot-list .tg{display:none}
 }
-.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stat-top .mono{color:rgba(20,16,8,.5);letter-spacing:.14em}
-.stat-num{font-family:var(--f-display);font-weight:900;font-size:clamp(2.5rem,5.4vw,4.4rem);
-  line-height:1.1;margin-top:auto;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:left}
-html[dir="rtl"] .stat-num{text-align:right}
-.stat-unit{font-weight:700;font-size:clamp(.85rem,1.3vw,1.05rem);margin-top:2px}
-.stat-line{height:3px;width:34px;background:#141008;border-radius:3px;margin:10px 0 8px;transition:background .3s}
-.stat-desc{font-size:clamp(.68rem,1vw,.8rem);line-height:1.55;color:rgba(20,16,8,.66);font-weight:600}
-.stats-note{margin-top:36px;color:var(--tx-faint);font-size:.85rem;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.stats-note .dot{width:4px;height:4px;border-radius:50%;background:var(--lead)}
 
-/* ============ WORKS ============ */
-.works-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
-  scroll-padding-inline:var(--gutter);padding:4px;margin:-4px;scrollbar-width:none;flex:1;min-width:0}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;
-  font-size:.86rem;font-weight:600;color:var(--tx-dim);
-  transition:transform .25s var(--eo),color .25s,border-color .25s,background .25s}
-.chip .n{font-family:var(--f-mono);font-size:.68rem;color:var(--tx-faint);font-variant-numeric:tabular-nums}
-.chip:hover{transform:translateY(-2px);color:var(--pink);border-color:var(--pink)}
-.chip[aria-pressed="true"]{border-color:var(--lead);color:var(--lead)}
-.chip[aria-pressed="true"] .n{color:var(--lead)}
-.modes{display:flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;flex:none}
-.mode{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
-  font-size:.85rem;font-weight:600;color:var(--tx-dim);transition:.25s}
-.mode svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
-.mode[aria-pressed="true"]{background:var(--paper);color:#141008}
-.count-line{margin-bottom:28px;display:flex;align-items:center;gap:10px;color:var(--tx-dim);font-size:.9rem;font-weight:600}
-.count-line .num{color:var(--tx);font-size:.9rem}
+/* work grid */
+.works{padding:clamp(46px,8vh,90px) var(--pad);max-width:1500px;margin:0 auto}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:clamp(18px,3vh,26px) 0 clamp(22px,4vh,34px)}
+.fchip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-size:12.5px;font-weight:500;transition:.25s}
+.fchip b{font-family:var(--f-mono);font-size:10px;font-weight:400;opacity:.55;margin-inline-start:5px}
+.fchip:hover{border-color:var(--ink)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wgrid{columns:320px;column-gap:clamp(14px,2vw,26px)}
+.wcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:start;
+  transition:transform .5s var(--ease),box-shadow .5s;display:inline-flex;flex-direction:column;width:100%;
+  break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 clamp(16px,2.4vw,26px)}
+.wcard:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(20,17,15,.5)}
+.wcard .im{position:relative;overflow:hidden;background:#eee8dc}
+.wcard .im img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.wcard:hover .im img{transform:scale(1.03)}
+.wcard .im .go{position:absolute;inset-inline-end:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:14px;opacity:0;transform:translateY(8px);transition:.35s}
+.wcard:hover .im .go{opacity:1;transform:none}
+.wcard .cap{padding:13px 15px 15px;display:flex;align-items:center;gap:10px;background:inherit}
+.wcard:nth-child(6n+1) .cap{background:var(--sun)}
+.wcard:nth-child(6n+3) .cap{background:var(--mint)}
+.wcard:nth-child(6n+5) .cap{background:var(--lilac)}
+.wcard .cap .b{font-family:var(--f-disp);font-weight:800;font-size:16px;line-height:1.3}
+.wcard .cap .t{font-size:11px;color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcard .cap .y{font-family:var(--f-mono);font-size:10px;color:rgba(20,17,15,.6)}
+.wcard:nth-child(6n+1) .cap .t,.wcard:nth-child(6n+3) .cap .t,.wcard:nth-child(6n+5) .cap .t{color:rgba(20,17,15,.7)}
+.wmore{display:flex;justify-content:center;margin-top:clamp(24px,4vh,40px)}
+@media(max-width:980px){.wgrid{columns:280px}}
+@media(max-width:600px){.wgrid{columns:1}}
 
-/* grid mode — cream cards, native ratios, masonry */
-#grid{columns:300px 3;column-gap:24px}
-#grid .card{break-inside:avoid;display:block;width:100%;text-align:start;background:var(--paper);
-  color:#141008;border-radius:var(--radius);padding:10px 10px 0;margin-bottom:24px;
-  box-shadow:0 0 0 0 rgba(18,13,3,0);transition:transform .35s var(--eo),box-shadow .35s}
-#grid .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
-.card-media{display:block;border-radius:8px;overflow:hidden;background:var(--paper-2)}
-.card-media img{width:100%;height:auto}
-#grid .card-cap{display:flex;align-items:baseline;gap:10px;padding:12px 6px 14px}
-.card-brand{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-tag{color:rgba(20,16,8,.55);font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.card-meta{font-family:var(--f-mono);font-size:.66rem;color:rgba(20,16,8,.5);flex:none;font-variant-numeric:tabular-nums}
-/* binder mode */
-#binder{display:none}
-[data-mode="binder"] #grid{display:none}
-[data-mode="binder"] #binder{display:block}
-.page{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line);align-items:center}
-.page-no{font-family:var(--f-mono);font-size:.72rem;color:var(--tx-faint);letter-spacing:.1em;
-  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start;padding-top:6px}
-.page-media{display:block;background:var(--paper);border-radius:10px;padding:14px;
-  height:min(58vh,520px);width:100%;transition:transform .35s var(--eo)}
-.page-media:hover{transform:scale(1.008)}
-.page-media img{height:100%;width:auto;max-width:100%;margin-inline:auto;object-fit:contain}
-.page-cap{grid-column:2;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;color:var(--tx-dim);font-size:.88rem;font-weight:600}
-.page-cap b{color:var(--tx);font-weight:700}
-.page-cap .mono{letter-spacing:.1em}
-.works-empty{padding:60px 0;color:var(--tx-faint)}
+/* brands */
+.brands{background:var(--ink);color:var(--paper);padding:clamp(46px,8vh,90px) var(--pad)}
+.brands-in{max-width:1500px;margin:0 auto}
+.brands .sec-top p{color:rgba(250,246,238,.62)}
+.brands .sec-top .idx{color:rgba(250,246,238,.5)}
+.brands h2{color:var(--paper)}
+.blogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:clamp(20px,3vh,30px)}
+.blogo{background:var(--paper);border-radius:10px;min-height:96px;display:grid;place-items:center;padding:16px;
+  transition:transform .4s var(--ease),background .3s}
+.blogo:hover{transform:translateY(-4px) rotate(-1deg);background:#fffdf8}
+.blogo img{max-height:44px;width:auto;max-width:100%;object-fit:contain}
+.blogo span{font-family:var(--f-disp);font-weight:800;font-size:18px;color:var(--ink)}
+.brands-note{margin-top:18px;font-size:12px;color:rgba(250,246,238,.5)}
 
-/* ============ BRANDS ============ */
-.brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
-.brand-plate{background:var(--paper);border-radius:12px;min-height:88px;display:flex;align-items:center;justify-content:center;
-  padding:16px;position:relative;transition:transform .3s var(--eo)}
-.brand-plate::after{content:"";position:absolute;inset-inline:16px;bottom:12px;height:2px;background:var(--pink);
-  border-radius:2px;transform:scaleX(0);transition:transform .35s var(--eo)}
-@media(hover:hover){.brand-plate:hover{transform:translateY(-4px)}.brand-plate:hover::after{transform:scaleX(1)}}
-.brand-plate img{max-height:34px;width:auto;max-width:82%;object-fit:contain}
-.brand-plate .fallback{font-family:var(--f-display);font-weight:800;color:#141008;font-size:1rem}
+/* cv */
+.cv{padding:clamp(46px,8vh,90px) var(--pad);max-width:1500px;margin:0 auto}
+.cv-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.cv-hero h2{font-weight:900;font-size:clamp(40px,7.4vw,110px);line-height:.9}
+.cv-hero .sub{font-size:12.5px;color:var(--mut);margin-top:10px;max-width:34ch}
+.cv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cv-body{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(26px,4vw,60px);margin-top:clamp(26px,4vh,42px)}
+.cv-body h3{font-size:20px;font-weight:800;margin:0 0 12px}
+.cv-body p{font-size:14px;line-height:1.95;color:#4a443c;margin-bottom:14px;max-width:62ch}
+.cv-quote{font-family:var(--f-disp);font-weight:800;font-size:clamp(19px,2.2vw,27px);line-height:1.5;color:var(--ink);
+  border-inline-start:5px solid var(--hot);padding-inline-start:16px;margin:22px 0}
+.spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.spec .k{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:11.5px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(26px,4vh,40px)}
+.mcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;position:relative;overflow:hidden}
+.mcard b{display:block;font-family:var(--f-disp);font-size:44px;font-weight:900;line-height:1;color:var(--hot);opacity:.9}
+.mcard h4{font-size:14.5px;font-weight:700;margin:10px 0 6px}
+.mcard p{font-size:12.5px;color:var(--mut);line-height:1.8}
+.path{margin-top:clamp(30px,5vh,50px);border-top:2px solid var(--ink);padding-top:16px}
+.path h3{font-size:13px;font-weight:700;margin-bottom:16px;color:var(--mut)}
+.path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.path li{padding-inline-end:14px;border-inline-end:1px solid var(--line)}
+.path li:last-child{border:0}
+.path .yr{font-family:var(--f-disp);font-weight:900;font-size:clamp(20px,2.4vw,30px);line-height:1;margin-bottom:6px}
+.path .t{font-size:12px;font-weight:700;line-height:1.5;margin-bottom:3px}
+.path .d{font-size:10.5px;color:var(--mut);line-height:1.7}
+@media(max-width:900px){.cv-body{grid-template-columns:1fr}.method{grid-template-columns:1fr}.path ol{grid-template-columns:1fr 1fr}
+  .path li{border:0;padding:0 0 14px}}
 
-/* ============ CV — dark drawers ============ */
-#cv{background:var(--ink-2)}
-.cv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
-.btn-print{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-strong);border-radius:999px;
-  padding:12px 22px;font-weight:600;font-size:.9rem;color:var(--tx-dim);transition:.3s}
-.btn-print svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
-.btn-print:hover{background:var(--lead);border-color:var(--lead);color:#141008}
-.drawer{border-top:1px solid var(--line)}
-.drawer:last-of-type{border-bottom:1px solid var(--line)}
-.drawer-head{width:100%;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px;
-  padding:26px 0;text-align:start}
-.drawer-head .d-idx{font-family:var(--f-display);font-weight:700;color:var(--lead);font-size:1.05rem}
-.drawer-head .d-title{font-family:var(--f-display);font-weight:800;font-size:clamp(1.25rem,3vw,1.9rem);
-  color:var(--tx);transition:transform .35s var(--eo),color .3s}
-html[dir="ltr"] .drawer-head .d-title{font-family:var(--f-latin)}
-.drawer-head:hover .d-title{color:var(--lead);transform:translateX(-8px)}
-html[dir="ltr"] .drawer-head:hover .d-title{transform:translateX(8px)}
-.d-x{width:36px;height:36px;border:1px solid var(--line-strong);border-radius:50%;display:flex;
-  align-items:center;justify-content:center;transition:transform .4s var(--eo),border-color .3s}
-.d-x svg{width:14px;height:14px;stroke:var(--tx-dim);stroke-width:1.8;fill:none}
-.drawer-head[aria-expanded="true"] .d-x{transform:rotate(45deg);border-color:var(--lead)}
-.drawer-head[aria-expanded="true"] .d-x svg{stroke:var(--lead)}
-.drawer-body{padding:4px 0 40px 72px;color:var(--tx-dim)}
-.cv-bio{max-width:62ch;font-size:1.05rem;line-height:1.95}
-.cv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px;counter-reset:pr}
-.cv-list li{position:relative;padding-inline-start:40px;counter-increment:pr;line-height:1.7}
-.cv-list li::before{content:counter(pr,decimal-leading-style);font-family:var(--f-display);font-weight:800;
-  color:var(--lead);position:absolute;inset-inline-start:0;top:0;font-size:.95rem}
-@counter-style decimal-leading-style{system:numeric;symbols:"٠" "١" "٢" "٣" "٤" "٥" "٦" "٧" "٨" "٩";pad:2 "٠"}
-.skill-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px}
-.skill-list li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--tx)}
-.xp{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
-.xp:first-child{border-top:0;padding-top:0}
-.xp .xp-when{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--tx-faint);
-  direction:ltr;unicode-bidi:isolate;text-align:start;padding-top:5px}
-html[dir="rtl"] .xp .xp-when{text-align:end}
-.xp b{display:block;color:var(--tx);font-weight:700;font-size:1.05rem;margin-bottom:4px}
-.xp p{font-size:.95rem;max-width:62ch}
-.tools{display:flex;flex-wrap:wrap;gap:10px}
-.tool{border:1px solid var(--line-strong);border-radius:999px;padding:10px 18px;font-size:.88rem;font-weight:600;color:var(--tx)}
-.tool small{color:var(--tx-faint);font-family:var(--f-mono);font-size:.66rem;margin-inline-start:6px}
-.path{list-style:none;margin:0;padding:0;position:relative}
-.path::before{content:"";position:absolute;inset-inline-start:7px;top:10px;bottom:10px;width:1px;background:var(--line-strong)}
-.path li{position:relative;padding:0 0 26px 0;padding-inline-start:40px}
-.path li:last-child{padding-bottom:0}
-.path i{position:absolute;inset-inline-start:0;top:7px;width:15px;height:15px;border-radius:50%;
-  border:1px solid var(--line-strong);background:var(--ink-2)}
-.path li:last-child i{background:var(--lead);border-color:var(--lead)}
-.path b{color:var(--tx);font-weight:700}
-.path .yr{font-family:var(--f-mono);font-size:.7rem;color:var(--lead);direction:ltr;unicode-bidi:isolate;margin-inline-end:10px}
-.print-head{display:none}
+/* contact */
+.contact{background:var(--hot);color:#fff;padding:clamp(50px,9vh,100px) var(--pad) 0;position:relative;overflow:hidden}
+.contact-in{max-width:1500px;margin:0 auto;position:relative;z-index:2}
+.contact .k{color:rgba(255,255,255,.75);margin-bottom:16px}
+.contact h2{font-weight:900;font-size:clamp(38px,7vw,100px);line-height:.98;max-width:20ch}
+.contact h2{margin-bottom:clamp(20px,3.4vh,32px)}
+.contact p{margin-top:0;max-width:52ch;color:rgba(255,255,255,.86);font-size:14.5px;line-height:1.9}
+.contact .mail{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,4vh,36px);background:#fff;color:var(--ink);
+  padding:16px 28px;border-radius:999px;font-family:var(--f-en);font-size:clamp(14px,2vw,24px);font-weight:700;
+  transition:transform .3s var(--ease),background .3s}
+.contact .mail:hover{transform:translateY(-3px);background:var(--sun)}
+.contact .ctags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.contact .ctags span{font-size:11.5px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 13px}
+.contact .ghost{position:absolute;inset-inline-end:-2%;bottom:-8%;font-family:var(--f-disp);font-weight:900;
+  font-size:clamp(120px,26vw,420px);line-height:.7;color:rgba(255,255,255,.09);z-index:1;pointer-events:none;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(46px,8vh,80px);padding:18px 0;
+  border-top:1px solid rgba(255,255,255,.32);font-size:11.5px;color:rgba(255,255,255,.8)}
 
-/* ============ CONTACT / FOOTER ============ */
-#contact{background:var(--lead);color:#141008;border-top:0;padding:clamp(64px,8vw,110px) var(--gutter) 28px}
-#contact .mono{color:rgba(20,16,8,.55)}
-#contact h2{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:900;max-width:14ch;margin:14px 0 32px;letter-spacing:normal}
-html[dir="ltr"] #contact h2{max-width:18ch}
-.mail-big{display:inline-block;color:#141008;text-decoration:none;font-weight:700;
-  font-family:var(--f-mono);font-size:clamp(1rem,3.2vw,1.7rem);letter-spacing:0;
-  border-bottom:3px solid #141008;padding-bottom:6px;transition:.25s}
-.mail-big:hover{color:#7a1449;border-color:#7a1449}
-.contact-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
-.contact-links a{color:rgba(20,16,8,.72);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(20,16,8,.35);padding-bottom:2px;transition:.25s}
-.contact-links a:hover{color:#7a1449;border-color:#7a1449}
-.foot{margin-top:clamp(48px,7vw,88px);padding-top:22px;border-top:1px solid rgba(20,16,8,.2);
-  display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.foot img{height:46px;width:auto}
-.foot .rights{color:rgba(20,16,8,.6);font-size:.85rem;font-weight:600}
-.foot .base-link{margin-inline-start:auto;color:#141008;font-weight:700;font-size:.85rem;text-decoration:none;
-  border-bottom:1px solid rgba(20,16,8,.4);padding-bottom:2px;transition:.25s}
-.foot .base-link:hover{color:#7a1449;border-color:#7a1449}
+/* mini nav */
+.mini{position:fixed;inset-inline-end:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:7px;
+  background:rgba(250,246,238,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+  box-shadow:0 12px 30px -22px rgba(20,17,15,.6)}
+.mini a{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--mut);opacity:.68;transition:.25s}
+.mini a b{width:7px;height:7px;border-radius:50%;background:#cfc6b6;transition:.25s}
+.mini a.on{opacity:1;color:var(--ink);font-weight:600}
+.mini a.on b{background:var(--hot);box-shadow:0 0 0 4px rgba(255,61,110,.16)}
+.mini a span{background:var(--paper);padding:1px 5px;border-radius:4px}
+.mini.hide{opacity:0;pointer-events:none;transform:translateY(8px)}
+.mini{transition:opacity .3s,transform .3s}
+@media(max-width:1100px){.mini{display:none}}
 
-/* ============ LIGHTBOX ============ */
-dialog#lb{border:0;padding:0;background:var(--ink-2);color:var(--tx);max-width:none;width:100%;height:100%;
-  max-height:none;margin:auto;inset:0}
-dialog#lb::backdrop{background:rgba(9,9,7,.88)}
-.lb-wrap{display:grid;grid-template-columns:1fr 320px;height:100%}
-.lb-stage{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px);min-width:0;min-height:0}
-.lb-stage img{max-width:100%;max-height:calc(100svh - 96px);width:auto;height:auto;object-fit:contain;border-radius:8px}
-.lb-info{border-inline-start:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
-.lb-logo{align-self:flex-start;background:var(--paper);border-radius:10px;padding:10px 16px;min-height:52px;
-  display:flex;align-items:center}
-.lb-logo img{max-height:30px;width:auto;max-width:150px;object-fit:contain}
-.lb-logo .fallback{font-family:var(--f-display);font-weight:800;color:#141008;font-size:.9rem}
-.lb-brand{font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:var(--tx);line-height:1.4}
-.lb-tag{color:var(--tx-dim);font-size:1rem;font-weight:600}
-.lb-rows{border-top:1px solid var(--line)}
-.lb-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem}
-.lb-row .k{color:var(--tx-faint);font-weight:600}
-.lb-row .v{color:var(--tx);font-weight:600;text-align:end}
-.lb-row .v.num{font-size:.8rem}
-.lb-behance{display:inline-flex;align-items:center;gap:10px;color:var(--lead);text-decoration:none;font-weight:700;
-  border:1px solid rgba(255,214,51,.4);border-radius:999px;padding:11px 20px;font-size:.88rem;transition:.25s;align-self:flex-start}
-.lb-behance:hover{background:var(--lead);color:#141008}
-.lb-behance .arr{transition:transform .25s}
-.lb-behance:hover .arr{transform:translate(2px,-2px)}
-html[dir="rtl"] .lb-behance .arr{transform:scaleX(-1)}
-html[dir="rtl"] .lb-behance:hover .arr{transform:translate(-2px,-2px) scaleX(-1)}
-.lb-nav{position:fixed;bottom:22px;inset-inline:0;display:flex;justify-content:center;gap:10px;z-index:5}
-.lb-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-strong);background:var(--ink);
-  display:flex;align-items:center;justify-content:center;transition:.25s}
-.lb-btn svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:1.8}
-.lb-btn:hover{border-color:var(--pink);background:var(--ink-3)}
-.lb-btn:hover svg{stroke:var(--pink)}
-.lb-close{position:fixed;top:18px;inset-inline-end:18px;z-index:6}
-.lb-count{position:fixed;top:26px;inset-inline-start:26px;z-index:5;font-family:var(--f-mono);
-  font-size:.78rem;color:var(--tx-dim);letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
-html[dir="rtl"] .lb-count{inset-inline-start:auto;inset-inline-end:26px}
+/* lightbox */
+dialog#lb{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink)}
+dialog#lb::backdrop{background:rgba(20,17,15,.86);backdrop-filter:blur(4px)}
+.lb{width:100%;height:100%;display:grid;grid-template-columns:1fr minmax(270px,32%);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,3vw,44px);background:var(--paper)}
+.lb-stage{height:min(86svh,880px);display:grid;place-items:center;background:#fff;border-radius:8px;overflow:hidden;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-info h3{font-family:var(--f-disp);font-size:clamp(24px,2.6vw,38px);font-weight:900;margin:6px 0 8px;line-height:1.1}
+.lb-info .tag{color:var(--mut);font-size:13px;line-height:1.7}
+.lb-idx{font-family:var(--f-mono);font-size:11px;color:var(--hot);letter-spacing:.08em}
+.lb-dl{margin:14px 0 0;border-top:1px solid var(--line)}
+.lb-dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.lb-dl dt{color:var(--mut)}
+.lb-dl dd{margin:0}
+.lb-btns{display:flex;gap:8px;margin-top:16px}
+.lb-btns button{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.25s}
+.lb-btns button:hover{background:var(--ink);color:#fff}
+.lb-x{position:absolute;top:12px;inset-inline-end:14px;z-index:3;background:var(--ink);color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+@media(max-width:860px){.lb{grid-template-columns:1fr;align-content:center;gap:14px}.lb-stage{height:56svh}.lb-dl{display:none}}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--eo)}
-.reveal.in{opacity:1;transform:translateY(0)}
-
-/* ============ RESPONSIVE ============ */
-@media(max-width:1024px){
-  #grid{columns:260px 2}
-  .lb-wrap{grid-template-columns:1fr 280px}
-}
-@media(max-width:820px){
-  .nav-links{display:none}
-  .burger{display:block}
-  .stats-row{flex-wrap:wrap;gap:16px}
-  .stat{width:calc(50% - 8px)}
-  .page{grid-template-columns:1fr}
-  .page-no{padding-top:0;order:-1}
-  .page-cap{grid-column:1}
-  .lb-wrap{grid-template-columns:1fr;grid-template-rows:1fr auto}
-  .lb-stage{padding-bottom:8px}
-  .lb-stage img{max-height:calc(100svh - 240px)}
-  .lb-info{border-inline-start:0;border-top:1px solid var(--line);padding:18px 20px 96px;max-height:38vh}
-  .lb-rows{display:none}
-  .cv-list,.skill-list{grid-template-columns:1fr}
-  .drawer-body{padding-inline-start:0;padding-inline-end:0}
-  .xp{grid-template-columns:1fr;gap:4px}
-}
-@media(max-width:560px){
-  #grid{columns:1}
-  .stat{width:calc(50% - 8px)}
-  .hero h1{margin:16px 0 20px}
-  .sec{padding-inline:20px}
-}
-/* ============ REDUCED MOTION ============ */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  .reveal,.stat{opacity:1;transform:none}
-  .stat{transform:rotate(calc(var(--tilt)*.4))}
-  .hero-cue i::after{animation:none}
-}
-/* ============ PRINT (A4) ============ */
-@page{size:A4;margin:14mm}
 @media print{
-  html,body{background:#fff !important;color:#000 !important}
-  body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;font-weight:400}
-  .nav,.menu,.hero,#numbers,#works,#brands,#contact,dialog#lb,.skip,.btn-print,.hero-cue{display:none !important}
-  #cv{background:#fff !important;color:#000 !important;padding:0;border-top:0}
-  .print-head{display:block;margin-bottom:10mm}
-  .print-head h1{font-size:20pt;font-weight:700;color:#000;font-family:Arial,sans-serif}
-  .print-head p{font-size:10.5pt;color:#333}
-  .sec-head,.cv-head{margin-bottom:6mm}
-  .sec-head h2{font-size:15pt;color:#000;font-family:Arial,sans-serif}
-  .sec-head .kicker .idx,.drawer-head .d-idx,.cv-list li::before,.path .yr{color:#000 !important}
-  .drawer{border-top:1pt solid #999;break-inside:avoid-page}
-  .drawer-head{padding:4mm 0;grid-template-columns:10mm 1fr}
-  .d-x{display:none}
-  .drawer-head .d-title{color:#000;font-family:Arial,sans-serif;font-size:12.5pt;font-weight:700;transform:none !important}
-  .drawer[hidden]{display:block !important}
-  .drawer-body{display:block !important;padding:2mm 0 6mm 10mm;color:#222 !important}
-  .cv-bio{font-size:10.5pt;max-width:none}
-  .cv-list,.skill-list{grid-template-columns:1fr;gap:1mm}
-  .cv-list li::before{content:counter(pr) ". "}
-  .counter-reset-hack{display:none}
-  .skill-list li,.xp{border-color:#ccc}
-  .xp{grid-template-columns:32mm 1fr;gap:2mm;break-inside:avoid}
-  .xp .xp-when{color:#444;font-family:Arial;font-size:9pt}
-  .xp b{color:#000;font-size:10.5pt}
-  .xp p,.path li,.cv-list li,.skill-list li{font-size:10pt;color:#222}
-  .tools .tool{border-color:#bbb;color:#000;font-size:9.5pt;padding:1mm 3mm}
-  .tool small{color:#555}
-  .path::before{background:#bbb}
-  .path i{background:#fff;border-color:#888}
-  .path li:last-child i{background:#000;border-color:#000}
-  .path b{color:#000}
-  a{color:#000;text-decoration:none}
-  #contact .mono{color:#000}
+  @page{size:A4;margin:11mm}
+  body{background:#fff}
+  .nav,.menu,.hero,.stats,.ticker,.spot,.works,.brands,.contact,.mini,.skip,#lb,.cv-actions{display:none!important}
+  .cv{padding:5mm 0 0;max-width:none}
+  .cv-hero{padding-bottom:2.5mm}
+  .cv-hero h2{font-size:20pt;line-height:1}
+  .cv-hero .sub{font-size:7.5pt;margin-top:2mm}
+  .cv-body{grid-template-columns:1.3fr .7fr;gap:6mm;margin-top:4mm}
+  .cv-body h3{font-size:9.5pt;margin-bottom:2mm}
+  .cv-body p,.spec li,.path .d{font-size:7.2pt;line-height:1.45}
+  .cv-body p{margin-bottom:2mm}
+  .cv-quote{display:none}
+  .method{grid-template-columns:repeat(3,1fr)!important;gap:2.5mm;margin-top:3mm}
+  .mcard{padding:2.5mm;border-radius:0}
+  .mcard b{font-size:16pt}
+  .mcard h4{font-size:7.5pt;margin:1.5mm 0 1mm}
+  .mcard p{font-size:6.8pt;line-height:1.45}
+  .path{margin-top:0;padding-top:3mm;border-top-width:1px;break-before:page}
+  .path h3{font-size:8pt;margin-bottom:2mm}
+  .path ol{grid-template-columns:repeat(6,1fr)!important}
+  .path li{padding-inline-end:2mm;border-inline-end:1px solid #ddd}
+  .path .yr{font-size:11pt;margin-bottom:1mm}
+  .path .t{font-size:6.8pt;line-height:1.4}
+  .path .d{font-size:6.2pt;line-height:1.4}
+  .rv{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#works" data-ar="تخطَّ إلى الأعمال" data-en="Skip to works">تخطَّ إلى الأعمال</a>
-
-<!-- NAV -->
-<header class="nav" id="nav">
-  <a class="nav-logo" href="#top" aria-label="M Designer">
-    <img src="assets/brand/m-mark-blue.png" alt="شعار M Designer" width="37" height="26">
-    <b>M·DESIGNER</b>
+<a class="skip" href="#works">تخطّي إلى الأعمال</a>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="محمد المصري">
+    <img src="assets/brand/m-mark-ink.png" alt="" width="29" height="20">
+    <b data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</b>
   </a>
-  <nav class="nav-links" aria-label="التنقل الرئيسي">
-    <a href="#works" data-spy="works"><span data-ar="الأعمال" data-en="Works">الأعمال</span></a>
-    <a href="#brands" data-spy="brands"><span data-ar="العلامات" data-en="Brands">العلامات</span></a>
-    <a href="#cv" data-spy="cv"><span data-ar="السيرة" data-en="Résumé">السيرة</span></a>
-    <a href="#contact" data-spy="contact"><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
+  <nav class="nav-links" aria-label="التنقل">
+    <a href="#stats" data-ar="الأرقام" data-en="Numbers">الأرقام</a>
+    <a href="#spot" data-ar="مختارات" data-en="Featured">مختارات</a>
+    <a href="#works" data-ar="الأعمال" data-en="Work">الأعمال</a>
+    <a href="#cv" data-ar="السيرة" data-en="CV">السيرة</a>
   </nav>
-  <button class="nav-lang" id="langBtn" aria-label="Switch language">EN</button>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="فتح القائمة"><span></span><span></span></button>
-</header>
-
-<!-- MOBILE MENU -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="القائمة">
-  <a href="#works"><span class="num">01</span><span data-ar="الأعمال" data-en="Works">الأعمال</span></a>
-  <a href="#brands"><span class="num">02</span><span data-ar="العلامات" data-en="Brands">العلامات</span></a>
-  <a href="#cv"><span class="num">03</span><span data-ar="السيرة" data-en="Résumé">السيرة</span></a>
-  <a href="#contact"><span class="num">04</span><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
-  <div class="menu-foot">
-    <a class="link-ghost" style="font-size:1rem" href="mailto:muhammedwork7623@gmail.com" dir="ltr">muhammedwork7623@gmail.com</a>
-    <a class="link-ghost" style="font-size:1rem" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" dir="ltr">Behance ↗</a>
+  <div class="nav-right" style="display:flex;align-items:center;gap:8px">
+    <a class="nav-cta" href="#contact"><span data-ar="لنتكلم" data-en="Let us talk">لنتكلم</span><span aria-hidden="true">↗</span></a>
+    <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="burger" id="burger" aria-label="فتح القائمة"><i></i></button>
   </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="mx" id="menuX" aria-label="إغلاق">✕</button>
+  <a href="#stats" data-ar="الأرقام" data-en="Numbers">الأرقام</a>
+  <a href="#spot" data-ar="مختارات" data-en="Featured">مختارات</a>
+  <a href="#works" data-ar="الأعمال" data-en="Work">الأعمال</a>
+  <a href="#cv" data-ar="السيرة" data-en="CV">السيرة</a>
+  <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
 </div>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-top">
-      <span class="mono" dir="ltr">M·DESIGNER — SOCIAL ADS, MECCA</span>
-      <span class="mono" dir="ltr">EST. 2021 — <span id="heroWorks">71</span> ADS</span>
-    </div>
-    <h1 id="heroTitle"><span id="heroFit">
-      <span data-ar>تصميم إعلانات <span class="hl">توقف التمرير</span></span>
-      <span data-en dir="ltr">Ads that <span class="hl">stop the scroll</span></span>
-    </span></h1>
-    <div class="hero-sub">
-      <span data-ar>محمد المصري — مصمم جرافيك، إعلانات السوشيال ميديا</span>
-      <span data-en dir="ltr">Muhammad Al-Masri — Graphic designer, social media ads</span>
-      <i class="dot" aria-hidden="true"></i>
-      <span data-ar>مكة المكرمة</span>
-      <span data-en dir="ltr">Mecca, Saudi Arabia</span>
-    </div>
-    <div class="hero-cta">
-      <a class="btn-mail" href="mailto:muhammedwork7623@gmail.com">
-        <span dir="ltr">muhammedwork7623@gmail.com</span>
-        <span class="arr arr-i" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-ghost" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener">
-        <span data-ar>سجل الأعمال على بيهاينس</span>
-        <span data-en dir="ltr">Full portfolio on Behance</span> ↗
-      </a>
-    </div>
-    <div class="hero-cue" aria-hidden="true"><span class="mono" data-ar="مرِّر" data-en="SCROLL">مرِّر</span><i></i></div>
-  </section>
-
-  <!-- STATS — signature -->
-  <section class="sec" id="numbers" aria-labelledby="numbersTitle">
-    <div class="sec-head">
+  <section class="hero" aria-label="مقدمة">
+    <div class="hero-grid">
       <div>
-        <div class="kicker"><span class="idx num">٠٠</span><span class="mono" data-ar="التوقيع" data-en="SIGNATURE">التوقيع</span></div>
-        <h2 id="numbersTitle"><span data-ar>بالأرقام</span><span data-en dir="ltr">By the numbers</span></h2>
-      </div>
-      <p style="color:var(--tx-faint);max-width:36ch;font-size:.92rem" data-ar="أرقام موثّقة من سجل الحملات — انقر بطاقة لتنتقل إلى ما تقيسه." data-en="Numbers from the campaign log — click a card to jump to what it measures.">أرقام موثّقة من سجل الحملات — انقر بطاقة لتنتقل إلى ما تقيسه.</p>
-    </div>
-    <div class="stats-row" id="statsRow">
-      <button class="stat" data-goto="works-all" aria-label="71 تصميمًا — عرض كل الأعمال">
-        <span class="stat-top"><span class="mono" dir="ltr">ADS</span><span class="mono num" dir="ltr">01</span></span>
-        <span class="stat-num" data-count="71">0</span>
-        <span class="stat-unit" data-ar="تصميمًا إعلانيًا" data-en="Ad designs">تصميمًا إعلانيًا</span>
-        <span class="stat-line" aria-hidden="true"></span>
-        <span class="stat-desc" data-ar="كل تصميم بجملته العربية ومقاسه الكامل" data-en="Each with its Arabic line and full sizes">كل تصميم بجملته العربية ومقاسه الكامل</span>
-      </button>
-      <button class="stat" data-goto="brands" aria-label="39 علامة — الانتقال إلى شريط العلامات">
-        <span class="stat-top"><span class="mono" dir="ltr">BRANDS</span><span class="mono num" dir="ltr">02</span></span>
-        <span class="stat-num" data-count="39">0</span>
-        <span class="stat-unit" data-ar="علامة اشتغلت معها" data-en="Brands designed for">علامة اشتغلت معها</span>
-        <span class="stat-line" aria-hidden="true"></span>
-        <span class="stat-desc" data-ar="مطاعم وتطبيقات وألبان ومشروبات وتجزئة" data-en="Food, apps, dairy, drinks and retail">مطاعم وتطبيقات وألبان ومشروبات وتجزئة</span>
-      </button>
-      <button class="stat" data-goto="works-cats" aria-label="9 مجالات — تصفّح مجالات المعرض">
-        <span class="stat-top"><span class="mono" dir="ltr">FIELDS</span><span class="mono num" dir="ltr">03</span></span>
-        <span class="stat-num" data-count="9">0</span>
-        <span class="stat-unit" data-ar="مجالات إعلانية" data-en="Ad fields">مجالات إعلانية</span>
-        <span class="stat-line" aria-hidden="true"></span>
-        <span class="stat-desc" data-ar="من البيك والمراعي إلى القدية ودبي" data-en="From Al Baik and Almarai to Qiddiya and Dubai">من البيك والمراعي إلى القدية ودبي</span>
-      </button>
-      <button class="stat" data-goto="works-binder" aria-label="83 نسخة — فتح المعرض بوضع الدفتر">
-        <span class="stat-top"><span class="mono" dir="ltr">VERSIONS</span><span class="mono num" dir="ltr">04</span></span>
-        <span class="stat-num" data-count="83">0</span>
-        <span class="stat-unit" data-ar="نسخة ومقاسًا" data-en="Versions &amp; sizes">نسخة ومقاسًا</span>
-        <span class="stat-line" aria-hidden="true"></span>
-        <span class="stat-desc" data-ar="مربع 1:1 · طولي 4:5 · عرضي 16:9 لكل حملة" data-en="1:1 square · 4:5 portrait · 16:9 landscape">مربع 1:1 · طولي 4:5 · عرضي 16:9 لكل حملة</span>
-      </button>
-    </div>
-    <p class="stats-note"><span class="dot" aria-hidden="true"></span><span data-ar="مصدر الأرقام: سجل الإنتاج — 71 عملًا · 83 صورة · 39 علامة · 38 عميلًا" data-en="Source: production log — 71 works · 83 images · 39 brands · 38 clients">مصدر الأرقام: سجل الإنتاج — 71 عملًا · 83 صورة · 39 علامة · 38 عميلًا</span></p>
-  </section>
-
-  <!-- WORKS -->
-  <section class="sec" id="works" aria-labelledby="worksTitle">
-    <div class="sec-head">
-      <div>
-        <div class="kicker"><span class="idx num">٠١</span><span class="mono" data-ar="المعرض" data-en="GALLERY">المعرض</span></div>
-        <h2 id="worksTitle"><span data-ar>سجل الأعمال</span><span data-en dir="ltr">The work log</span></h2>
-      </div>
-      <div class="modes" role="group" aria-label="وضع العرض">
-        <button class="mode" data-mode="grid" aria-pressed="true">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.4" height="5.4" rx="1"/><rect x="9.1" y="1.5" width="5.4" height="5.4" rx="1"/><rect x="1.5" y="9.1" width="5.4" height="5.4" rx="1"/><rect x="9.1" y="9.1" width="5.4" height="5.4" rx="1"/></svg>
-          <span data-ar="شبكة" data-en="Grid">شبكة</span>
-        </button>
-        <button class="mode" data-mode="binder" aria-pressed="false">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h4"/></svg>
-          <span data-ar="دفتر" data-en="Binder">دفتر</span>
-        </button>
-      </div>
-    </div>
-    <div class="works-bar">
-      <div class="chips" id="chips" role="group" aria-label="فلترة المجالات"></div>
-    </div>
-    <p class="count-line"><span id="countTxt"></span><span aria-hidden="true">·</span><span data-ar="انقر أي عمل لعرضه بالكامل" data-en="Click any piece to view it in full">انقر أي عمل لعرضه بالكامل</span></p>
-    <div id="worksBox" data-mode="grid">
-      <div id="grid"></div>
-      <div id="binder"></div>
-    </div>
-  </section>
-
-  <!-- BRANDS -->
-  <section class="sec" id="brands" aria-labelledby="brandsTitle">
-    <div class="sec-head">
-      <div>
-        <div class="kicker"><span class="idx num">٠٢</span><span class="mono" data-ar="العلامات" data-en="BRANDS">العلامات</span></div>
-        <h2 id="brandsTitle"><span data-ar>على لوحات ورقية</span><span data-en dir="ltr">On paper plates</span></h2>
-      </div>
-      <p style="color:var(--tx-faint);max-width:34ch;font-size:.92rem" data-ar="الشعارات الرسمية للعلامات التي اشتغلت معها — دائمًا على ورق فاتح، لا على داكن." data-en="Official logos of the brands I worked with — always on light paper, never on dark.">الشعارات الرسمية للعلامات التي اشتغلت معها — دائمًا على ورق فاتح، لا على داكن.</p>
-    </div>
-    <div class="brands-grid" id="brandsGrid"></div>
-  </section>
-
-  <!-- CV -->
-  <section class="sec" id="cv" aria-labelledby="cvTitle">
-    <div class="print-head">
-      <h1>محمد المصري — Muhammad Al-Masri</h1>
-      <p>مصمم جرافيك، إعلانات السوشيال ميديا — مكة المكرمة، السعودية · muhammedwork7623@gmail.com · behance.net/M_Designer_Original</p>
-    </div>
-    <div class="cv-head">
-      <div>
-        <div class="kicker"><span class="idx num">٠٣</span><span class="mono" data-ar="السيرة الذاتية" data-en="RÉSUMÉ">السيرة الذاتية</span></div>
-        <h2 id="cvTitle"><span data-ar>السيرة، فصلًا فصلًا</span><span data-en dir="ltr">The résumé, chapter by chapter</span></h2>
-      </div>
-      <button class="btn-print" id="printBtn">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V1.5h8V6M4 11H1.5V6h13v5H12M4 8.5h8v6H4z"/></svg>
-        <span data-ar="نسخة قابلة للطباعة" data-en="Printable version">نسخة قابلة للطباعة</span>
-      </button>
-    </div>
-
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv1">
-        <span class="d-idx num">٠١</span><span class="d-title"><span data-ar="نبذة" data-en="Profile">نبذة</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv1" hidden>
-        <p class="cv-bio">
-          <span data-ar>مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير. أبني الإعلان من الجملة أولًا — صياغة عربية تُقرأ في ثانية واحدة — ثم منتج يبدو شهيًا داخل الكادر، ثم تكوين يحمّل الفكرة كاملة دون زحمة. ثلاث سنوات على Photoshop، وسنتان على Illustrator، ومونتاج إعلاني على CapCut، وسنتان على إنتاج الصور بالذكاء الاصطناعي (نماذج جوجل) مع معالجة يدوية لكل ناتج.</span>
-          <span data-en dir="ltr">Muhammad Al-Masri, a graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising. The ad is built from the sentence first — Arabic copy that reads in one second — then an appetising product inside the frame, then a composition that carries the idea. Three years of Photoshop, two of Illustrator, ad editing in CapCut, and two years of generative imagery with hand finishing on every output.</span>
-        </p>
-      </div>
-    </div>
-
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv2">
-        <span class="d-idx num">٠٢</span><span class="d-title"><span data-ar="منهج العمل" data-en="Method">منهج العمل</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv2" hidden>
-        <ul class="cv-list">
-          <li><span data-ar><b>الجملة أولًا:</b> العنوان العربي يُقرأ في ثانية.</span><span data-en dir="ltr"><b>Sentence first:</b> the Arabic headline reads in one second.</span></li>
-          <li><span data-ar><b>المنتج بطل:</b> عنصر واحد مسيطر على الكادر.</span><span data-en dir="ltr"><b>The product is the hero:</b> one dominant element.</span></li>
-          <li><span data-ar><b>لون العلامة يقود الخلفية.</b></span><span data-en dir="ltr"><b>The brand color drives the background.</b></span></li>
-          <li><span data-ar><b>إضاءة وظل حقيقيان</b> — لا تعتيم شكلي.</span><span data-en dir="ltr"><b>Real light and real shadow</b> — no fake dimming.</span></li>
-          <li><span data-ar><b>التايبوغرافي العربي بلا تمييز حروف.</b></span><span data-en dir="ltr"><b>Arabic typography without letter distortion.</b></span></li>
-          <li><span data-ar><b>تسليم الحملة كاملة:</b> مربع 1:1 · طولي 4:5 · عرضي 16:9.</span><span data-en dir="ltr"><b>Full campaign delivery:</b> 1:1 square · 4:5 portrait · 16:9 landscape.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv3">
-        <span class="d-idx num">٠٣</span><span class="d-title"><span data-ar="المهارات الأساسية" data-en="Core skills">المهارات الأساسية</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv3" hidden>
-        <ul class="skill-list">
-          <li><span data-ar>تصميم إعلانات السوشيال ميديا</span><span data-en dir="ltr">Social media ad design</span></li>
-          <li><span data-ar>التايبوغرافي العربي</span><span data-en dir="ltr">Arabic typography</span></li>
-          <li><span data-ar>تكوين ودمج المنتجات والقصّ الدقيق</span><span data-en dir="ltr">Composition, product blending &amp; precise cutouts</span></li>
-          <li><span data-ar>الهوية وأنظمة السوشيال</span><span data-en dir="ltr">Brand identity &amp; social systems</span></li>
-          <li><span data-ar>مونتاج الفيديو الإعلاني (CapCut)</span><span data-en dir="ltr">Ad video editing (CapCut)</span></li>
-          <li><span data-ar>إنتاج الصور بالذكاء الاصطناعي مع معالجة يدوية</span><span data-en dir="ltr">Generative AI imagery with hand finishing</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv4">
-        <span class="d-idx num">٠٤</span><span class="d-title"><span data-ar="الخبرة" data-en="Experience">الخبرة</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv4" hidden>
-        <div class="xp">
-          <span class="xp-when">2022 — NOW</span>
-          <div><b><span data-ar>مصمم جرافيك مستقل — إعلانات السوشيال ميديا</span><span data-en dir="ltr">Independent graphic designer — social media ads</span></b>
-            <p><span data-ar>إنتاج تصاميم إعلانية بالعربي لعلامات في المطاعم والأغذية والمشروبات والسلع الاستهلاكية والتجزئة والسياحة، وتسليم كل حملة بكل المقاسات.</span><span data-en dir="ltr">Producing Arabic ad designs for brands across restaurants, food and beverage, FMCG, retail and tourism — every campaign delivered in every size.</span></p>
-          </div>
+        <span class="eyebrow"><span class="dot"></span><span data-ar="متاح للعمل — 2026" data-en="Available for work — 2026">متاح للعمل — 2026</span></span>
+        <h1 class="hero-h" id="heroH"></h1>
+        <div class="hero-role" id="heroRole"></div>
+        <p class="lede" id="heroLede"></p>
+        <div class="hero-cta">
+          <a class="pill solid" href="#works"><span data-ar="شوف الأعمال" data-en="See the work">شوف الأعمال</span><span aria-hidden="true">↓</span></a>
+          <a class="pill line" href="mailto:muhammedwork7623@gmail.com" data-ar="راسلني" data-en="Email me">راسلني</a>
         </div>
-        <div class="xp">
-          <span class="xp-when">2021 — 2024</span>
-          <div><b><span data-ar>أنظمة هوية ومحتوى — مشروع شخصي</span><span data-en dir="ltr">Identity &amp; content systems — personal project</span></b>
-            <p><span data-ar>هوية بصرية كاملة وإطار محتوى موحّد، أسّست الدقة في التسليم المتكرر.</span><span data-en dir="ltr">Full visual identities and a unified content frame — the foundation of repeatable, precise delivery.</span></p>
-          </div>
-        </div>
-        <div class="xp">
-          <span class="xp-when">FEB 2025 — NOW</span>
-          <div><b><span data-ar>النشر المهني على بيهاينس</span><span data-en dir="ltr">Professional publishing on Behance</span></b>
-            <p><span data-ar>معرض أعمال منسّق، مشروع لكل حملة، أكثر من 60 إعلانًا منشورًا لعلامات سعودية، و12 مشروعًا موثّقًا.</span><span data-en dir="ltr">A curated portfolio, one project per campaign, 60+ published ads for Saudi brands, and 12 documented case studies.</span></p>
-          </div>
+        <div class="hero-meta">
+          <span><i></i><span data-ar="مكة المكرمة، السعودية" data-en="Mecca, Saudi Arabia">مكة المكرمة، السعودية</span></span>
+          <span><i></i><span data-ar="عربي / إنجليزي" data-en="Arabic / English">عربي / إنجليزي</span></span>
+          <span><i></i><span data-ar="71 تصميمًا · 39 علامة" data-en="71 designs · 39 brands">71 تصميمًا · 39 علامة</span></span>
         </div>
       </div>
+      <div class="collage" id="collage" aria-hidden="true"></div>
     </div>
+    <div class="hero-foot">
+      <span class="avail"><b></b><span data-ar="متاح لمشاريع جديدة بدوام كامل أو freelance" data-en="Open to full-time and freelance work">متاح لمشاريع جديدة بدوام كامل أو freelance</span></span>
+      <span class="mono" data-ar="بورتفوليو 2021 — 2026" data-en="Portfolio 2021 — 2026">بورتفوليو 2021 — 2026</span>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  </section>
 
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv5">
-        <span class="d-idx num">٠٥</span><span class="d-title"><span data-ar="الأدوات" data-en="Tools">الأدوات</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv5" hidden>
-        <div class="tools">
-          <span class="tool" dir="ltr">Photoshop<small>+3 YRS</small></span>
-          <span class="tool" dir="ltr">Illustrator<small>+2 YRS</small></span>
-          <span class="tool" dir="ltr">CapCut<small>+2 YRS</small></span>
-          <span class="tool" dir="ltr">Nano Banana 2 · Pro<small>GOOGLE</small></span>
-          <span class="tool" dir="ltr">ImageFX</span>
-          <span class="tool" dir="ltr">Whisk AI</span>
-          <span class="tool" dir="ltr">UpScayl<small>+ HAND FINISH</small></span>
-        </div>
+  <section class="stats" id="stats">
+    <div class="sec-top">
+      <div>
+        <p class="idx mono">01 — NUMBERS</p>
+        <h2 id="statsH"></h2>
       </div>
+      <p id="statsP"></p>
     </div>
+    <div class="stat-grid" id="statGrid"></div>
+  </section>
 
-    <div class="drawer">
-      <button class="drawer-head" aria-expanded="false" aria-controls="cv6">
-        <span class="d-idx num">٠٦</span><span class="d-title"><span data-ar="مسار التعلّم" data-en="Learning path">مسار التعلّم</span></span>
-        <span class="d-x" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
-      </button>
-      <div class="drawer-body" id="cv6" hidden>
-        <ul class="path">
-          <li><i aria-hidden="true"></i><span class="yr">2021</span><span data-ar><b>البداية:</b> أساسيات فوتوشوب.</span><span data-en dir="ltr"><b>The start:</b> Photoshop fundamentals.</span></li>
-          <li><i aria-hidden="true"></i><span class="yr">2022</span><span data-ar><b>فوتوشوب بعمق</b> وأول هوية + بداية إليستريتور.</span><span data-en dir="ltr"><b>Deep Photoshop</b> and a first identity + Illustrator begins.</span></li>
-          <li><i aria-hidden="true"></i><span class="yr">2023</span><span data-ar><b>أنظمة محتوى وسوشيال بالعربي.</b></span><span data-en dir="ltr"><b>Content and social systems in Arabic.</b></span></li>
-          <li><i aria-hidden="true"></i><span class="yr">2024</span><span data-ar><b>احتراف إليستريتور</b> + مونتاج كاب كات.</span><span data-en dir="ltr"><b>Illustrator mastery</b> + CapCut editing.</span></li>
-          <li><i aria-hidden="true"></i><span class="yr">2025</span><span data-ar><b>إعلانات العلامات السعودية</b> والنشر على بيهاينس.</span><span data-en dir="ltr"><b>Saudi brand campaigns</b> and publishing on Behance.</span></li>
-          <li><i aria-hidden="true"></i><span class="yr">2026</span><span data-ar><b>الذكاء الاصطناعي التوليدي — واليوم.</b></span><span data-en dir="ltr"><b>Generative AI — and today.</b></span></li>
-        </ul>
+  <section class="spot" id="spot">
+    <div class="spot-in">
+      <div class="sec-top">
+        <div>
+          <p class="idx mono">02 — SPOTLIGHT</p>
+          <h2 data-ar="أربعة أعمال، نظرة أقرب" data-en="Four pieces, up close">أربعة أعمال، نظرة أقرب</h2>
+        </div>
+        <p data-ar="اختر عملًا من القائمة يتغيّر العرض مكانه. كل تصميم بمقاسه الأصلي، بلا قصّ." data-en="Pick a piece from the list and the stage changes. Every design at its native ratio, uncropped.">اختر عملًا من القائمة يتغيّر العرض مكانه. كل تصميم بمقاسه الأصلي، بلا قصّ.</p>
+      </div>
+      <h3 class="spot-name" id="spotName"></h3>
+      <div class="spot-stage">
+        <div class="spot-img" id="spotImgWrap"><img id="spotImg" alt=""></div>
+        <ul class="spot-list" id="spotList"></ul>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT / FOOTER -->
-  <footer class="sec" id="contact" aria-labelledby="contactTitle">
-    <span class="mono" data-ar="لنبدأ" data-en="LET'S TALK">لنبدأ</span>
-    <h2 id="contactTitle"><span data-ar>لنصنع إعلانًا يوقف التمرير.</span><span data-en dir="ltr">Let's make an ad that stops the scroll.</span></h2>
-    <a class="mail-big" href="mailto:muhammedwork7623@gmail.com" dir="ltr">muhammedwork7623@gmail.com</a>
-    <div class="contact-links">
-      <a href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" dir="ltr">Behance ↗</a>
-      <a href="mailto:muhammedwork7623@gmail.com"><span data-ar="راسلني مباشرة" data-en="Email me directly">راسلني مباشرة</span></a>
+  <section class="works" id="works">
+    <div class="sec-top">
+      <div>
+        <p class="idx mono">03 — ARCHIVE</p>
+        <h2 data-ar="كل الأعمال" data-en="All work">كل الأعمال</h2>
+      </div>
+      <p id="worksP"></p>
     </div>
-    <div class="foot">
-      <img src="assets/brand/m-lockup-ink.png" alt="شعار M Designer" width="120" height="110">
-      <span class="rights"><span data-ar>© 2026 محمد المصري — مصمم جرافيك، مكة المكرمة</span><span data-en dir="ltr">© 2026 Muhammad Al-Masri — graphic designer, Mecca</span></span>
-      <a class="base-link" href="index.html"><span data-ar="النسخة الأساسية" data-en="Classic version">النسخة الأساسية</span> ↗</a>
+    <div class="filters" id="filters" role="group" aria-label="تصفية"></div>
+    <div class="wgrid" id="wgrid"></div>
+  </section>
+
+  <section class="brands" id="brands">
+    <div class="brands-in">
+      <div class="sec-top">
+        <div>
+          <p class="idx mono">04 — BRANDS</p>
+          <h2 id="bH"></h2>
+        </div>
+        <p id="bLede"></p>
+      </div>
+      <div class="blogos" id="blogos"></div>
+      <p class="brands-note" id="bNote"></p>
     </div>
-  </footer>
+  </section>
+
+  <section class="cv" id="cv">
+    <div class="cv-hero">
+      <div>
+        <p class="idx mono" style="margin-bottom:8px">05 — CURRICULUM VITAE</p>
+        <h2 data-ar="السيرة" data-en="The CV">السيرة</h2>
+        <p class="sub" id="cvSub"></p>
+      </div>
+      <div class="cv-actions">
+        <button class="pill line" id="printBtn"><span data-ar="PDF / طباعة" data-en="Print / PDF">PDF / طباعة</span></button>
+        <a class="pill solid" href="mailto:muhammedwork7623@gmail.com" data-ar="راسلني" data-en="Email me">راسلني</a>
+      </div>
+    </div>
+    <div class="cv-body">
+      <div>
+        <h3 id="cvH"></h3>
+        <p id="cvP1"></p>
+        <p id="cvP2"></p>
+        <p class="cv-quote" id="cvPull"></p>
+        <p id="cvP3"></p>
+      </div>
+      <aside>
+        <h3 id="cvSpecT"></h3>
+        <ul class="spec" id="cvSpec"></ul>
+        <h3 id="cvSkillsT" style="margin-top:22px"></h3>
+        <div class="chips" id="cvSkills"></div>
+        <h3 id="cvFieldsT" style="margin-top:22px"></h3>
+        <p id="cvFields" style="font-size:12.5px;color:var(--mut)"></p>
+      </aside>
+    </div>
+    <div class="method" id="cvMethod"></div>
+    <div class="path">
+      <h3 id="cvPathT"></h3>
+      <ol id="cvPath"></ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-in">
+      <p class="k mono" data-ar="الخطوة الجاية" data-en="Next step">الخطوة الجاية</p>
+      <h2 id="cH"></h2>
+      <p id="cP"></p>
+      <a class="mail" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com <span aria-hidden="true">↗</span></a>
+      <div class="ctags">
+        <span data-ar="بدوام كامل" data-en="Full-time">بدوام كامل</span>
+        <span data-ar="مشاريع freelance" data-en="Freelance">مشاريع freelance</span>
+        <span data-ar="عمل عن بعد" data-en="Remote">عمل عن بعد</span>
+        <span data-ar="الرياض / جدة / مكة" data-en="Riyadh / Jeddah / Mecca">الرياض / جدة / مكة</span>
+      </div>
+      <div class="foot">
+        <span data-ar="© 2026 محمد المصري — كل الحقوق محفوظة" data-en="© 2026 Muhammad Al-Masri — all rights reserved">© 2026 محمد المصري — كل الحقوق محفوظة</span>
+        <span class="mono">M DESIGNER — V2 / COLOR</span>
+      </div>
+    </div>
+    <div class="ghost" aria-hidden="true">YALLA</div>
+  </section>
 </main>
 
-<!-- LIGHTBOX -->
-<dialog id="lb" aria-modal="true" aria-label="عرض العمل">
-  <div class="lb-wrap">
+<nav class="mini" id="mini" aria-label="أقسام الصفحة"></nav>
+
+<dialog id="lb" aria-label="عرض العمل">
+  <button class="lb-x" id="lbX" aria-label="إغلاق">✕</button>
+  <div class="lb">
     <div class="lb-stage" id="lbStage"></div>
     <aside class="lb-info">
-      <span class="lb-logo" id="lbLogo"></span>
-      <h3 class="lb-brand" id="lbBrand"></h3>
-      <p class="lb-tag" id="lbTag"></p>
-      <div class="lb-rows">
-        <div class="lb-row"><span class="k" data-ar="المجال" data-en="Field">المجال</span><span class="v" id="lbCat"></span></div>
-        <div class="lb-row"><span class="k" data-ar="السنة" data-en="Year">السنة</span><span class="v num" id="lbYear"></span></div>
-        <div class="lb-row"><span class="k" data-ar="المقاس الأصلي" data-en="Original size">المقاس الأصلي</span><span class="v num" id="lbOrig"></span></div>
+      <p class="lb-idx" id="lbIdx"></p>
+      <h3 id="lbBrand"></h3>
+      <p class="tag" id="lbTag"></p>
+      <dl class="lb-dl">
+        <div><dt data-ar="المجال" data-en="Field">المجال</dt><dd id="lbCat"></dd></div>
+        <div><dt data-ar="السنة" data-en="Year">السنة</dt><dd class="num" id="lbYear"></dd></div>
+        <div><dt data-ar="المقاس الأصلي" data-en="Native size">المقاس الأصلي</dt><dd class="num" id="lbOrig"></dd></div>
+      </dl>
+      <div class="lb-btns">
+        <button id="lbPrev" aria-label="السابق">→</button>
+        <button id="lbNext" aria-label="التالي">←</button>
       </div>
-      <a class="lb-behance" id="lbBehance" target="_blank" rel="noopener">
-        <span data-ar="المشروع على بيهاينس" data-en="Project on Behance">المشروع على بيهاينس</span><span class="arr" aria-hidden="true">↗</span>
-      </a>
     </aside>
   </div>
-  <span class="lb-count" id="lbCount"></span>
-  <div class="lb-nav">
-    <button class="lb-btn" id="lbPrev" aria-label="السابق"><svg viewBox="0 0 18 18" class="icon-dir"><path d="M11 3L5 9l6 6"/></svg></button>
-    <button class="lb-btn" id="lbNext" aria-label="التالي"><svg viewBox="0 0 18 18" class="icon-dir"><path d="M7 3l6 6-6 6"/></svg></button>
-  </div>
-  <button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق"><svg viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
 </dialog>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/cv.js"></script>
 <script>
 (function(){
 "use strict";
-const D = window.MD_DATA, B = window.MD_BRANDS;
-const $ = s => document.querySelector(s);
-const $$ = s => Array.from(document.querySelectorAll(s));
-const LSK = "mdv2-lang";
-const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var D=window.MD_DATA||{works:[],cats:{},meta:{}};
+var BR=window.MD_BRANDS||{};
+var CV=window.MD_CV||{ar:{},en:{}};
+var CATS=Object.keys(D.cats);
+var LIGHT=["al-adnan.png","al-musafir.png","al-romansia.png","aseer-time.png","bajah.png","berain.png","cake-house.png","centrepoint.png","jahez.png","kinza.png","mazaaq.png","pizza-offers.png","saudia.png","takohat.png","vimto.png"];
+var state={lang:"ar",cat:"all",spot:0,feat:[],lb:null};
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var T=function(k){return (CV[state.lang]||{})[k]||""};
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function logoFile(en){var b=BR[en];if(!b)return null;return (LIGHT.indexOf(b.file)>=0?"assets/brands/light/":"assets/brands/")+b.file}
+function needsInvert(en){var b=BR[en];return !!(b&&b.lift&&LIGHT.indexOf(b.file)<0)}
 
-const state = {
-  lang: localStorage.getItem(LSK) === "en" ? "en" : "ar",
-  cat: "all",
-  mode: "grid",
-  works: [],      // filtered work list
-  imgs: [],       // flattened images of filtered works
-  dirty: { grid: true, binder: true },
-  lbIndex: -1,
-  opener: null
-};
+function pickFeatured(n){
+  var out=[],used={},step=Math.max(1,Math.floor(D.works.length/n));
+  for(var k=0;k<D.works.length && out.length<n;k+=step){
+    var w=D.works[k];
+    if(used[w.brand.en]) continue;
+    if(!w.imgs[0]) continue;
+    used[w.brand.en]=1; out.push(k);
+  }
+  return out;
+}
 
-/* ---------- i18n dictionary (dynamic strings only) ---------- */
-const T = {
-  count: { ar: n => n + " من 71 عملًا", en: n => n + " of 71 works" },
-  countOne: { ar: "عمل واحد", en: "1 work" },
-  all: { ar: "الكل", en: "All" },
-  pageOf: null, // built inline
-  behance: { ar: "المشروع على بيهاينس", en: "Project on Behance" },
-  catLabel: { ar: "المجال", en: "Field" },
-  yearLabel: { ar: "السنة", en: "Year" },
-  origLabel: { ar: "المقاس الأصلي", en: "Original size" },
-  noBehance: { ar: "بلا مشروع منشور", en: "No published project" },
-  versionsBadge: { ar: "نسختان", en: "2 sizes" },
-  lbAria: { ar: "عرض العمل", en: "View work" },
-  selfBrand: { ar: "ذاتي", en: "Self-initiated" }
-};
-const L = () => state.lang;
+function renderHero(){
+  var role=T("about.spec.role.v")|| (state.lang==="ar"?"مصمم جرافيك وإعلانات سوشيال ميديا":"Graphic designer & social ads");
+  $("#heroRole").textContent=role;
+  $("#heroLede").textContent= state.lang==="ar"
+    ? "أبني إعلانًا عربيًا يُفهم في ثانية: منتج واضح، جملة واحدة، وهوية تحسّها قبل ما تقراها. 71 تصميمًا لعلامات في السعودية والخليج."
+    : "I build Arabic ads that land in one second: a clear product, one line, and an identity you feel before you read it. 71 designs for brands across Saudi and the Gulf.";
+  var name = state.lang==="ar"
+    ? '<span>محمد</span><span class="row2"><em>المصري</em></span>'
+    : '<span>Muhammad</span><span class="row2"><em>Al-Masri</em></span>';
+  $("#heroH").innerHTML = name;
+  var imgs=[];
+  for(var i=0;i<2;i++){
+    var w=D.works[state.feat[i]||i]; if(!w) continue;
+    imgs.push('<figure class="shot s'+(i+1)+'"><img src="assets/img/'+w.imgs[0].stem+'-thumb.webp" width="'+w.imgs[0].tw+'" height="'+w.imgs[0].th+'" alt="" loading="eager"><figcaption class="cap">'+esc(w.brand.en)+'</figcaption></figure>');
+  }
+  $("#collage").innerHTML=imgs.join("")+
+    '<span class="tag t1">'+ (state.lang==="ar"?"71 تصميمًا":"71 designs") +'</span>'+
+    '<span class="tag t2">'+ (state.lang==="ar"?"إعلانات عربية":"Arabic ads") +'</span>'+
+    '<span class="stamp"><span><b class="num">'+(D.meta.brands||39)+'</b>'+(state.lang==="ar"?"علامة<br>تجارية":"brands<br>worked")+'</span></span>';
+  var items=state.lang==="ar"
+    ? ["محمد المصري","مصمم إعلانات","71 تصميمًا","39 علامة تجارية","9 مجالات","مكة المكرمة","متاح للعمل","2026"]
+    : ["Muhammad Al-Masri","Ad designer","71 designs","39 brands","9 fields","Mecca","Available","2026"];
+  var one=items.map(function(t){return "<span>"+esc(t)+"<b>✦</b></span>"}).join("");
+  $("#ticker").innerHTML=one+one;
+}
 
-/* ---------- static text ---------- */
-function applyStaticLang(){
-  document.documentElement.lang = state.lang;
-  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-  document.title = state.lang === "ar"
-    ? "محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير"
-    : "Muhammad Al-Masri — Graphic Designer | Ads that stop the scroll";
-  $("#langBtn").textContent = state.lang === "ar" ? "EN" : "ع";
-  $("#burger").setAttribute("aria-label", state.lang === "ar" ? "فتح القائمة" : "Open menu");
-  $("#menu").setAttribute("aria-label", state.lang === "ar" ? "القائمة" : "Menu");
-  $("#lb").setAttribute("aria-label", T.lbAria[state.lang]);
-  $$("#lbPrev,#lbNext").forEach((b,i)=> b.setAttribute("aria-label",
-    state.lang === "ar" ? (i===0?"السابق":"التالي") : (i===0?"Previous":"Next")));
-  $("#lbClose").setAttribute("aria-label", state.lang === "ar" ? "إغلاق" : "Close");
-  $$("[data-ar][data-en]").forEach(el => {
-    el.textContent = state.lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
-    if (state.lang === "en") el.setAttribute("dir", "ltr"); else el.removeAttribute("dir");
+function renderStats(){
+  $("#statsH").textContent= state.lang==="ar"?"أرقام من الشغل نفسه":"Numbers from the work itself";
+  $("#statsP").textContent= state.lang==="ar"
+    ? "لا تقديرات ولا مبالغات: كل رقم هنا قابل للتتبع في أرشيف الأعمال أدناه."
+    : "No estimates, no inflation: every number here traces back to the archive below.";
+  var m=D.meta;
+  var data=[
+    {n:m.totalWorks||71, ar:"تصميمًا منشورًا", en:"published designs", car:"لـ 38 عميلًا في السعودية والخليج", cen:"for 38 clients across Saudi and the Gulf"},
+    {n:m.brands||39, ar:"علامة تجارية", en:"brands", car:"من مطاعم ومصانع وألبان وتقنية", cen:"restaurants, factories, dairy, tech"},
+    {n:CATS.length, ar:"مجالات إبداعية", en:"creative fields", car:"من المطاعم إلى التطبيقات", cen:"from dining to ordering apps"},
+    {n:m.versions||83, ar:"نسخة منشورة", en:"published files", car:"مقاسات مربعة، طولية، وعرضية", cen:"square, portrait and landscape ratios"}
+  ];
+  $("#statGrid").innerHTML=data.map(function(x,i){
+    return '<article class="stat rv" style="transition-delay:'+(i*70)+'ms">'+
+      '<span class="k mono">0'+(i+1)+' / '+(state.lang==="ar"?"رقم":"number")+'</span>'+
+      '<div class="big"><span class="cnt" data-n="'+x.n+'">0</span></div>'+
+      '<p class="cap"><b>'+(state.lang==="ar"?x.ar:x.en)+'</b>'+(state.lang==="ar"?x.car:x.cen)+'</p>'+
+    '</article>';
+  }).join("");
+  reveal(); countUp();
+}
+function countUp(){
+  var els=$$(".cnt");
+  if(reduce){ els.forEach(function(e){e.textContent=e.dataset.n}); return; }
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target,to=+el.dataset.n,start=null;
+      function tick(ts){
+        if(!start) start=ts;
+        var p=Math.min(1,(ts-start)/1100);
+        el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      io.unobserve(el);
+    });
+  },{threshold:.4});
+  els.forEach(function(e){io.observe(e)});
+}
+
+function renderSpot(){
+  var list=$("#spotList");
+  list.innerHTML=state.feat.map(function(wi,i){
+    var w=D.works[wi];
+    return '<li><button data-i="'+i+'" aria-current="'+(i===state.spot)+'">'+
+      '<span class="no">'+pad(i+1)+'</span>'+
+      '<span class="nm">'+esc(w.brand[state.lang])+'</span>'+
+      '<span class="tg">'+esc(w.tag[state.lang])+'</span></button></li>';
+  }).join("");
+  $$("#spotList button").forEach(function(b){
+    var go=function(){ setSpot(+b.dataset.i); };
+    b.addEventListener("click",go);
+    b.addEventListener("mouseenter",go);
   });
+  setSpot(state.spot,true);
 }
-
-/* ---------- helpers ---------- */
-const brandLogoSrc = en => {
-  const b = B[en];
-  if (!b) return null;
-  return "assets/brands/" + (b.light ? b.light : b.file);
-};
-const logoChip = (en, arName) => {
-  const src = brandLogoSrc(en);
-  if (src) return '<img src="' + src + '" alt="' + esc(arName) + '" loading="lazy">';
-  return '<span class="fallback">' + esc(state.lang === "ar" ? arName.slice(0,2) : en.split(" ").map(w=>w[0]).slice(0,2).join("")) + '</span>';
-};
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
-function pad2(n){ return n < 10 ? "0" + n : "" + n; }
-function arDigits(s){ return String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
-
-/* ---------- filtering ---------- */
-function applyFilter(){
-  state.works = state.cat === "all" ? D.works.slice() : D.works.filter(w => w.cat === state.cat);
-  state.imgs = [];
-  state.works.forEach(w => w.imgs.forEach((im, k) => state.imgs.push({ w, im, k })));
-  state.dirty.grid = state.dirty.binder = true;
-  renderActive();
-  updateCount();
+function setSpot(i,silent){
+  if(!state.feat.length) return;
+  state.spot=i;
+  var w=D.works[state.feat[i]], im=w.imgs[0];
+  var wrap=$("#spotImgWrap"), img=$("#spotImg");
+  $("#spotName").textContent=w.brand[state.lang];
+  img.alt=(state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang]+" — "+w.tag[state.lang];
+  if(silent){ img.src="assets/img/"+im.stem+".webp"; img.width=im.fw; img.height=im.fh; }
+  else{
+    wrap.style.opacity=".35"; wrap.style.transform="rotate(-2.5deg) scale(.985)";
+    setTimeout(function(){
+      img.src="assets/img/"+im.stem+".webp"; img.width=im.fw; img.height=im.fh;
+      wrap.style.opacity="1"; wrap.style.transform="";
+    },140);
+  }
+  $$("#spotList button").forEach(function(b){ b.setAttribute("aria-current", +b.dataset.i===i ? "true":"false"); });
 }
-function updateCount(){
-  const el = $("#countTxt");
-  const n = state.works.length;
-  el.textContent = state.lang === "ar" ? (n === 1 ? T.countOne.ar : T.count.ar(n)) : (n === 1 ? T.countOne.en : T.count.en(n));
-}
+$("#spotImgWrap").addEventListener("click",function(){
+  var w=D.works[state.feat[state.spot]]; if(w) openLB(state.feat[state.spot],0);
+});
 
-/* ---------- chips ---------- */
-function renderChips(){
-  const counts = {};
-  D.works.forEach(w => counts[w.cat] = (counts[w.cat] || 0) + 1);
-  const cats = Object.entries(D.cats);
-  const html = ['<button class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '"><span>' + T.all[L()] + '</span><span class="n num">' + D.works.length + '</span></button>']
-    .concat(cats.map(([k, c]) =>
-      '<button class="chip" data-cat="' + k + '" aria-pressed="' + (state.cat===k) + '"><span>' + esc(c[state.lang]) + '</span><span class="n num">' + counts[k] + '</span></button>'))
-    .join("");
-  $("#chips").innerHTML = html;
-  $$("#chips .chip").forEach(ch => ch.addEventListener("click", () => {
-    state.cat = ch.dataset.cat;
-    $$("#chips .chip").forEach(c => c.setAttribute("aria-pressed", String(c === ch)));
-    applyFilter();
-  }));
-}
-
-/* ---------- grid ---------- */
-function cardHTML(w, i){
-  const im = w.imgs[0];
-  const eager = i < 8;
-  const alt = (state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en);
-  const meta = '<span class="num">' + w.year + (w.imgs.length > 1 ? " · ×" + w.imgs.length : "") + '</span>';
-  return '<button class="card reveal" data-gi="' + i + '" aria-label="' + esc(alt) + '">' +
-    '<span class="card-media"><img src="assets/img/' + im.stem + '-thumb.webp" width="' + im.tw + '" height="' + im.th + '" loading="' + (eager?"eager":"lazy") + '" decoding="async" alt="' + esc(alt) + '"></span>' +
-    '<span class="card-cap"><span class="card-brand">' + esc(w.brand[state.lang]) + '</span>' +
-    '<span class="card-tag">' + esc(w.tag[state.lang]) + '</span>' + meta + '</span></button>';
+function renderFilters(){
+  var counts={all:D.works.length};
+  CATS.forEach(function(k){counts[k]=D.works.filter(function(w){return w.cat===k}).length});
+  var html='<button class="fchip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">'+(state.lang==="ar"?"الكل":"All")+'<b>'+counts.all+'</b></button>';
+  CATS.forEach(function(k){ if(!counts[k])return;
+    html+='<button class="fchip" data-cat="'+k+'" aria-pressed="'+(state.cat===k)+'">'+esc(D.cats[k][state.lang])+'<b>'+counts[k]+'</b></button>';
+  });
+  $("#filters").innerHTML=html;
+  $$("#filters .fchip").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.cat=b.dataset.cat;
+      $$("#filters .fchip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      renderGrid();
+    });
+  });
 }
 function renderGrid(){
-  $("#grid").innerHTML = state.works.map(cardHTML).join("");
-  state.dirty.grid = false;
-  $$("#grid .card").forEach(c => c.addEventListener("click", () => openLightbox(+c.dataset.gi, 0)));
-  observeReveals($("#grid"));
-}
-
-/* ---------- binder ---------- */
-function pageHTML(item, i){
-  const { w, im } = item;
-  const alt = (state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en);
-  const cat = D.cats[w.cat][state.lang];
-  return '<article class="page">' +
-    '<span class="page-no">' + pad2(i + 1) + ' / ' + state.imgs.length + '</span>' +
-    '<button class="page-media" data-bi="' + i + '" aria-label="' + esc(alt) + '">' +
-    '<img src="assets/img/' + im.stem + '-thumb.webp" width="' + im.tw + '" height="' + im.th + '" loading="lazy" decoding="async" alt="' + esc(alt) + '"></button>' +
-    '<div class="page-cap"><b>' + esc(w.brand[state.lang]) + '</b><span>' + esc(w.tag[state.lang]) + '</span>' +
-    '<span class="mono">' + esc(cat) + '</span><span class="num">' + w.year + '</span><span class="num">' + esc(im.orig) + '</span></div></article>';
-}
-function renderBinder(){
-  $("#binder").innerHTML = state.imgs.map(pageHTML).join("");
-  state.dirty.binder = false;
-  $$("#binder .page-media").forEach(p => p.addEventListener("click", () => openLightbox(-1, +p.dataset.bi)));
-}
-
-function renderActive(){
-  if (state.mode === "grid") { if (state.dirty.grid) renderGrid(); }
-  else { if (state.dirty.binder) renderBinder(); }
-}
-
-/* ---------- brands ---------- */
-function renderBrands(){
-  const seen = new Set(), items = [];
-  D.works.forEach(w => {
-    if (!seen.has(w.brand.en)) { seen.add(w.brand.en); items.push(w.brand); }
-  });
-  $("#brandsGrid").innerHTML = items.map(b => {
-    const src = brandLogoSrc(b.en);
-    const name = state.lang === "ar" ? b.ar : b.en;
-    if (src) return '<span class="brand-plate"><img src="' + src + '" alt="' + esc(name) + '" loading="lazy"></span>';
-    return '<span class="brand-plate"><span class="fallback">' + esc(state.lang === "ar" ? b.ar : b.en) + '</span></span>';
+  var list=D.works.map(function(w,i){return {w:w,i:i}}).filter(function(o){return state.cat==="all"||o.w.cat===state.cat});
+  $("#worksP").textContent= state.lang==="ar"
+    ? list.length+" عملًا معروضًا من أصل "+D.works.length+" — صور كاملة بلا قصّ"
+    : list.length+" of "+D.works.length+" works — full images, no cropping";
+  $("#wgrid").innerHTML=list.map(function(o){
+    var w=o.w, im=w.imgs[0];
+    return '<button class="wcard rv" data-w="'+o.i+'">'+
+      '<span class="im"><img src="assets/img/'+im.stem+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" alt="'+esc((state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang])+'" loading="lazy" decoding="async"><span class="go" aria-hidden="true">↗</span></span>'+
+      '<span class="cap"><span class="b">'+esc(w.brand[state.lang])+'</span><span class="t">'+esc(w.tag[state.lang])+'</span><span class="y num">'+w.year+'</span></span>'+
+    '</button>';
   }).join("");
+  $$("#wgrid .wcard").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.w,0)})});
+  reveal();
 }
 
-/* ---------- mode ---------- */
-function setMode(m){
-  state.mode = m;
-  $("#worksBox").dataset.mode = m;
-  $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
-  renderActive();
+function renderBrands(){
+  var map={},order=[];
+  D.works.forEach(function(w,i){
+    if(!map[w.brand.en]){map[w.brand.en]={ar:w.brand.ar,en:w.brand.en,count:0,first:i};order.push(w.brand.en)}
+    map[w.brand.en].count++;
+  });
+  order.sort(function(a,b){return map[b].count-map[a].count});
+  $("#bH").textContent=T("brands.h")|| (state.lang==="ar"?"العلامات التجارية":"Brands");
+  $("#bLede").textContent=T("brands.lede")||"";
+  $("#bNote").textContent= state.lang==="ar"
+    ? "كل الشعارات رسمية، ومعروضة على ورق فاتح — لا على خلفية داكنة."
+    : "All logos are official and shown on light paper — never on a dark plate.";
+  $("#blogos").innerHTML=order.map(function(k){
+    var b=map[k], src=logoFile(b.en);
+    var inner= src? '<img src="'+src+'" alt="'+esc(b.en)+'" loading="lazy"'+(needsInvert(b.en)?' style="filter:invert(1)"':'')+'>' : '<span>'+esc(b.ar)+'</span>';
+    return '<button class="blogo rv" data-w="'+b.first+'" aria-label="'+esc(b.ar)+'">'+inner+'</button>';
+  }).join("");
+  $$("#blogos .blogo").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.w,0)})});
+  reveal();
 }
-$$(".mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-/* ---------- lightbox ---------- */
-const lb = $("#lb"), lbImg = $("#lbImg");
-function openLightbox(gi, bi){
-  state.opener = document.activeElement;
-  let idx;
-  if (gi >= 0) {
-    const w = state.works[gi];
-    idx = state.imgs.findIndex(it => it.w === w && it.k === 0);
-  } else idx = bi;
-  if (idx < 0) return;
-  state.lbIndex = idx;
-  fillLightbox();
-  if (typeof lb.showModal === "function") lb.showModal();
-  else lb.setAttribute("open", "");
-  document.documentElement.classList.add("locked");
-  $("#lbClose").focus();
+function renderCV(){
+  $("#cvSub").textContent= state.lang==="ar"?"ثلاث سنوات Photoshop، ومسار من 2021 — وملف أعمال يشرح نفسه.":"Three years of Photoshop, a path since 2021, and a portfolio that explains itself.";
+  $("#cvH").textContent=T("about.h");
+  $("#cvP1").innerHTML=T("about.p1");
+  $("#cvP2").innerHTML=T("about.p2");
+  $("#cvP3").innerHTML=T("about.p3");
+  $("#cvPull").innerHTML=T("about.pull");
+  $("#cvSpecT").textContent= state.lang==="ar"?"بيانات سريعة":"At a glance";
+  var specs=[["name","الاسم","Name"],["role","الدور","Role"],["loc","الموقع","Location"],["exp","الخبرة","Experience"],["lang","اللغات","Languages"],["avail","التوفر","Availability"]];
+  $("#cvSpec").innerHTML=specs.map(function(s){
+    var k="about.spec."+s[0];
+    return '<li><span class="k">'+esc(T(k)||s[state.lang==="ar"?1:2])+'</span><span>'+esc(T(k+".v"))+'</span></li>';
+  }).join("");
+  $("#cvSkillsT").textContent=T("about.skills")|| (state.lang==="ar"?"المهارات":"Skills");
+  var skills= state.lang==="ar"
+    ? ["تركيب منتجات","قصّ وتنظيف","ظل وانعكاس","تايبوغرافي عربي","RTL","هوية بصرية","حملات سوشيال","معالجة لون","Nano Banana","Photoshop","Illustrator","CapCut"]
+    : ["Compositing","Cut-outs","Shadow & reflection","Arabic type","RTL","Identity","Social campaigns","Colour grading","Nano Banana","Photoshop","Illustrator","CapCut"];
+  $("#cvSkills").innerHTML=skills.map(function(s){return "<span>"+esc(s)+"</span>"}).join("");
+  $("#cvFieldsT").textContent=T("about.fields")|| (state.lang==="ar"?"المجالات":"Fields");
+  $("#cvFields").textContent=CATS.map(function(k){return D.cats[k][state.lang]}).join(" · ");
+  $("#cvMethod").innerHTML=[1,2,3].map(function(i){
+    return '<article class="mcard rv"><b>0'+i+'</b><h4>'+esc(T("craft."+i+".t"))+'</h4><p>'+esc(T("craft."+i+".d"))+'</p></article>';
+  }).join("");
+  $("#cvPathT").textContent= state.lang==="ar"?"المسار، سنة بسنة":"The path, year by year";
+  $("#cvPath").innerHTML=[1,2,3,4,5,6].map(function(j){
+    return '<li><div class="yr num">'+esc(T("path."+j+".y"))+'</div><div class="t">'+esc(T("path."+j+".t"))+'</div><div class="d">'+esc(T("path."+j+".d"))+'</div></li>';
+  }).join("");
+  $("#cH").textContent=T("contact.h");
+  $("#cP").textContent=T("contact.p");
+  reveal();
 }
-function fillLightbox(){
-  const it = state.imgs[state.lbIndex];
-  if (!it) return;
-  const { w, im } = it;
-  let img = document.getElementById("lbImg");
-  if (!img) {
-    img = document.createElement("img");
-    img.id = "lbImg";
-    img.decoding = "async";
-    $("#lbStage").appendChild(img);
-  }
-  if (img.getAttribute("data-stem") !== im.stem) {
-    img.src = "assets/img/" + im.stem + ".webp";
-    img.setAttribute("data-stem", im.stem);
-  }
-  img.width = im.fw; img.height = im.fh;
-  img.alt = state.lang === "ar" ? "إعلان " + w.brand.ar + " — " + w.tag.ar : "Ad for " + w.brand.en + " — " + w.tag.en;
-  $("#lbBrand").textContent = w.brand[state.lang];
-  $("#lbTag").textContent = w.tag[state.lang];
-  $("#lbCat").textContent = D.cats[w.cat][state.lang];
-  $("#lbYear").textContent = w.year;
-  $("#lbOrig").textContent = im.orig;
-  $("#lbCount").textContent = pad2(state.lbIndex + 1) + " / " + state.imgs.length;
-  $("#lbLogo").innerHTML = logoChip(w.brand.en, w.brand.ar);
-  const be = $("#lbBehance");
-  if (w.behance) { be.style.display = ""; be.href = w.behance; }
-  else { be.style.display = "none"; be.removeAttribute("href"); }
+
+function renderMini(){
+  var secs=[["stats","الأرقام","Numbers"],["spot","مختارات","Featured"],["works","الأعمال","Work"],["brands","العلامات","Brands"],["cv","السيرة","CV"],["contact","تواصل","Contact"]];
+  $("#mini").innerHTML=secs.map(function(s,i){
+    var label= state.lang==="ar"?s[1]:s[2];
+    return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"><b></b><span>'+label+'</span></a>';
+  }).join("");
+  $$("#mini a").forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      var t=document.getElementById(a.dataset.sec);
+      if(t) t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    });
+  });
 }
-function closeLightbox(){
-  if (typeof lb.close === "function" && lb.open) lb.close();
-  else lb.removeAttribute("open");
-  document.documentElement.classList.remove("locked");
-  if (state.opener && state.opener.focus) state.opener.focus();
+var spy=null;
+function spyInit(){
+  if(spy) spy.disconnect();
+  spy=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if(!en.isIntersecting) return;
+      $$("#mini a").forEach(function(a){a.classList.toggle("on",a.dataset.sec===en.target.id)});
+      $("#mini").classList.toggle("hide",en.target.id==="contact");
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  ["stats","spot","works","brands","cv","contact"].forEach(function(id){
+    var el=document.getElementById(id); if(el) spy.observe(el);
+  });
 }
-function step(dir){
-  const n = state.imgs.length;
-  state.lbIndex = (state.lbIndex + dir + n) % n;
-  fillLightbox();
+
+function openLB(wi,ii){
+  var w=D.works[wi]; if(!w)return;
+  state.lb={wi:wi,ii:ii||0};
+  fillLB();
+  var lb=$("#lb");
+  if(typeof lb.showModal==="function"){ if(!lb.open) lb.showModal(); } else lb.setAttribute("open","");
+  document.documentElement.style.overflow="hidden";
 }
-$("#lbPrev").addEventListener("click", () => step(-1));
-$("#lbNext").addEventListener("click", () => step(1));
-$("#lbClose").addEventListener("click", closeLightbox);
-lb.addEventListener("cancel", e => { e.preventDefault(); closeLightbox(); });
-lb.addEventListener("close", () => {
-  document.documentElement.classList.remove("locked");
-  if (state.opener && state.opener.focus) state.opener.focus();
+function fillLB(){
+  var st=state.lb; if(!st)return;
+  var w=D.works[st.wi], im=w.imgs[st.ii];
+  var stage=$("#lbStage"); stage.innerHTML="";
+  var img=document.createElement("img");
+  img.src="assets/img/"+im.stem+".webp";
+  img.alt=(state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang]+" — "+w.tag[state.lang];
+  img.width=im.fw;img.height=im.fh;
+  stage.appendChild(img);
+  $("#lbIdx").textContent=pad(st.ii+1)+" / "+pad(w.imgs.length);
+  $("#lbBrand").textContent=w.brand[state.lang];
+  $("#lbTag").textContent=w.tag[state.lang];
+  $("#lbCat").textContent=D.cats[w.cat][state.lang];
+  $("#lbYear").textContent=w.year;
+  $("#lbOrig").textContent=im.orig||"—";
+  var many=w.imgs.length>1;
+  $("#lbPrev").disabled=!many; $("#lbNext").disabled=!many;
+  $("#lbPrev").style.opacity=many?1:.3; $("#lbNext").style.opacity=many?1:.3;
+}
+function stepLB(d){
+  var st=state.lb; if(!st)return;
+  var n=D.works[st.wi].imgs.length;
+  st.ii=(st.ii+d+n)%n; fillLB();
+}
+function closeLB(){
+  var lb=$("#lb");
+  if(typeof lb.close==="function"&&lb.open) lb.close(); else lb.removeAttribute("open");
+  document.documentElement.style.overflow=""; state.lb=null;
+}
+$("#lbX").addEventListener("click",closeLB);
+$("#lb").addEventListener("click",function(e){if(e.target===$("#lb"))closeLB()});
+$("#lbPrev").addEventListener("click",function(){stepLB(-1)});
+$("#lbNext").addEventListener("click",function(){stepLB(1)});
+document.addEventListener("keydown",function(e){
+  if(!state.lb)return;
+  if(e.key==="Escape")closeLB();
+  if(e.key==="ArrowLeft")stepLB(1);
+  if(e.key==="ArrowRight")stepLB(-1);
 });
-document.addEventListener("keydown", e => {
-  if (!lb.open) return;
-  if (e.key === "ArrowRight") step(document.documentElement.dir === "rtl" ? -1 : 1);
-  else if (e.key === "ArrowLeft") step(document.documentElement.dir === "rtl" ? 1 : -1);
-  else if (e.key === "Escape" && typeof lb.showModal !== "function") closeLightbox();
-});
 
-/* ---------- language switch ---------- */
+var io=null;
+function reveal(){
+  var els=$$(".rv:not(.in)");
+  if(reduce||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io){io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{rootMargin:"0px 0px -6% 0px",threshold:.04})}
+  els.forEach(function(e){io.observe(e)});
+}
+
 function applyLang(){
-  applyStaticLang();
-  renderChips();
-  renderBrands();
-  state.dirty.grid = state.dirty.binder = true;
-  applyFilter();
-  fitHero();
-}
-$("#langBtn").addEventListener("click", () => {
-  state.lang = state.lang === "ar" ? "en" : "ar";
-  try { localStorage.setItem(LSK, state.lang); } catch(e){}
-  applyLang();
-});
-
-/* ---------- stats: straighten + count ---------- */
-function animateCount(el){
-  const target = +el.dataset.count;
-  if (rm) { el.textContent = target; return; }
-  const dur = 1400, t0 = performance.now();
-  const ease = p => 1 - Math.pow(1 - p, 3);
-  (function tick(now){
-    const p = Math.min(1, (now - t0) / dur);
-    el.textContent = Math.round(target * ease(p));
-    if (p < 1) requestAnimationFrame(tick);
-  })(t0);
-}
-const statsIO = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add("in");
-    en.target.querySelectorAll(".stat-num").forEach(animateCount);
-    statsIO.unobserve(en.target);
-  });
-}, { threshold: 0.3 });
-$$(".stat").forEach(s => statsIO.observe(s));
-
-$$(".stat").forEach(s => s.addEventListener("click", () => {
-  const g = s.dataset.goto;
-  if (g === "brands") { $("#brands").scrollIntoView({ behavior: rm ? "auto" : "smooth" }); return; }
-  if (g === "works-all") { if (state.cat !== "all") { state.cat = "all"; renderChips(); applyFilter(); } }
-  if (g === "works-binder") setMode("binder");
-  if (g === "works-cats") { /* keep current; chips visible at top of works */ }
-  $("#works").scrollIntoView({ behavior: rm ? "auto" : "smooth" });
-}));
-
-/* ---------- drawers ---------- */
-$$(".drawer-head").forEach(h => h.addEventListener("click", () => {
-  const open = h.getAttribute("aria-expanded") === "true";
-  h.setAttribute("aria-expanded", String(!open));
-  document.getElementById(h.getAttribute("aria-controls")).hidden = open;
-}));
-
-/* ---------- print ---------- */
-$("#printBtn").addEventListener("click", () => {
-  $$(".drawer-head").forEach(h => { h.setAttribute("aria-expanded", "true"); document.getElementById(h.getAttribute("aria-controls")).hidden = false; });
-  window.print();
-});
-
-/* ---------- mobile menu ---------- */
-const burger = $("#burger"), menu = $("#menu");
-function openMenu(){
-  menu.classList.add("open");
-  burger.setAttribute("aria-expanded", "true");
-  document.documentElement.classList.add("locked");
-  menu.querySelector("a").focus();
-}
-function closeMenu(){
-  menu.classList.remove("open");
-  burger.setAttribute("aria-expanded", "false");
-  document.documentElement.classList.remove("locked");
-  burger.focus();
-}
-burger.addEventListener("click", () => menu.classList.contains("open") ? closeMenu() : openMenu());
-$$(".menu a").forEach(a => a.addEventListener("click", () => { closeMenu(); }));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) closeMenu(); });
-
-/* ---------- scrollspy ---------- */
-const spyIO = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      $$(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.spy === en.target.id));
-    }
-  });
-}, { rootMargin: "-38% 0px -55% 0px" });
-["works","brands","cv","contact"].forEach(id => { const s = document.getElementById(id); if (s) spyIO.observe(s); });
-const navEl = $("#nav");
-window.addEventListener("scroll", () => navEl.classList.toggle("scrolled", window.scrollY > 16), { passive: true });
-
-/* ---------- reveals ---------- */
-const revIO = ("IntersectionObserver" in window) && !rm ? new IntersectionObserver(entries => {
-  let i = 0;
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.style.transitionDelay = (i++ % 6) * 60 + "ms";
-    en.target.classList.add("in");
-    revIO.unobserve(en.target);
-    setTimeout(() => { en.target.style.transitionDelay = ""; }, 900);
-  });
-}, { threshold: 0.12, rootMargin: "0px 0px -6%" }) : null;
-function observeReveals(root){
-  if (!revIO) { root.querySelectorAll(".reveal").forEach(el => el.classList.add("in")); return; }
-  root.querySelectorAll(".reveal:not(.in)").forEach(el => revIO.observe(el));
+  var ar=state.lang==="ar";
+  document.documentElement.lang=ar?"ar":"en";
+  document.documentElement.dir=ar?"rtl":"ltr";
+  $$("[data-ar]").forEach(function(el){el.textContent=ar?el.dataset.ar:el.dataset.en});
+  $("#langBtn").textContent=ar?"EN":"ع";
+  renderHero();renderStats();renderSpot();renderFilters();renderGrid();renderBrands();renderCV();renderMini();
+  spyInit();
+  if(state.lb) fillLB();
 }
 
-/* ---------- hero fit (one line) ---------- */
-function fitHero(){
-  const box = $("#heroTitle"), span = $("#heroFit");
-  if (!box || !span) return;
-  const probe = 100;
-  span.style.display = "inline-block";
-  box.style.fontSize = probe + "px";
-  box.style.whiteSpace = "nowrap";
-  const w = span.getBoundingClientRect().width;
-  if (!w) return;
-  const avail = box.clientWidth;
-  let size = probe * avail / w;
-  const cap = Math.min(window.innerWidth * 0.13, 220);
-  if (size > cap) size = cap;
-  if (size < 46) { box.style.whiteSpace = "normal"; size = Math.max(size, 44); box.classList.add("wrap"); }
-  else box.classList.remove("wrap");
-  box.style.fontSize = size.toFixed(1) + "px";
+$("#langBtn").addEventListener("click",function(){ state.lang=state.lang==="ar"?"en":"ar"; applyLang(); });
+var menu=$("#menu");
+function setMenu(o){
+  menu.classList.toggle("open",o);
+  menu.setAttribute("aria-hidden",o?"false":"true");
+  document.documentElement.style.overflow=o?"hidden":"";
 }
-let rT;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(fitHero, 120); });
+$("#burger").addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
+$("#menuX").addEventListener("click",function(){setMenu(false)});
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+$("#printBtn").addEventListener("click",function(){window.print()});
 
-/* ---------- boot ---------- */
-$("#heroWorks").textContent = D.meta.totalWorks;
+state.feat=pickFeatured(4);
 applyLang();
-observeReveals(document);
-fitHero();
-window.addEventListener("load", fitHero);
+setTimeout(reveal,300);
 })();
 </script>
 </body>

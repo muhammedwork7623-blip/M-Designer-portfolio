@@ -1,1088 +1,823 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير</title>
-<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة — تصميم إعلانات السوشيال ميديا بالعربي. 71 تصميمًا مسلَّمًا لـ 39 علامة تجارية.">
-<meta name="theme-color" content="#FBF6EC">
+<meta name="robots" content="noindex,follow">
+<title>محمد المصري — أعمال مختارة · النسخة السيريفية</title>
+<meta name="description" content="محمد المصري، مصمم جرافيك وإعلانات سوشيال ميديا. أعمال مختارة لـ 39 علامة تجارية، وطريقة عمل واضحة، وسيرة كاملة.">
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ============ Tokens ============ */
-:root{
-  --cream:#FBF6EC; --paper:#FFFDF8; --cream2:#F4EAD9; --sand:#EADCC4;
-  --terra:#B2553D; --terra2:#E08B6D;
-  --forest:#2E3A2C; --ink:#42392C; --line:#E7D6C0;
-  --r:22px; --shadow:0 26px 50px -28px rgba(95,80,55,.45);
-  --ease:cubic-bezier(.16,.84,.44,1);
-  --nav-h:72px; --gutter:clamp(20px,5vw,64px);
-}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
-html.lock{overflow:hidden}
-body{
-  margin:0;background:var(--cream);color:var(--ink);
-  font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;
-  font-size:16px;line-height:1.7;overflow-x:clip;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+:root{
+  --paper:#f7f2ea; --paper2:#f1e9dc; --ink:#191512; --ink2:#2c2620; --mut:#6e6459;
+  --line:#ddd2c2; --rose:#f0d3cb; --sage:#dfe8d4; --lilac:#e3ddf2; --sand:#f4e5c8; --sky:#d9e5ee;
+  --terra:#b4553b; --terra-d:#93402b;
+  --f-disp:"El Messiri","Times New Roman",serif; --f-lat:"Fraunces",Georgia,serif; --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,70px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;letter-spacing:normal}
-[dir="ltr"] h1,[dir="ltr"] h2,[dir="ltr"] h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--terra);color:#fff}
+:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+h1,h2,h3,h4{margin:0;font-family:var(--f-disp);font-weight:600;line-height:1.15;letter-spacing:normal}
+html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3{font-family:var(--f-lat);letter-spacing:-.02em}
 p{margin:0}
-ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.lat{font-family:var(--f-lat);font-style:italic;letter-spacing:.01em}
+.label{font-size:11px;color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+html[lang="ar"] .label{letter-spacing:normal;text-transform:none;font-size:12px;font-weight:500}
 .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:-70px;inset-inline-start:16px;z-index:300;background:var(--ink);color:#fff;padding:12px 20px;border-radius:2px;transition:top .25s}
+.skip:focus{top:14px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}}
 
-/* ============ Reveal ============ */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:translateY(0)}
+/* header */
+.top{position:fixed;top:0;inset-inline:0;z-index:60;padding:22px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;
+  transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
+.top.stuck{background:rgba(247,242,234,.93);backdrop-filter:blur(12px);border-bottom-color:var(--line);padding-block:13px}
+.top .mark{display:inline-flex;align-items:center;gap:10px}
+.top .mark img{width:30px;height:auto}
+.top .mark b{font-family:var(--f-disp);font-size:17px;font-weight:600;line-height:1}
+.top nav{display:flex;gap:clamp(10px,2vw,26px);align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+.top nav a{font-size:12.5px;color:var(--ink2);position:relative;padding:4px 0}
+.top nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--terra);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.top-r{display:flex;align-items:center;gap:10px}
+.cta-sm{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);border-radius:2px;padding:9px 15px;font-size:12px;transition:.3s}
+.cta-sm:hover{background:var(--ink);color:var(--paper)}
+.lang{font-family:var(--f-lat);font-size:12px;border-bottom:1px solid currentColor;padding-bottom:1px}
+.burger{display:none;width:38px;height:32px;place-items:center;border:1px solid var(--line)}
+.burger i{width:15px;height:1px;background:var(--ink);position:relative;display:block}
+.burger i::before,.burger i::after{content:"";position:absolute;inset-inline:0;height:1px;background:var(--ink)}
+.burger i::before{top:-5px}.burger i::after{top:5px}
+@media(max-width:820px){.top nav{display:none}.burger{display:grid}.cta-sm{display:none}}
+@media(max-width:640px){.sec-head{flex-direction:column;align-items:flex-start;gap:10px}.sec-head p{text-align:start;max-width:100%}
+  .sec-head h2{font-size:clamp(28px,8vw,36px)}.srv{min-height:250px}}
+@media(hover:none){.tile .cap{opacity:1}}
+.menu{position:fixed;inset:0;z-index:90;background:var(--paper);display:grid;place-content:center;gap:6px;padding:24px;
+  visibility:hidden;opacity:0;transition:.35s}
+.menu.open{visibility:visible;opacity:1}
+.menu a{font-family:var(--f-disp);font-size:34px;text-align:center;padding:8px}
+.menu .mx{position:absolute;top:20px;inset-inline-end:24px;font-size:22px}
 
-/* ============ Skip link ============ */
-.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:200;background:var(--terra);color:#fff;
-  padding:10px 20px;border-radius:0 0 var(--r) var(--r);text-decoration:none;font-weight:600;transition:top .2s}
-.skip:focus{top:0}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:120px var(--pad) 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 30%,rgba(255,255,255,.85),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut);margin-bottom:22px}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:var(--line)}
+.hero h1{font-weight:600;font-size:clamp(58px,10.6vw,142px);line-height:1.02;letter-spacing:normal}
+.hero h1 .l2{display:block;color:var(--terra);font-style:normal}
+html[dir="ltr"] .hero h1{font-size:clamp(52px,9.6vw,128px);font-weight:600}
+.hero .role{font-family:var(--f-disp);font-size:clamp(16px,1.6vw,21px);color:var(--ink2);margin-top:18px}
+.hero .lede{max-width:56ch;margin:16px auto 0;color:var(--mut);font-size:14.5px;line-height:1.95;font-weight:300}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;font-size:13px;border-radius:2px;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--terra);transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.hero .scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.hero .scrollhint i{width:1px;height:34px;background:linear-gradient(var(--mut),transparent);animation:dn 2.4s infinite}
+@keyframes dn{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+.hero-in>*{animation:rise 1s var(--ease) both}
+.hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}
+.hero-in>*:nth-child(4){animation-delay:.24s}.hero-in>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.badge{position:absolute;z-index:3;padding:16px 18px;box-shadow:0 20px 40px -24px rgba(25,21,18,.4);
+  font-size:11.5px;line-height:1.5;text-align:start;animation:bob 7s ease-in-out infinite}
+.badge b{display:block;font-family:var(--f-disp);font-size:32px;line-height:1;font-weight:700;margin-bottom:2px}
+.badge.b1{inset-inline-start:clamp(10px,6vw,90px);top:27%;background:var(--rose);transform:rotate(-7deg)}
+.badge.b2{inset-inline-end:clamp(10px,6vw,90px);top:36%;background:var(--sage);transform:rotate(6deg);animation-delay:-2.4s}
+.badge.b3{inset-inline-start:clamp(14px,10vw,150px);bottom:17%;background:var(--sand);transform:rotate(4deg);animation-delay:-4.6s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(max-width:900px){.badge{display:none}.hero{min-height:0;padding-top:130px;padding-bottom:60px}
+  .hero .scrollhint{display:none}}
+@media(max-width:520px){.hero h1{font-size:clamp(46px,13.5vw,64px)}}
 
-/* ============ Nav ============ */
-.nav{position:fixed;inset-inline:0;top:0;z-index:100;transition:background .25s,box-shadow .25s}
-.nav.scrolled{background:var(--paper);box-shadow:0 1px 0 var(--line),0 12px 30px -24px rgba(95,80,55,.35)}
-.nav-in{max-width:1200px;margin:0 auto;height:var(--nav-h);padding-inline:var(--gutter);
-  display:flex;align-items:center;gap:24px;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px}
-.brand img{width:32px;height:32px}
-.nav-links{display:flex;gap:28px}
-.nav-links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);opacity:.8;
-  padding-block:6px;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
-.nav-links a:hover{opacity:1}
-.nav-links a.cur{opacity:1;color:var(--terra);border-bottom-color:var(--terra)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.lang{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;
-  font-weight:700;font-size:13px;transition:background .2s,color .2s,border-color .2s}
-.lang:hover{border-color:var(--terra);color:var(--terra)}
-.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
-  align-items:center;justify-content:center;background:var(--paper)}
-.burger svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
-.mmenu{position:absolute;inset-inline:var(--gutter);top:calc(var(--nav-h) + 8px);background:var(--paper);
-  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;z-index:99}
-.mmenu a{display:block;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px}
-.mmenu a:hover{background:var(--cream2)}
-.mmenu a.cur{color:var(--terra)}
+/* client strip */
+.strip{border-block:1px solid var(--line);padding:16px 0;background:var(--paper)}
+.strip-in{max-width:var(--max);margin:0 auto;padding-inline:var(--pad);display:flex;align-items:center;gap:clamp(16px,3vw,46px);flex-wrap:wrap;justify-content:center}
+.strip .label{flex:none}
+.strip .logos{display:flex;align-items:center;gap:clamp(14px,3vw,38px);flex-wrap:wrap;justify-content:center}
+.strip .logos img{height:22px;width:auto;max-width:78px;object-fit:contain;opacity:.62;transition:opacity .3s,filter .3s}
+.strip .logos img:hover{opacity:1}
+.strip .more{font-family:var(--f-lat);font-style:italic;font-size:13px;color:var(--mut)}
 
-/* ============ Buttons ============ */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;
-  font-weight:700;font-size:16px;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .2s}
-.btn-p{background:var(--terra);color:#fff;box-shadow:0 14px 28px -14px rgba(178,85,61,.55)}
-.btn-p:hover{transform:translateY(-3px);box-shadow:0 20px 34px -14px rgba(178,85,61,.6)}
-.btn-o{border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-.btn-o:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-3px)}
-.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-[dir="rtl"] .btn .arw{transform:scaleX(-1)}
+/* section head */
+.sec{padding:clamp(60px,11vh,130px) 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(30px,5vh,54px)}
+.sec-head .t{display:flex;align-items:baseline;gap:14px}
+.sec-head .no{font-family:var(--f-lat);font-style:italic;font-size:13px;color:var(--terra)}
+.sec-head h2{font-size:clamp(26px,3.4vw,42px);font-weight:600}
+.sec-head p{font-size:12.5px;color:var(--mut);max-width:36ch;text-align:end}
 
-/* ============ Layout ============ */
-main{display:block}
-section{padding-block:96px}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
-.eyebrow{color:var(--terra);font-weight:700;font-size:14px;margin-bottom:12px}
-.sec-head{max-width:640px;margin-bottom:56px}
-.sec-head h2{font-size:clamp(32px,4.5vw,44px);font-weight:700}
+/* featured works */
+.ed{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,3vw,46px);row-gap:clamp(40px,7vh,80px)}
+.ed article{grid-column:span 7;position:relative}
+.ed article:nth-child(4n+2){grid-column:span 5;margin-top:clamp(20px,8vh,90px)}
+.ed article:nth-child(4n+3){grid-column:span 5}
+.ed article:nth-child(4n+4){grid-column:span 7;margin-top:clamp(10px,4vh,40px)}
+.ed-media{position:relative;overflow:hidden;background:var(--paper2);display:block}
+.ed-media img{width:100%;height:auto;transition:transform 1.2s var(--ease);transform:scale(1.001)}
+.ed-media::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .5s;pointer-events:none}
+.ed article:hover .ed-media img{transform:scale(1.035)}
+.ed article:hover .ed-media::after{opacity:.05}
+.ed-num{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:var(--paper);padding:5px 9px;font-family:var(--f-lat);font-style:italic;font-size:12px;line-height:1}
+.ed-meta{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding-top:14px;align-items:baseline}
+.ed-meta h3{font-size:clamp(23px,2.4vw,34px);font-weight:600;line-height:1.1}
+.ed-meta .sub{font-size:12px;color:var(--mut);grid-column:1}
+.ed-arrow{grid-column:2;grid-row:1/3;align-self:center;width:38px;height:38px;border:1px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-size:14px;transition:.35s}
+.ed article:hover .ed-arrow{background:var(--ink);color:var(--paper);transform:rotate(45deg)}
+@media(max-width:820px){.ed article,.ed article:nth-child(n){grid-column:span 12;margin-top:0}}
 
-/* ============ Hero ============ */
-.hero{padding-block:0;min-height:100svh;display:flex;align-items:center}
-.hero-in{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter);
-  padding-top:calc(var(--nav-h) + 32px);padding-bottom:64px;
-  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;width:100%}
-.hero-copy h1{font-size:clamp(48px,7.4vw,112px);font-weight:700;line-height:1.12;margin-bottom:10px}
-.hero-tag{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;color:var(--terra);
-  font-size:clamp(20px,2.4vw,28px);font-weight:600;margin-bottom:20px}
-[dir="ltr"] .hero-tag{font-family:"Plus Jakarta Sans",sans-serif}
-.hero-p{max-width:46ch;color:rgba(66,57,44,.85);margin-bottom:36px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+/* services */
+.srv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,20px)}
+.srv{grid-column:span 2;position:relative;padding:clamp(20px,2.4vw,30px);min-height:clamp(250px,30vh,320px);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .5s var(--ease)}
+.srv:nth-child(4),.srv:nth-child(5){grid-column:span 3;min-height:clamp(210px,24vh,250px)}
+.srv:nth-child(1){background:var(--rose)}.srv:nth-child(2){background:var(--sage)}
+.srv:nth-child(3){background:var(--lilac)}.srv:nth-child(4){background:var(--sand)}.srv:nth-child(5){background:var(--sky)}
+.srv:hover{transform:translateY(-5px)}
+.srv .ic{width:40px;height:40px;color:var(--ink)}
+.srv .ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.2}
+.srv h3{font-size:clamp(19px,1.9vw,25px);font-weight:600;margin-top:auto;padding-top:22px}
+.srv p{font-size:12.5px;color:rgba(25,21,18,.7);line-height:1.8;margin-top:6px;max-width:34ch}
+.srv .sno{position:absolute;top:18px;inset-inline-end:20px;font-family:var(--f-lat);font-style:italic;font-size:12px;color:rgba(25,21,18,.55)}
+@media(max-width:900px){.srv{grid-column:span 3}.srv:nth-child(5){grid-column:span 6}}
+@media(max-width:600px){.srv,.srv:nth-child(n){grid-column:span 6}}
 
-/* بطاقة البورتريه البديلة */
-.hero-visual{position:relative}
-.board{position:relative;width:min(100%,500px);aspect-ratio:1/1.02;margin-inline:auto;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-  box-shadow:var(--shadow)}
-.sheet{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;
-  padding:10px 10px 14px;box-shadow:0 18px 40px -22px rgba(95,80,55,.5)}
-.sheet img{width:100%;border-radius:8px}
-.sheet figcaption{font-size:12px;color:rgba(66,57,44,.65);padding-top:8px;text-align:center}
-.sheet.s1{width:42%;top:5%;inset-inline-start:7%;transform:rotate(-5deg)}
-.sheet.s2{width:44%;bottom:5%;inset-inline-end:7%;transform:rotate(4deg)}
-.sheet.s3{width:56%;top:50%;left:50%;transform:translate(-50%,-52%) rotate(-1.2deg);z-index:2}
+/* process */
+.proc{border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:clamp(90px,12vw,170px) 1fr auto;gap:clamp(14px,3vw,40px);align-items:center;
+  padding:clamp(24px,4vh,40px) 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.pr .ghost{font-family:var(--f-lat);font-style:italic;font-weight:600;font-size:clamp(56px,8vw,110px);line-height:.8;
+  color:transparent;-webkit-text-stroke:1px var(--line);will-change:transform}
+.pr h3{font-size:clamp(21px,2.4vw,32px);font-weight:600;transition:color .3s}
+.pr p{font-size:12.5px;color:var(--mut);line-height:1.8;margin-top:5px;max-width:52ch}
+.pr .tag{font-size:10.5px;color:var(--mut);border:1px solid var(--line);padding:5px 10px;white-space:nowrap;transition:.3s}
+.pr:hover{background:rgba(255,255,255,.5)}
+.pr:hover h3{color:var(--terra)}
+.pr:hover .tag{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:700px){.pr{grid-template-columns:64px 1fr}.pr .tag{display:none}}
 
-.badge{position:absolute;z-index:3;display:flex;flex-direction:column;gap:1px;
-  background:var(--paper);border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 14px 30px -16px rgba(95,80,55,.5);padding:10px 16px;font-size:13px;line-height:1.45;white-space:nowrap}
-.badge .b-l{font-size:12px;font-weight:600;color:rgba(66,57,44,.6)}
-.badge .b-v{font-weight:700}
-.badge .b-v .num{font-weight:700}
-.b1{top:5%;inset-inline-start:-20px}
-.b2{top:-16px;inset-inline-end:14%}
-.b3{top:40%;inset-inline-end:-26px}
-.b4{bottom:32%;inset-inline-start:-26px}
-.b5{bottom:5%;inset-inline-end:-20px}
-.b6{bottom:-16px;inset-inline-start:10%}
+/* archive */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:clamp(20px,3vh,30px);justify-content:center}
+.fchip{font-size:12px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;transition:.25s;color:var(--ink2)}
+.fchip b{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:10.5px;opacity:.6;margin-inline-start:4px}
+.fchip:hover{border-color:var(--ink)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wall{columns:4;column-gap:clamp(8px,1.4vw,16px)}
+.tile{position:relative;overflow:hidden;background:var(--paper2);display:block;text-align:start;width:100%;
+  break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 clamp(8px,1.4vw,16px)}
+.tile img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{position:absolute;inset-inline:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(20,17,14,.72));
+  color:#fff;font-size:11px;display:flex;justify-content:space-between;gap:8px;opacity:0;transition:opacity .35s}
+.tile:hover .cap{opacity:1}
+.tile .cap b{font-weight:500}
+.tile .cap span{font-family:var(--f-lat);font-style:italic;font-size:10px;opacity:.8}
+@media(max-width:960px){.wall{columns:3}}
+@media(max-width:620px){.wall{columns:2}}
+.wall-cta{text-align:center;margin-top:30px;font-size:12px;color:var(--mut)}
 
-/* ============ Stats ============ */
-.stats{padding-block:8px 72px}
-.stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
-  border-block:1px solid var(--line);padding-block:40px}
-.stat{text-align:center}
-.stat-n{display:block;font-family:"El Messiri","Plus Jakarta Sans",sans-serif;
-  font-size:clamp(40px,5vw,72px);font-weight:700;line-height:1.1;color:var(--ink)}
-.stat-l{font-size:14px;font-weight:600;color:rgba(66,57,44,.7)}
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,5vw,70px);align-items:start}
+.portrait{background:#fff;padding:14px;box-shadow:0 30px 60px -40px rgba(25,21,18,.5);position:sticky;top:30px}
+.portrait .ph{background:var(--sand);aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait .ph img{width:44%;height:auto;opacity:.9}
+.portrait .ph .ring{position:absolute;width:150%;aspect-ratio:1;border:1px solid rgba(25,21,18,.13);border-radius:50%}
+.portrait .ph .ring:nth-child(2){width:105%}
+.portrait figcaption{display:flex;justify-content:space-between;align-items:baseline;padding-top:11px;font-size:11px;color:var(--mut)}
+.portrait figcaption b{font-family:var(--f-disp);font-size:14px;color:var(--ink);font-weight:600}
+.about-txt h2{font-size:clamp(30px,4vw,52px);font-weight:600;line-height:1.2;margin-bottom:18px}
+.about-txt p{font-size:14px;line-height:2;color:#413a33;margin-bottom:14px;font-weight:300}
+.about-txt .quote{font-family:var(--f-disp);font-size:clamp(20px,2.2vw,27px);line-height:1.7;color:var(--ink);font-weight:500;
+  border-inline-start:1px solid var(--terra);padding-inline-start:18px;margin:24px 0}
+.facts{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.facts div b{display:block;font-family:var(--f-disp);font-size:clamp(26px,3.2vw,40px);line-height:1;font-weight:600}
+.facts div span{font-size:11px;color:var(--mut)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.portrait{position:static;max-width:360px;order:2}.about-txt{order:1}}
+.portrait{order:2}.about-txt{order:1}
 
-/* ============ Marquee ============ */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--paper);padding-block:18px}
-.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mq-set{display:flex;align-items:center;gap:36px;padding-inline:18px}
-.mq-i{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;
-  letter-spacing:.08em;color:rgba(66,57,44,.75);white-space:nowrap}
-.mq-dot{width:5px;height:5px;border-radius:50%;background:var(--terra);opacity:.65;flex:none}
+/* cv sheet */
+.cv{margin-top:clamp(40px,7vh,70px);background:#fff;border:1px solid var(--line);padding:clamp(22px,4vw,54px);position:relative}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:16px;flex-wrap:wrap}
+.cv-top h3{font-size:clamp(26px,3.4vw,40px);line-height:1;font-weight:600}
+.cv-top .sub{font-size:11.5px;color:var(--mut);margin-top:8px}
+.cv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cv-actions .btn{padding:10px 16px;font-size:11.5px}
+.cv-cols{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(22px,4vw,50px);margin-top:clamp(20px,3vh,30px)}
+.cv-cols h4{font-family:var(--f-body);font-size:13px;font-weight:600;margin:0 0 8px;color:var(--ink)}
+.cv-cols p{font-size:12.5px;line-height:1.9;color:#4a423a;margin-bottom:10px;font-weight:300}
+.spec{list-style:none;margin:0 0 18px;padding:0}
+.spec li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee7db;font-size:11.5px}
+.spec .k{color:var(--mut);flex:none}
+.spec .v{text-align:end}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.chips span{font-size:10.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2)}
+.cv-method{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.cv-method article{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.cv-method article:first-child{border:0;padding:0}
+.cv-method b{font-family:var(--f-lat);font-style:italic;color:var(--terra);font-size:16px}
+.cv-method h5{font-family:var(--f-body);font-size:12px;font-weight:600;margin:4px 0}
+.cv-method p{font-size:10.5px;line-height:1.7;color:var(--mut);margin:0}
+.cv-path{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.cv-path h4{margin-bottom:12px}
+.cv-path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.cv-path li{padding-inline-end:10px;border-inline-end:1px solid #eee7db}
+.cv-path li:last-child{border:0}
+.cv-path .yr{font-family:var(--f-lat);font-style:italic;font-size:15px;color:var(--terra);line-height:1}
+.cv-path .t{font-size:11px;font-weight:600;line-height:1.5;margin:4px 0 2px}
+.cv-path .d{font-size:9.5px;color:var(--mut);line-height:1.6}
+@media(max-width:900px){.cv-cols{grid-template-columns:1fr}.cv-path ol{grid-template-columns:1fr 1fr;row-gap:14px}
+  .cv-path li{border:0;padding:0}.cv-method{grid-template-columns:1fr}}
 
-/* ============ Method accordion ============ */
-.acc{border-top:1px solid var(--line)}
-.acc-item{border-bottom:1px solid var(--line)}
-.acc-btn{width:100%;display:flex;align-items:center;gap:20px;padding:24px 4px;text-align:start;
-  transition:color .2s}
-.acc-btn:hover{color:var(--terra)}
-.acc-n{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;color:var(--terra);
-  letter-spacing:.1em;flex:none}
-.acc-t{flex:1;font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-size:clamp(20px,2.4vw,28px);
-  font-weight:600}
-[dir="ltr"] .acc-t{font-family:"Plus Jakarta Sans",sans-serif}
-.acc-ic{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease),background .2s,border-color .2s}
-.acc-ic svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.acc-btn[aria-expanded="true"] .acc-ic{transform:rotate(45deg);background:var(--terra);border-color:var(--terra);color:#fff}
-.acc-panel{padding:0 4px 28px;max-width:62ch}
-.acc-panel p{color:rgba(66,57,44,.85)}
+/* brands */
+.brandrow{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.4vw,14px)}
+.brandrow .b{background:#fff;border:1px solid var(--line);width:clamp(84px,9vw,112px);height:clamp(58px,6vw,74px);
+  display:grid;place-items:center;padding:12px;transition:transform .35s var(--ease)}
+.brandrow .b:hover{transform:translateY(-3px)}
+.brandrow img{max-width:100%;max-height:34px;width:auto;object-fit:contain}
+.brandrow span{font-family:var(--f-disp);font-size:14px;font-weight:600}
+.brandnote{text-align:center;font-size:11px;color:var(--mut);margin-top:18px}
 
-/* ============ Work ============ */
-.w-tools{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.filters{display:flex;gap:10px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;
-  font-size:14px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .35s var(--ease)}
-.chip:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-2px)}
-.chip[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
-.wcount{font-size:14px;font-weight:600;color:rgba(66,57,44,.75);flex:none}
-.wcount .num{font-weight:700;color:var(--ink)}
-.wgrid{columns:3 300px;column-gap:24px}
-.wcard{position:relative;display:block;width:100%;break-inside:avoid;margin-bottom:24px;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
-  transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .35s var(--ease)}
-.wcard.in{transition:opacity .7s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
-.wcard.in:hover,.wcard.in:focus-visible{transform:translateY(-6px);box-shadow:var(--shadow)}
-.wcard img{width:100%}
-.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,22,15,.88) 0%,rgba(28,22,15,.32) 30%,rgba(28,22,15,0) 55%)}
-.wmeta{position:absolute;inset-inline:0;bottom:0;padding:18px;display:flex;flex-direction:column;gap:2px;text-align:start}
-.wb{color:#fff;font-weight:700;font-size:17px}
-.wt{color:rgba(255,255,255,.85);font-size:13px;line-height:1.5}
-.wy{position:absolute;inset-inline-end:18px;top:18px;color:#fff;font-size:12px;font-weight:700;
-  background:rgba(28,22,15,.5);border-radius:999px;padding:4px 10px}
+/* contact */
+.contact{padding:clamp(70px,12vh,140px) 0 0;text-align:center;position:relative;overflow:hidden}
+.contact .giant{position:absolute;inset-inline:0;bottom:-4%;font-family:var(--f-lat);font-style:italic;font-weight:600;
+  font-size:clamp(160px,32vw,520px);line-height:.7;color:rgba(180,85,59,.07);pointer-events:none;z-index:0;white-space:nowrap}
+.contact-in{position:relative;z-index:1;max-width:900px;margin:0 auto;padding-inline:var(--pad)}
+.contact h2{font-size:clamp(38px,6.4vw,86px);line-height:1.15;font-weight:600}
+.contact p{margin:18px auto 0;max-width:50ch;color:var(--mut);font-size:13.5px;line-height:1.9}
+.mail{display:inline-block;margin-top:clamp(24px,4vh,36px);font-family:var(--f-lat);font-size:clamp(17px,2.6vw,32px);
+  border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .3s,border-color .3s;word-break:break-all}
+.mail:hover{color:var(--terra);border-color:var(--terra)}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.contact .meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px;font-size:11px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(50px,9vh,90px);padding:18px var(--pad);
+  border-top:1px solid var(--line);font-size:10.5px;color:var(--mut);position:relative;z-index:1}
+@media(max-width:600px){.foot{justify-content:center;text-align:center}
+  .strip .logos img{height:18px;max-width:64px}
+  .strip .logos{gap:16px}
+  .strip .logos img:nth-child(n+5){display:none}}
 
-/* ============ CV (dark) ============ */
-.cvwrap{padding-block:32px 96px}
-.cv{max-width:1200px;margin-inline:auto;background:var(--forest);color:var(--cream);
-  border-radius:40px;margin-inline:max(26px,calc((100% - 1200px)/2 + 26px));padding:clamp(40px,6vw,88px);
-  box-shadow:var(--shadow)}
-.cv .eyebrow{color:var(--terra2)}
-.cv-head{max-width:640px;margin-bottom:64px}
-.cv-head h2{font-size:clamp(36px,5vw,56px);color:#fff;margin-bottom:8px}
-.cv-role{color:rgba(251,246,236,.75);font-size:17px}
-.cv-head .btn{margin-top:28px}
-.cv-head .btn-p{background:var(--paper);color:var(--ink);box-shadow:none}
-.cv-head .btn-p:hover{color:var(--terra)}
-.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}
-.cv-block{min-width:0}
-.cv-block.wide{grid-column:1/-1}
-.cv-block h3{color:#fff;font-size:22px;font-weight:600;margin-bottom:18px;
-  padding-bottom:12px;border-bottom:1px solid rgba(251,246,236,.14)}
-.cv-block p{color:rgba(251,246,236,.85)}
-.cv-list li{position:relative;padding-inline-start:28px;padding-block:7px;color:rgba(251,246,236,.85)}
-.cv-list li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:8px;height:8px;
-  border-radius:50%;background:var(--terra2)}
-.cv-num li{counter-increment:cvi;padding-inline-start:44px}
-.cv-num li::before{content:counter(cvi,decimal-leading-zero);width:auto;height:auto;top:.35em;
-  inset-inline-start:0;background:none;border-radius:0;color:var(--terra2);
-  font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em}
-.cv-exp-item{padding-block:20px;border-bottom:1px solid rgba(251,246,236,.14)}
-.cv-exp-item:last-child{border-bottom:0}
-.cv-exp-item h4{margin:0 0 4px;font-size:17px;font-weight:700;color:#fff}
-.cv-exp-item .cv-date{font-size:14px;color:var(--terra2);font-weight:600}
-.cv-exp-item p{font-size:15px;margin-top:8px}
-.cv-tools li{display:flex;align-items:baseline;gap:10px;padding-block:7px;color:rgba(251,246,236,.85)}
-.cv-tools .tname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;color:#fff;white-space:nowrap}
-.cv-tools .tnote{font-size:14px;color:rgba(251,246,236,.65)}
-.cv-path li{display:flex;gap:14px;align-items:baseline;padding-block:7px;color:rgba(251,246,236,.85)}
-.cv-path .lp-y{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;color:var(--terra2);flex:none}
+/* lightbox */
+dialog#lb{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+dialog#lb::backdrop{background:rgba(25,21,18,.9);backdrop-filter:blur(3px)}
+.lb{width:100%;height:100%;display:grid;grid-template-columns:1fr minmax(260px,30%);gap:clamp(14px,3vw,40px);
+  align-items:center;padding:clamp(14px,3vw,42px);background:var(--paper)}
+.lb-stage{height:min(84svh,860px);display:grid;place-items:center;background:#fff;padding:10px;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-info .idx{font-family:var(--f-lat);font-style:italic;color:var(--terra);font-size:12px}
+.lb-info h3{font-family:var(--f-disp);font-size:clamp(26px,3vw,40px);margin:6px 0 4px;line-height:1.1}
+.lb-info .tag{color:var(--mut);font-size:12.5px}
+.lb-dl{margin:16px 0 0;border-top:1px solid var(--line)}
+.lb-dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.lb-dl dt{color:var(--mut)}
+.lb-dl dd{margin:0}
+.lb-btns{display:flex;gap:8px;margin-top:16px}
+.lb-btns button{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.25s}
+.lb-btns button:hover{background:var(--ink);color:var(--paper)}
+.lb-btns button:disabled{opacity:.3}
+.lb-x{position:absolute;top:14px;inset-inline-end:16px;z-index:3;width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+@media(max-width:820px){.lb{grid-template-columns:1fr;align-content:center;gap:12px}.lb-stage{height:56svh}.lb-dl{display:none}}
 
-/* ============ Contact ============ */
-.contact{text-align:center;padding-block:112px}
-.contact h2{font-size:clamp(36px,5vw,56px);margin-bottom:24px}
-.c-mail{display:inline-block;font-family:"Plus Jakarta Sans",sans-serif;direction:ltr;unicode-bidi:isolate;
-  font-size:clamp(19px,3vw,28px);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;
-  text-underline-offset:8px;text-decoration-color:var(--terra);margin-bottom:32px;transition:color .2s}
-.c-mail:hover{color:var(--terra)}
-
-/* ============ Footer ============ */
-footer{border-top:1px solid var(--line);padding-block:40px 48px}
-.foot-in{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter);
-  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot-in img{height:34px;width:auto}
-.f-right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.f-line{font-size:14px;color:rgba(66,57,44,.7)}
-.f-basic{font-size:13px;color:rgba(66,57,44,.7);text-decoration:underline;text-underline-offset:4px}
-.f-basic:hover{color:var(--terra)}
-
-/* ============ Lightbox ============ */
-.lb{border:0;padding:0;background:transparent;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh}
-.lb::backdrop{background:rgba(30,25,18,.92)}
-.lb-in{width:100%;height:100%;display:flex;flex-direction:column;padding:16px}
-.lb-bar{display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.85);margin-bottom:12px}
-.lb-count{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
-.lb-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;
-  display:flex;align-items:center;justify-content:center;transition:background .2s}
-.lb-x:hover{background:rgba(255,255,255,.22)}
-.lb-x svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.lb-body{flex:1;display:grid;grid-template-columns:1fr 320px;gap:20px;min-height:0}
-.lb-stage{display:flex;align-items:center;justify-content:center;min-height:0}
-.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.lb-side{background:var(--paper);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;
-  gap:20px;overflow:auto;color:var(--ink)}
-.lb-brandrow{display:flex;align-items:center;gap:14px}
-.lb-plate{flex:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;
-  min-width:96px;display:flex;align-items:center;justify-content:center}
-.lb-plate img{max-height:38px;width:auto}
-.lb-init{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;color:var(--ink)}
-.lb-brandrow h3{font-size:20px}
-.lb-brandrow p{font-size:14px;color:rgba(66,57,44,.75)}
-.lb-meta div{display:flex;justify-content:space-between;gap:12px;padding-block:8px;border-bottom:1px solid var(--line)}
-.lb-meta dt{font-size:14px;color:rgba(66,57,44,.65);font-weight:600}
-.lb-meta dd{font-size:14px;font-weight:700}
-.lb-be{margin-top:auto;justify-content:center;font-size:14px;padding:12px 20px}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
-  background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.lb-nav:hover{background:rgba(255,255,255,.25)}
-.lb-nav svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lb-prev{inset-inline-start:16px}
-.lb-next{inset-inline-end:16px}
-[dir="rtl"] .lb-prev svg{transform:scaleX(-1)}
-[dir="rtl"] .lb-next svg{transform:scaleX(-1)}
-
-/* ============ Responsive ============ */
-@media (max-width:1024px){
-  .lb-body{grid-template-columns:1fr 280px}
-}
-@media (max-width:900px){
-  .nav-links{display:none}
-  .burger{display:flex}
-  .hero-in{grid-template-columns:1fr;gap:56px;padding-bottom:80px}
-  .hero-visual{max-width:480px;margin-inline:auto;width:100%}
-  .stats-in{grid-template-columns:repeat(2,1fr);row-gap:36px}
-  .cv{margin-inline:16px;border-radius:28px;padding:40px 24px}
-  .cv-grid{grid-template-columns:1fr;gap:44px}
-  section{padding-block:72px}
-}
-@media (max-width:600px){
-  .board{width:min(100%,360px)}
-  .badge{padding:8px 12px;font-size:12px}
-  .b2,.b3,.b4,.b6{display:none}
-  .b1{top:2%;inset-inline-start:4px}
-  .b5{bottom:2%;inset-inline-end:4px}
-  .w-tools{flex-direction:column;align-items:flex-start}
-  .lb-body{grid-template-columns:1fr;gap:14px;overflow:auto}
-  .lb-stage{min-height:0}
-  .lb-stage img{max-height:52vh}
-  .lb-side{padding:18px}
-  .lb-nav{top:auto;bottom:14px;transform:none}
-  .lb-prev{inset-inline-start:calc(50% - 60px)}
-  .lb-next{inset-inline-end:calc(50% - 60px)}
-  .cvwrap{padding-block:16px 64px}
-}
-
-/* ============ Reduced motion ============ */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .mq-track{animation:none}
-  .reveal,.wcard{opacity:1!important;transform:none!important}
-}
-
-/* ============ Print (A4) ============ */
 @media print{
-  @page{size:A4;margin:14mm}
-  body{background:#fff;color:#000;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;font-size:11pt;line-height:1.55;overflow:visible}
-  .no-print{display:none!important}
-  .cvwrap{padding:0}
-  .cv{background:#fff!important;color:#000!important;border-radius:0;box-shadow:none;margin:0;padding:0;max-width:100%}
-  .cv *,h1,h2,h3,h4{color:#000!important}
-  .cv .eyebrow{color:#000!important}
-  .cv-head{margin-bottom:32px}
-  .cv-head h2{font-size:20pt;font-family:Arial,"IBM Plex Sans Arabic",sans-serif}
-  .cv-grid{display:block;gap:0}
-  .cv-block{margin-bottom:22px;page-break-inside:avoid}
-  .cv-block h3{border-bottom:1px solid #999;font-size:13pt;margin-bottom:10px;padding-bottom:4px;color:#000!important}
-  .cv-list li,.cv-tools li,.cv-path li{color:#000!important;padding-block:3px}
-  .cv-list li::before{background:#000!important}
-  .cv-num li::before,.cv-exp-item .cv-date,.cv-tools .tnote,.cv-path .lp-y{color:#000!important}
-  .cv-exp-item{border-bottom:1px solid #ccc;padding-block:10px;page-break-inside:avoid}
-  .cv-tools .tname{color:#000!important}
-  a{text-decoration:none;color:#000!important}
+  @page{size:A4;margin:13mm}
+  body{background:#fff}
+  .top,.menu,.hero,.strip,.sec-head,.ed,.srv-grid,.proc,#archive,.about,.brandrow,.brandnote,.contact,.foot,.skip,#lb,.cv-actions{display:none!important}
+  .sec{padding:0}
+  .cv{margin:0;border:0;padding:0}
+  .cv-top{border-bottom:1.5pt solid #000;padding-bottom:8pt}
+  .cv-cols{grid-template-columns:1.2fr .8fr;gap:7mm;margin-top:4mm}
+  .cv-cols p,.spec li{font-size:8.2pt;line-height:1.45}
+  .cv-path .d{font-size:7.6pt;line-height:1.4}
+  .cv-path li{padding-bottom:2mm}
+  .cv-method{grid-template-columns:repeat(3,1fr);margin-top:5mm;padding-top:4mm}
+  .cv-path ol{grid-template-columns:repeat(3,1fr);row-gap:4mm}
+  .rv{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
-<a class="skip no-print" href="#main" data-i="skip" data-ia="skipA">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#work">تخطّي إلى الأعمال</a>
 
-<!-- ======== NAV ======== -->
-<header class="nav no-print" id="nav">
-  <div class="nav-in">
-    <a href="#top" class="brand" aria-label="M Designer">
-      <img src="assets/brand/m-mark-blue.png" alt="M Designer" width="32" height="32">
-      <span>M Designer</span>
-    </a>
-    <nav class="nav-links" data-ia="navA" aria-label="أقسام الصفحة">
-      <a href="#work" data-i="navWork" data-sec="work">الأعمال</a>
-      <a href="#method" data-i="navMethod" data-sec="method">المنهج</a>
-      <a href="#cv" data-i="navCv" data-sec="cv">السيرة</a>
-      <a href="#contact" data-i="navContact" data-sec="contact">تواصل</a>
-    </nav>
-    <div class="nav-actions">
-      <button type="button" id="langBtn" class="lang" data-i="langT" data-ia="langA">EN</button>
-      <button type="button" id="burger" class="burger" aria-expanded="false" aria-controls="mmenu" data-ia="menuA" aria-label="القائمة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <nav class="mmenu" id="mmenu" data-ia="navA" aria-label="أقسام الصفحة" hidden>
-    <a href="#work" data-i="navWork" data-mlink>الأعمال</a>
-    <a href="#method" data-i="navMethod" data-mlink>المنهج</a>
-    <a href="#cv" data-i="navCv" data-mlink>السيرة</a>
-    <a href="#contact" data-i="navContact" data-mlink>تواصل</a>
+<header class="top">
+  <a class="mark" href="#top" aria-label="محمد المصري">
+    <img src="assets/brand/m-mark-ink.png" alt="" width="30" height="21">
+    <b data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</b>
+  </a>
+  <nav aria-label="التنقل">
+    <a href="#work" data-ar="الأعمال" data-en="Work">الأعمال</a>
+    <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+    <a href="#about" data-ar="عني" data-en="About">عني</a>
+    <a href="#cv" data-ar="السيرة" data-en="CV">السيرة</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
   </nav>
+  <div class="top-r">
+    <a class="cta-sm" href="mailto:muhammedwork7623@gmail.com"><span data-ar="راسلني" data-en="Email me">راسلني</span><span aria-hidden="true">↗</span></a>
+    <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="burger" id="burger" aria-label="فتح القائمة"><i></i></button>
+  </div>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="mx" id="menuX" aria-label="إغلاق">✕</button>
+  <a href="#work" data-ar="الأعمال" data-en="Work">الأعمال</a>
+  <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+  <a href="#about" data-ar="عني" data-en="About">عني</a>
+  <a href="#cv" data-ar="السيرة" data-en="CV">السيرة</a>
+  <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+</div>
 
-<main id="main">
-  <!-- ======== HERO ======== -->
-  <section class="hero" id="top">
+<main id="top">
+  <section class="hero">
+    <span class="badge b1"><b class="num" id="bWork">71</b><span data-ar="تصميمًا منشورًا" data-en="published designs">تصميمًا منشورًا</span></span>
+    <span class="badge b2"><b class="num" id="bBrand">39</b><span data-ar="علامة تجارية" data-en="brands">علامة تجارية</span></span>
+    <span class="badge b3"><b class="num">3+</b><span data-ar="سنوات Photoshop" data-en="years of Photoshop">سنوات Photoshop</span></span>
     <div class="hero-in">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i="heroEyebrow">مصمم جرافيك · إعلانات السوشيال ميديا</p>
-        <h1 data-i="heroTitle">مرحبًا، أنا محمد</h1>
-        <p class="hero-tag" data-i="heroTag">تصميم إعلانات توقف التمرير</p>
-        <p class="hero-p" data-i="heroP">مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير.</p>
-        <div class="hero-cta">
-          <a class="btn btn-p" href="#work"><span data-i="ctaWork">شاهد الأعمال</span>
-            <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-o" href="#contact"><span data-i="ctaContact">تواصل</span></a>
-        </div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="board">
-          <figure class="sheet s1">
-            <img src="assets/img/almarai-labneh-heart-0-thumb.webp" width="720" height="720" decoding="async" data-w="almarai-labneh-heart" alt="">
-          </figure>
-          <figure class="sheet s2">
-            <img src="assets/img/kinza-cola-splash-0-thumb.webp" width="720" height="720" decoding="async" data-w="kinza-cola-splash" alt="">
-          </figure>
-          <figure class="sheet s3">
-            <img src="assets/img/albaik-love-of-the-years-0-thumb.webp" width="720" height="720" decoding="async" data-w="albaik-love-of-the-years" alt="">
-            <figcaption data-i="boardCap">من سجل الأعمال — 2025</figcaption>
-          </figure>
-          <span class="badge b1"><span class="b-l" data-i="b1l">القاعدة</span><span class="b-v" data-i="b1v">مكة المكرمة</span></span>
-          <span class="badge b2"><span class="b-v"><span class="num">+3</span> <span data-i="b2u">سنوات Photoshop</span></span></span>
-          <span class="badge b3"><span class="b-v"><span class="num" id="bN71">71</span> <span data-i="b3u">تصميمًا مسلَّمًا</span></span></span>
-          <span class="badge b4"><span class="b-v"><span class="num" id="bN39">39</span> <span data-i="b4u">علامة تجارية</span></span></span>
-          <span class="badge b5"><span class="b-l" data-i="b5l">الحالة</span><span class="b-v" data-i="b5v">متاح للعمل</span></span>
-          <span class="badge b6"><span class="b-v"><span class="num">12</span> <span data-i="b6u">مشروعًا على بيهاينس</span></span></span>
-        </div>
+      <p class="eyebrow"><span data-ar="مصمم جرافيك وإعلانات سوشيال ميديا — مكة" data-en="Graphic designer & social advertising — Mecca">مصمم جرافيك وإعلانات سوشيال ميديا — مكة</span></p>
+      <h1 id="heroTitle"></h1>
+      <p class="role" id="heroRole"></p>
+      <p class="lede" id="heroLede"></p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#work"><span data-ar="شوف الأعمال المختارة" data-en="See selected work">شوف الأعمال المختارة</span><span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#cv" data-ar="السيرة كاملة" data-en="Full CV">السيرة كاملة</a>
       </div>
     </div>
+    <span class="scrollhint"><span data-ar="مرّر" data-en="Scroll">مرّر</span><i></i></span>
   </section>
 
-  <!-- ======== STATS ======== -->
-  <section class="stats no-print" data-ia="statsA" aria-label="أرقام سريعة">
-    <div class="wrap stats-in">
-      <div class="stat reveal"><span class="stat-n num" data-count="works">0</span><span class="stat-l" data-i="s1">تصميمًا مسلَّمًا</span></div>
-      <div class="stat reveal"><span class="stat-n num" data-count="brands">0</span><span class="stat-l" data-i="s2">علامة تجارية</span></div>
-      <div class="stat reveal"><span class="stat-n num" data-count="cats">0</span><span class="stat-l" data-i="s3">مجالات</span></div>
-      <div class="stat reveal"><span class="stat-n num" data-count="versions">0</span><span class="stat-l" data-i="s4">نسخة تصميم</span></div>
-    </div>
-  </section>
-
-  <!-- ======== MARQUEE ======== -->
-  <div class="marquee no-print" role="presentation">
-    <div class="mq-track" aria-hidden="true">
-      <div class="mq-set" id="mqSet">
-        <span class="mq-i">Photoshop</span><span class="mq-dot"></span>
-        <span class="mq-i">Illustrator</span><span class="mq-dot"></span>
-        <span class="mq-i">CapCut</span><span class="mq-dot"></span>
-        <span class="mq-i">Nano Banana 2</span><span class="mq-dot"></span>
-        <span class="mq-i">Nano Banana Pro</span><span class="mq-dot"></span>
-        <span class="mq-i">ImageFX</span><span class="mq-dot"></span>
-        <span class="mq-i">Whisk</span><span class="mq-dot"></span>
-        <span class="mq-i">UpScayl</span><span class="mq-dot"></span>
-      </div>
+  <div class="strip" aria-label="علامات">
+    <div class="strip-in">
+      <span class="label" data-ar="عملت مع" data-en="Worked with">عملت مع</span>
+      <div class="logos" id="stripLogos"></div>
+      <span class="more" dir="ltr">+<span id="stripMore">31</span></span>
     </div>
   </div>
 
-  <!-- ======== METHOD ======== -->
-  <section class="no-print" id="method">
+  <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-i="mEyebrow">منهج العمل</p>
-        <h2 data-i="mTitle">كيف يُبنى الإعلان</h2>
-        <p class="hero-p" style="margin-top:16px" data-i="mSub">ست قواعد أشتغل بها في كل تصميم.</p>
+        <div class="t"><span class="no">(01)</span><h2 data-ar="أعمال مختارة" data-en="Selected work">أعمال مختارة</h2></div>
+        <p data-ar="ستة مشاريع تشرح الطريقة: منتج واضح، عنوان واحد، وهوية محسوبة." data-en="Six projects that explain the approach: a clear product, one headline, a measured identity.">ستة مشاريع تشرح الطريقة: منتج واضح، عنوان واحد، وهوية محسوبة.</p>
       </div>
-      <div class="acc" id="acc"></div>
+      <div class="ed" id="edGrid"></div>
+      <div class="wall-cta">
+        <a href="#archive" style="border-bottom:1px solid var(--ink);padding-bottom:2px"><span data-ar="كل الأعمال في الأرشيف" data-en="Everything in the archive">كل الأعمال في الأرشيف</span> ↓</a>
+      </div>
     </div>
   </section>
 
-  <!-- ======== WORK ======== -->
-  <section id="work">
+  <section class="sec" id="services" style="background:var(--paper2)">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-i="wEyebrow">سجل الأعمال</p>
-        <h2 data-i="wTitle">الأعمال</h2>
-        <p class="hero-p" style="margin-top:16px"><span class="num" id="wSubN1">71</span> <span data-i="wSubA">تصميمًا</span> · <span class="num" id="wSubN2">9</span> <span data-i="wSubB">مجالات</span> · <span class="num" id="wSubN3">83</span> <span data-i="wSubC">نسخة</span></p>
+        <div class="t"><span class="no">(02)</span><h2 data-ar="كيف أقدر أساعد" data-en="How I can help">كيف أقدر أساعد</h2></div>
+        <p data-ar="خمس خدمات أساسية، كل واحدة تخرج بملف جاهز للنشر لا بمسودة." data-en="Five core services, each delivered as a publish-ready file, not a draft.">خمس خدمات أساسية، كل واحدة تخرج بملف جاهز للنشر لا بمسودة.</p>
       </div>
-      <div class="w-tools">
-        <div class="filters" id="filters" role="group" data-ia="filtersA" aria-label="تصفية حسب المجال"></div>
-        <p class="wcount" aria-live="polite"><span class="num" id="wcountN">71</span> <span id="wcountTxt">من 71</span></p>
-      </div>
-      <div class="wgrid" id="wgrid"></div>
+      <div class="srv-grid" id="srvGrid"></div>
     </div>
   </section>
 
-  <!-- ======== CV (dark) ======== -->
-  <section class="cvwrap" id="cv">
-    <div class="cv">
-      <header class="cv-head">
-        <p class="eyebrow" data-i="cvEyebrow">السيرة الذاتية</p>
-        <h2 data-i="cvName">محمد المصري</h2>
-        <p class="cv-role" data-i="cvRole">مصمم جرافيك — إعلانات السوشيال ميديا · مكة المكرمة، السعودية</p>
-        <button type="button" id="printBtn" class="btn btn-p no-print" data-i="printBtn" data-ia="printA">نسخة قابلة للطباعة</button>
-      </header>
-      <div class="cv-grid">
-        <div class="cv-block wide">
-          <h3 data-i="cvAbout">نبذة</h3>
-          <p data-i="bio"></p>
-        </div>
-        <div class="cv-block">
-          <h3 data-i="cvMethod">منهج العمل</h3>
-          <ol class="cv-list cv-num" id="cvMethodList"></ol>
-        </div>
-        <div class="cv-block">
-          <h3 data-i="cvSkills">المهارات الأساسية</h3>
-          <ul class="cv-list" id="cvSkillList"></ul>
-        </div>
-        <div class="cv-block wide">
-          <h3 data-i="cvExp">الخبرة</h3>
-          <div id="cvExpList"></div>
-        </div>
-        <div class="cv-block">
-          <h3 data-i="cvTools">الأدوات</h3>
-          <ul class="cv-tools" id="cvToolList"></ul>
-        </div>
-        <div class="cv-block">
-          <h3 id="cvPathTitle"></h3>
-          <ol class="cv-path" id="cvPathList"></ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== CONTACT ======== -->
-  <section class="contact no-print" id="contact">
+  <section class="sec" id="process">
     <div class="wrap">
-      <p class="eyebrow" data-i="cEyebrow">لنعمل معًا</p>
-      <h2 data-i="cTitle">تواصل معي</h2>
-      <p style="margin-bottom:28px"><a class="c-mail" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a></p>
-      <a class="btn btn-o" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener" data-ia="beA" aria-label="حساب بيهاينس">
-        <span data-i="cBe">بيهاينس</span>
-        <svg class="arw" viewBox="0 0 24 24" aria-hidden="true" style="transform:none"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+      <div class="sec-head">
+        <div class="t"><span class="no">(03)</span><h2 data-ar="الطريقة" data-en="The process">الطريقة</h2></div>
+        <p data-ar="خمس خطوات، بلا اجتماعات زائدة. من الفكرة إلى الملف النهائي." data-en="Five steps, no extra meetings. From idea to final file.">خمس خطوات، بلا اجتماعات زائدة. من الفكرة إلى الملف النهائي.</p>
+      </div>
+      <div class="proc" id="proc"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="archive">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t"><span class="no">(04)</span><h2 data-ar="الأرشيف" data-en="Archive">الأرشيف</h2></div>
+        <p id="archCount"></p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="تصفية"></div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t"><span class="no">(05)</span><h2 data-ar="عني" data-en="About">عني</h2></div>
+        <p data-ar="مصمم واحد، من الفكرة إلى الملف النهائي." data-en="One designer, from idea to final file.">مصمم واحد، من الفكرة إلى الملف النهائي.</p>
+      </div>
+      <div class="about">
+        <figure class="portrait">
+          <div class="ph"><span class="ring"></span><span class="ring"></span><img src="assets/brand/m-mark-ink.png" alt="شعار M Designer"></div>
+          <figcaption><b data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</b><span>M DESIGNER — MECCA</span></figcaption>
+        </figure>
+        <div class="about-txt">
+          <h2 id="aboutH"></h2>
+          <p id="aboutP1"></p>
+          <p id="aboutP2"></p>
+          <p class="quote" id="aboutPull"></p>
+          <p id="aboutP3"></p>
+          <div class="facts">
+            <div><b class="num">71</b><span data-ar="تصميمًا منشورًا" data-en="published designs">تصميمًا منشورًا</span></div>
+            <div><b class="num">39</b><span data-ar="علامة تجارية" data-en="brands">علامة تجارية</span></div>
+            <div><b class="num">9</b><span data-ar="مجالات" data-en="fields">مجالات</span></div>
+            <div><b class="num">83</b><span data-ar="نسخة منشورة" data-en="published files">نسخة منشورة</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv" id="cv">
+        <div class="cv-top">
+          <div>
+            <h3 data-ar="السيرة" data-en="Curriculum Vitae">السيرة</h3>
+            <p class="sub" id="cvSub"></p>
+          </div>
+          <div class="cv-actions">
+            <button class="btn ghost" id="printBtn"><span data-ar="PDF / طباعة" data-en="Print / PDF">PDF / طباعة</span></button>
+            <a class="btn solid" href="mailto:muhammedwork7623@gmail.com" data-ar="راسلني" data-en="Email me">راسلني</a>
+          </div>
+        </div>
+        <div class="cv-cols">
+          <div>
+            <h4 id="cvH"></h4>
+            <p id="cvP1"></p>
+            <p id="cvP2"></p>
+            <p id="cvP3"></p>
+          </div>
+          <div>
+            <h4 id="cvSpecTitle"></h4>
+            <ul class="spec" id="cvSpec"></ul>
+            <h4 id="cvSkillsTitle"></h4>
+            <div class="chips" id="cvSkills"></div>
+            <h4 id="cvFieldsTitle"></h4>
+            <p id="cvFields" style="font-size:11.5px;color:var(--mut)"></p>
+          </div>
+        </div>
+        <div class="cv-method" id="cvMethod"></div>
+        <div class="cv-path">
+          <h4 id="cvPathTitle"></h4>
+          <ol id="cvPath"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="brands">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t"><span class="no">(06)</span><h2 data-ar="علامات" data-en="Brands">علامات</h2></div>
+        <p data-ar="شعارات رسمية على ورق فاتح، بلا تعديل." data-en="Official logos on light paper, untouched.">شعارات رسمية على ورق فاتح، بلا تعديل.</p>
+      </div>
+      <div class="brandrow" id="brandrow"></div>
+      <p class="brandnote" id="brandnote"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="giant" aria-hidden="true">M.</div>
+    <div class="contact-in">
+      <p class="label" data-ar="الخطوة الجاية" data-en="Next step">الخطوة الجاية</p>
+      <h2 id="contactH"></h2>
+      <p id="contactP"></p>
+      <a class="mail" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a>
+      <div class="cta-row">
+        <a class="btn solid" href="mailto:muhammedwork7623@gmail.com" data-ar="أرسل بريدًا" data-en="Send an email">أرسل بريدًا</a>
+        <a class="btn ghost" href="assets/cv/muhammad-almasri-cv.pdf" id="cvPdf" data-ar="تحميل PDF" data-en="Download PDF">تحميل PDF</a>
+      </div>
+      <div class="meta">
+        <span data-ar="مكة المكرمة، السعودية" data-en="Mecca, Saudi Arabia">مكة المكرمة، السعودية</span>
+        <span data-ar="عربي / إنجليزي" data-en="Arabic / English">عربي / إنجليزي</span>
+        <span data-ar="متاح للعمل" data-en="Available for work">متاح للعمل</span>
+      </div>
+    </div>
+    <div class="foot">
+      <span data-ar="© 2026 محمد المصري — كل الحقوق محفوظة" data-en="© 2026 Muhammad Al-Masri — all rights reserved">© 2026 محمد المصري — كل الحقوق محفوظة</span>
+      <span>M DESIGNER — V3 / SERIF</span>
     </div>
   </section>
 </main>
 
-<!-- ======== FOOTER ======== -->
-<footer class="no-print">
-  <div class="foot-in">
-    <img src="assets/brand/m-lockup-ink.png" alt="M Designer" width="120" height="34">
-    <div class="f-right">
-      <p class="f-line" id="fLine"></p>
-      <a class="f-basic" href="index.html" data-i="fBasic" data-ia="fBasicA">النسخة الأساسية</a>
-    </div>
-  </div>
-</footer>
-
-<!-- ======== LIGHTBOX ======== -->
-<dialog id="lb" class="lb" data-ia="lbA" aria-label="تفاصيل العمل">
-  <div class="lb-in">
-    <div class="lb-bar">
-      <span class="lb-count num" id="lbCount" aria-live="polite">1 / 1</span>
-      <button type="button" class="lb-x" id="lbClose" data-ia="lbCloseA" aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="lb-body">
-      <div class="lb-stage" id="lbStage"></div>
-      <aside class="lb-side">
-        <div class="lb-brandrow">
-          <span class="lb-plate" id="lbPlate"></span>
-          <div><h3 id="lbBrand"></h3><p id="lbTag"></p></div>
-        </div>
-        <dl class="lb-meta">
-          <div><dt data-i="lbField">المجال</dt><dd id="lbCat"></dd></div>
-          <div><dt data-i="lbYear">السنة</dt><dd class="num" id="lbYear"></dd></div>
-          <div><dt data-i="lbSize">المقاس الأصلي</dt><dd class="num" id="lbSize"></dd></div>
-        </dl>
-        <a id="lbBehance" class="btn btn-o lb-be" target="_blank" rel="noopener" data-i="lbBehance">مشاهدة على بيهاينس</a>
-      </aside>
-    </div>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" data-ia="lbPrevA" aria-label="السابق">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
-    <button type="button" class="lb-nav lb-next" id="lbNext" data-ia="lbNextA" aria-label="التالي">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
+<dialog id="lb" aria-label="عرض العمل">
+  <button class="lb-x" id="lbX" aria-label="إغلاق">✕</button>
+  <div class="lb">
+    <div class="lb-stage" id="lbStage"></div>
+    <aside class="lb-info">
+      <p class="idx" id="lbIdx"></p>
+      <h3 id="lbBrand"></h3>
+      <p class="tag" id="lbTag"></p>
+      <dl class="lb-dl">
+        <div><dt data-ar="المجال" data-en="Field">المجال</dt><dd id="lbCat"></dd></div>
+        <div><dt data-ar="السنة" data-en="Year">السنة</dt><dd class="num" id="lbYear"></dd></div>
+        <div><dt data-ar="المقاس الأصلي" data-en="Native size">المقاس الأصلي</dt><dd class="num" id="lbOrig"></dd></div>
+      </dl>
+      <div class="lb-btns">
+        <button id="lbPrev" aria-label="السابق">→</button>
+        <button id="lbNext" aria-label="التالي">←</button>
+      </div>
+    </aside>
   </div>
 </dialog>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/cv.js"></script>
 <script>
 (function(){
 "use strict";
-var D = window.MD_DATA, BR = window.MD_BRANDS || {};
-var META = D.meta;
-var TOTAL = META.totalWorks, CATS = Object.keys(D.cats);
+var D=window.MD_DATA||{works:[],cats:{},meta:{}}, BR=window.MD_BRANDS||{}, CV=window.MD_CV||{ar:{},en:{}};
+var CATS=Object.keys(D.cats);
+var LIGHT=["al-adnan.png","al-musafir.png","al-romansia.png","aseer-time.png","bajah.png","berain.png","cake-house.png","centrepoint.png","jahez.png","kinza.png","mazaaq.png","pizza-offers.png","saudia.png","takohat.png","vimto.png"];
+var state={lang:"ar",cat:"all",lb:null,feat:[]};
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var T=function(k){return (CV[state.lang]||{})[k]||""};
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function tr(k){return (CV[state.lang]||{})[k]||k}
+function logoFile(en){var b=BR[en];if(!b)return null;return (LIGHT.indexOf(b.file)>=0?"assets/brands/light/":"assets/brands/")+b.file}
+function pick(n){var out=[],used={},step=Math.max(1,Math.floor(D.works.length/n));
+  for(var k=0;k<D.works.length&&out.length<n;k+=step){var w=D.works[k];if(used[w.brand.en]||!w.imgs[0])continue;used[w.brand.en]=1;out.push(k)}return out}
 
-/* ---------- i18n ---------- */
-var T = {
-ar:{
- skip:"تخطَّ إلى المحتوى", skipA:"تخطَّ إلى المحتوى الرئيسي",
- navA:"أقسام الصفحة", navWork:"الأعمال", navMethod:"المنهج", navCv:"السيرة", navContact:"تواصل",
- menuA:"القائمة", langA:"التبديل إلى الإنجليزية", langT:"EN",
- title:"محمد المصري — مصمم جرافيك | تصميم إعلانات توقف التمرير",
- heroEyebrow:"مصمم جرافيك · إعلانات السوشيال ميديا", heroTitle:"مرحبًا، أنا محمد",
- heroTag:"تصميم إعلانات توقف التمرير",
- heroP:"مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير.",
- ctaWork:"شاهد الأعمال", ctaContact:"تواصل",
- boardCap:"من سجل الأعمال — 2025",
- b1l:"القاعدة", b1v:"مكة المكرمة", b2u:"سنوات Photoshop", b3u:"تصميمًا مسلَّمًا",
- b4u:"علامة تجارية", b5l:"الحالة", b5v:"متاح للعمل", b6u:"مشروعًا على بيهاينس",
- statsA:"أرقام سريعة", s1:"تصميمًا مسلَّمًا", s2:"علامة تجارية", s3:"مجالات", s4:"نسخة تصميم",
- mEyebrow:"منهج العمل", mTitle:"كيف يُبنى الإعلان", mSub:"ست قواعد أشتغل بها في كل تصميم.",
- m:[
-  ["الجملة أولًا","العنوان العربي يُقرأ في ثانية واحدة؛ الصياغة تُبنى قبل أي شكل، لأن الإعلان الذي لا يُقرأ لا يوقف التمرير."],
-  ["المنتج بطل","عنصر واحد مسيطر على الكادر — المنتج — وكل ما حوله يخدمه ولا ينافسه."],
-  ["لون العلامة يقود الخلفية","الخلفية تُبنى من لون العلامة نفسه حتى يُحفَظ الإعلان بعلامته لا بأسلوبي."],
-  ["إضاءة وظل حقيقيان","الدمج يُنجَز بإضاءة وظل متسقين مع مصدر واحد، حتى يبدو المنتج موجودًا فعلًا داخل الكادر."],
-  ["تايبوغرافي عربي بلا تمييز حروف","بلا تباعد أحرف ولا تمديد يفصل الحروف المتصلة؛ العربية تُصمَّم كما تُكتب، ووزن الخط يُرفع درجة لأن العربي أرقّ بصريًا."],
-  ["تسليم الحملة كاملة","كل حملة تُسلَّم بكل مقاساتها: مربع 1:1 · طولي 4:5 · عرضي 16:9 — جاهزة للنشر فورًا."]
- ],
- wEyebrow:"سجل الأعمال", wTitle:"الأعمال", wSubA:"تصميمًا", wSubB:"مجالات", wSubC:"نسخة",
- filtersA:"تصفية حسب المجال", fAll:"الكل", ofTxt:"من",
- altPre:"إعلان", of:"من",
- lbA:"تفاصيل العمل", lbCloseA:"إغلاق", lbPrevA:"السابق", lbNextA:"التالي",
- lbField:"المجال", lbYear:"السنة", lbSize:"المقاس الأصلي", lbBehance:"مشاهدة على بيهاينس",
- cvEyebrow:"السيرة الذاتية", cvName:"محمد المصري",
- cvRole:"مصمم جرافيك — إعلانات السوشيال ميديا · مكة المكرمة، السعودية",
- printBtn:"نسخة قابلة للطباعة", printA:"طباعة السيرة على ورق A4",
- cvAbout:"نبذة", cvMethod:"منهج العمل", cvSkills:"المهارات الأساسية", cvExp:"الخبرة", cvTools:"الأدوات",
- cvPath:"مسار التعلّم 2021 — 2026",
- bio:"مصمم جرافيك في مكة المكرمة، واشتغلي الأساسي هو الإعلان بالعربي: بوست يوقف الإصبع في منتصف التمرير. أبني الإعلان من الجملة أولًا — صياغة عربية تُقرأ في ثانية واحدة — ثم منتج يبدو شهيًا داخل الكادر، ثم تكوين يحمّل الفكرة كاملة دون زحمة. ثلاث سنوات على Photoshop، وسنتان على Illustrator، ومونتاج إعلاني على CapCut، وسنتان على إنتاج الصور بالذكاء الاصطناعي (نماذج جوجل) مع معالجة يدوية لكل ناتج.",
- sk:["تصميم إعلانات السوشيال","التايبوغرافي العربي","تكوين ودمج المنتجات والقصّ الدقيق","الهوية وأنظمة السوشيال","مونتاج الفيديو الإعلاني (CapCut)","إنتاج الصور بالذكاء الاصطناعي مع معالجة يدوية"],
- exp:[
-  ["مصمم جرافيك مستقل — إعلانات السوشيال ميديا","2022 — حتى الآن","إنتاج تصاميم إعلانية بالعربي لعلامات في المطاعم والأغذية والمشروبات والسلع الاستهلاكية والتجزئة والسياحة، وتسليم كل حملة بكل المقاسات."],
-  ["أنظمة هوية ومحتوى — مشروع شخصي","2021 — 2024","هوية بصرية كاملة وإطار محتوى موحّد، أسّست الدقة في التسليم المتكرر."],
-  ["النشر المهني على بيهاينس","فبراير 2025 — حتى الآن","معرض أعمال منسّق، مشروع لكل حملة، أكثر من 60 إعلانًا منشورًا لعلامات سعودية، و12 مشروعًا موثّقًا."]
- ],
- tools:[["Photoshop","+3 سنوات"],["Illustrator","+سنتان"],["CapCut","+سنتان"],
-        ["Nano Banana 2 و Nano Banana Pro","(نماذج جوجل)"],["ImageFX",""],["Whisk AI",""],["UpScayl","+ معالجة يدوية"]],
- path:[["2021","البداية — أساسيات فوتوشوب"],["2022","فوتوشوب بعمق وأول هوية + بداية إليستريتور"],
-       ["2023","أنظمة محتوى وسوشيال بالعربي"],["2024","احتراف إليستريتور + مونتاج كاب كات"],
-       ["2025","إعلانات العلامات السعودية والنشر على بيهاينس"],["2026","الذكاء الاصطناعي التوليدي — واليوم"]],
- cEyebrow:"لنعمل معًا", cTitle:"تواصل معي", cBe:"بيهاينس", beA:"حساب بيهاينس",
- fLine:"محمد المصري — مصمم جرافيك، مكة المكرمة", fBasic:"النسخة الأساسية", fBasicA:"النسخة الأساسية للموقع"
-},
-en:{
- skip:"Skip to content", skipA:"Skip to main content",
- navA:"Page sections", navWork:"Work", navMethod:"Method", navCv:"CV", navContact:"Contact",
- menuA:"Menu", langA:"Switch to Arabic", langT:"عربي",
- title:"Muhammad Al-Masri — Graphic Designer | Ads that stop the scroll",
- heroEyebrow:"Graphic designer · Social media ads", heroTitle:"Hi, I'm Muhammad",
- heroTag:"Ads that stop the scroll",
- heroP:"A graphic designer in Mecca, Saudi Arabia — my core work is Arabic social advertising: a post that stops the finger mid-scroll.",
- ctaWork:"See the work", ctaContact:"Contact",
- boardCap:"From the work archive — 2025",
- b1l:"Based in", b1v:"Mecca, Saudi Arabia", b2u:"years of Photoshop", b3u:"delivered designs",
- b4u:"brands", b5l:"Status", b5v:"Available for work", b6u:"projects on Behance",
- statsA:"Quick numbers", s1:"Delivered designs", s2:"Brands", s3:"Fields", s4:"Design versions",
- mEyebrow:"Method", mTitle:"How the ad is built", mSub:"Six rules I work by in every design.",
- m:[
-  ["The sentence first","The Arabic headline reads in one second; the copy is written before any shape, because an ad that can't be read can't stop the scroll."],
-  ["The product is the hero","One element owns the frame — the product — and everything around it serves it and never competes."],
-  ["The brand color leads the background","Backgrounds are built from the brand's own color, so the ad is remembered as theirs, not mine."],
-  ["Real light, real shadow","Compositing follows consistent light and shadow from a single source, so the product actually sits inside the frame."],
-  ["Arabic typography with no broken letterforms","No letter-spacing or stretching that breaks connected letterforms; Arabic is designed the way it's written, with one weight step up because Arabic renders lighter."],
-  ["Full campaign delivery","Every campaign ships in every format: square 1:1 · portrait 4:5 · landscape 16:9 — ready to publish immediately."]
- ],
- wEyebrow:"Work archive", wTitle:"The work", wSubA:"designs", wSubB:"fields", wSubC:"versions",
- filtersA:"Filter by field", fAll:"All", ofTxt:"of",
- altPre:"Ad for", of:"of",
- lbA:"Work details", lbCloseA:"Close", lbPrevA:"Previous", lbNextA:"Next",
- lbField:"Field", lbYear:"Year", lbSize:"Original size", lbBehance:"View on Behance",
- cvEyebrow:"Curriculum vitae", cvName:"Muhammad Al-Masri",
- cvRole:"Graphic designer — social media ads · Mecca, Saudi Arabia",
- printBtn:"Printable version", printA:"Print the CV on A4",
- cvAbout:"About", cvMethod:"Method of work", cvSkills:"Core skills", cvExp:"Experience", cvTools:"Tools",
- cvPath:"Learning path 2021 — 2026",
- bio:"Muhammad Al-Masri, a graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising. The ad is built from the sentence first — Arabic copy that reads in one second — then an appetising product inside the frame, then a composition that carries the idea. Three years of Photoshop, two of Illustrator, ad editing in CapCut, and two years of generative imagery with hand finishing on every output.",
- sk:["Social media ad design","Arabic typography","Composition, product compositing & precise cutouts","Brand identity & social systems","Ad video editing (CapCut)","Generative imagery with hand finishing"],
- exp:[
-  ["Freelance graphic designer — social media ads","2022 — present","Producing Arabic ad designs for brands across restaurants, food & beverage, consumer goods, retail and tourism — every campaign delivered in every format."],
-  ["Identity & content systems — personal project","2021 — 2024","Complete visual identities and a unified content framework — the foundation of repeatable, precise delivery."],
-  ["Professional publishing on Behance","Feb 2025 — present","A curated portfolio: one project per campaign, 60+ published ads for Saudi brands, and 12 documented projects."]
- ],
- tools:[["Photoshop","3+ years"],["Illustrator","2+ years"],["CapCut","2+ years"],
-        ["Nano Banana 2 & Nano Banana Pro","(Google models)"],["ImageFX",""],["Whisk AI",""],["UpScayl","+ hand finishing"]],
- path:[["2021","Start — Photoshop basics"],["2022","Deeper Photoshop & first identity — Illustrator begins"],
-       ["2023","Arabic content & social systems"],["2024","Illustrator mastery & CapCut editing"],
-       ["2025","Saudi brand ads & Behance publishing"],["2026","Generative AI — and today"]],
- cEyebrow:"Let's work together", cTitle:"Get in touch", cBe:"Behance", beA:"Behance profile",
- fLine:"Muhammad Al-Masri — graphic designer, Mecca", fBasic:"Basic version", fBasicA:"The basic version of the site"
-}};
-var lang = "ar";
-try{ lang = localStorage.getItem("mdv3-lang") === "en" ? "en" : "ar"; }catch(e){}
-var t = function(k){ return T[lang][k]; };
-var dict = T[lang];
-
-/* ---------- helpers ---------- */
-function $(s,c){ return (c||document).querySelector(s); }
-function $$(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
-function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
-function logoSrc(be){
-  var x = BR[be]; if(!x) return null;
-  return "assets/brands/" + (x.light ? x.light : x.file);
+function renderHero(){
+  var ar=state.lang==="ar";
+  $("#heroTitle").innerHTML = ar
+    ? '<span>محمد</span><span class="l2">المصري</span>'
+    : '<span>Muhammad</span><span class="l2">Al-Masri</span>';
+  $("#heroRole").textContent = T("about.spec.role.v");
+  $("#heroLede").textContent = ar
+    ? "أصمّم إعلانات عربية تُرى في ثانية: منتج واضح، عنوان واحد، وتفاصيل تُقنع. 71 تصميمًا لعلامات في السعودية والخليج، من مطاعم إلى تطبيقات."
+    : "I design Arabic ads that read in one second: a clear product, one headline, details that persuade. 71 designs for brands across Saudi and the Gulf, from restaurants to apps.";
+  $("#bWork").textContent=D.meta.totalWorks||71;
+  $("#bBrand").textContent=D.meta.brands||39;
+  // strip logos: top six by work count
+  var counts={};
+  D.works.forEach(function(w){counts[w.brand.en]=(counts[w.brand.en]||0)+1});
+  var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,6);
+  $("#stripLogos").innerHTML=top.map(function(en){
+    var src=logoFile(en); if(!src) return "";
+    return '<img src="'+src+'" alt="'+esc(en)+'" loading="lazy"'+(BR[en]&&BR[en].lift&&LIGHT.indexOf(BR[en].file)<0?' style="filter:invert(1)"':'')+'>';
+  }).join("");
+  $("#stripMore").textContent=Math.max(0,(D.meta.brands||39)-top.length);
 }
-function workById(id){
-  for(var i=0;i<D.works.length;i++) if(D.works[i].id===id) return D.works[i];
-  return null;
-}
-var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(RM) document.documentElement.classList.add("rm");
 
-/* ---------- static text binding ---------- */
-function bindStatic(){
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-  document.title = t("title");
-  $$("[data-i]").forEach(function(el){
-    var k = el.getAttribute("data-i");
-    if(k==="langT") return; // handled separately
-    if(T[lang][k]!==undefined) el.textContent = T[lang][k];
+function renderFeatured(){
+  $("#edGrid").innerHTML=state.feat.map(function(wi,i){
+    var w=D.works[wi], im=w.imgs[0];
+    return '<article class="rv" data-w="'+wi+'">'+
+      '<a class="ed-media" href="#" aria-label="'+esc(w.brand[state.lang])+'">'+
+        '<span class="ed-num num">'+pad(i+1)+'</span>'+
+        '<img src="assets/img/'+im.stem+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" alt="'+esc((state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang])+'" loading="lazy" decoding="async">'+
+      '</a>'+
+      '<div class="ed-meta"><h3>'+esc(w.brand[state.lang])+'</h3>'+
+        '<p class="sub">'+esc(w.tag[state.lang])+' — <span class="num">'+w.year+'</span></p>'+
+        '<span class="ed-arrow" aria-hidden="true">↗</span></div>'+
+    '</article>';
+  }).join("");
+  $$("#edGrid .ed-media").forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();openLB(+a.closest("article").dataset.w,0)});
   });
-  $$("[data-ia]").forEach(function(el){
-    var k = el.getAttribute("data-ia");
-    if(T[lang][k]!==undefined) el.setAttribute("aria-label", T[lang][k]);
-  });
-  $("#langBtn").textContent = t("langT");
-  $("#langBtn").setAttribute("aria-label", t("langA"));
-  // hero sheets alt
-  $$(".sheet img[data-w]").forEach(function(img){
-    var w = workById(img.getAttribute("data-w"));
-    if(w) img.alt = t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang];
-  });
-  // footer line with year from meta
-  var y = String(META.published||"2026").slice(0,4);
-  $("#fLine").innerHTML = '<span class="num">© '+esc(y)+'</span> '+esc(t("fLine"));
-  $("#wcountTxt").textContent = t("ofTxt")+" "+TOTAL;
-  $("#cvPathTitle").textContent = t("cvPath");
 }
 
-/* ---------- numbers ---------- */
-function fillStaticNumbers(){
-  $("#bN71").textContent = TOTAL;
-  $("#bN39").textContent = META.brands;
-  $("#wSubN1").textContent = TOTAL;
-  $("#wSubN2").textContent = CATS.length;
-  $("#wSubN3").textContent = META.versions;
+var ICONS=[
+  '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  '<path d="M5 6h14M12 6v13M8.5 19h7"/>',
+  '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/>',
+  '<rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/>',
+  '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M10 9.5l5 2.5-5 2.5z"/>'
+];
+function renderServices(){
+  var ar=state.lang==="ar";
+  var s=ar?[
+    ["تركيب المنتجات","أضع المنتج في مشهد، أضبط الظل والانعكاس، وأخرج صورة تصلح للإعلان مباشرة."],
+    ["تايبوغرافي عربي","أختار الخط، أضبط الوزن والمسافة، وأبني عنوانًا يُقرأ في ثانية على أي شاشة."],
+    ["هوية إعلانية","نظام ألوان وخطوط وقوالب منشورات يحفظ شكل العلامة مهما كثرت الحملات."],
+    ["حملات سوشيال","منشورات ثابتة ومتحركة بمقاسات كل منصة، من الفكرة إلى الملف النهائي."],
+    ["معالجة وتصحيح","قصّ، تنظيف، تصحيح لون، ورفع جودة الصورة قبل النشر — بلا أثر اصطناعي."]
+  ]:[
+    ["Product compositing","I place the product in a scene, fix shadow and reflection, and deliver an ad-ready image."],
+    ["Arabic typography","I choose the face, set weight and spacing, and build a headline readable in one second."],
+    ["Advertising identity","A colour, type and template system that keeps the brand recognisable across campaigns."],
+    ["Social campaigns","Static and motion posts sized for every platform, from idea to final file."],
+    ["Retouch & grade","Cut-outs, cleanup, colour grade and quality lift before publishing — no plastic look."]
+  ];
+  $("#srvGrid").innerHTML=s.map(function(x,i){
+    return '<a class="srv rv" href="mailto:muhammedwork7623@gmail.com?subject='+encodeURIComponent(x[0])+'"><span class="sno num">0'+(i+1)+'</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+'</svg></span>'+
+      '<div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></a>';
+  }).join("");
 }
 
-/* ---------- marquee: duplicate set ---------- */
-(function(){
-  var track = $(".mq-track"), set = $("#mqSet");
-  var clone = set.cloneNode(true);
-  clone.removeAttribute("id");
-  track.appendChild(clone);
-})();
-
-/* ---------- counters ---------- */
-function initCounters(){
-  var vals = {works:TOTAL, brands:META.brands, cats:CATS.length, versions:META.versions};
-  var els = $$("[data-count]");
-  function run(el){
-    var target = vals[el.getAttribute("data-count")] || 0;
-    if(RM){ el.textContent = target; return; }
-    var t0 = null, dur = 2000;
-    function step(ts){
-      if(!t0) t0 = ts;
-      var p = Math.min((ts-t0)/dur, 1);
-      var e = 1 - Math.pow(1-p, 3);
-      el.textContent = Math.round(target*e);
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  if(!("IntersectionObserver" in window) || RM){ els.forEach(run); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){ run(en.target); io.unobserve(en.target); }
-    });
-  }, {threshold:.4});
-  els.forEach(function(el){ io.observe(el); });
+function renderProcess(){
+  var ar=state.lang==="ar";
+  var p=ar?[
+    ["افهم المشكلة","أقرأ البريف وأحدد الجمهور والرسالة. السؤال الأول دائمًا: ما الشيء الوحيد الذي يجب أن يخرج به الإعلان؟","بريف"],
+    ["اجمع المرجع","لوحة مراجع بصرية: زوايا، إضاءة، ألوان، وأسلوب كتابة. لا أبدأ التصميم قبل أن تتضح الصورة.","مراجع"],
+    ["صمّم","تركيب، تايبوغرافي، لون، ثم تفاصيل. أبني نسخة واحدة قوية قبل أن أفكر في البدائل.","تصميم"],
+    ["راجع","أقارن مع البريف، أختبر الوضوح على شاشة صغيرة، وأتأكد أن النص العربي سليم بلا قصّ.","مراجعة"],
+    ["سلّم","ملفات PNG/JPG بمقاسات كل منصة، ونسخة قابلة للتعديل، وتسمية واضحة للملفات.","تسليم"]
+  ]:[
+    ["Understand","I read the brief and pin the audience and the message. First question: what is the one thing the ad must say?","Brief"],
+    ["Collect references","A visual board: angles, light, colour and tone of voice. No design until the picture is clear.","References"],
+    ["Design","Compositing, type, colour, then detail. I build one strong route before thinking about alternatives.","Design"],
+    ["Review","I check it against the brief, test it at phone size, and make sure the Arabic is intact and uncropped.","Review"],
+    ["Deliver","PNG/JPG at every platform size, an editable file, and clear file naming.","Delivery"]
+  ];
+  $("#proc").innerHTML=p.map(function(x,i){
+    return '<div class="pr rv"><div class="ghost num">0'+(i+1)+'</div><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div><span class="tag">'+esc(x[2])+'</span></div>';
+  }).join("");
 }
 
-/* ---------- reveal ---------- */
-var revealIO = null;
-function initReveal(){
-  if(RM || !("IntersectionObserver" in window)){
-    $$(".reveal, .wcard").forEach(function(el){ el.classList.add("in"); });
-    return;
-  }
-  revealIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(en, i){
-      if(en.isIntersecting){
-        var el = en.target;
-        el.style.transitionDelay = ((i%4)*60)+"ms";
-        el.classList.add("in");
-        revealIO.unobserve(el);
-        el.addEventListener("transitionend", function h(){
-          el.style.transitionDelay = "";
-          el.removeEventListener("transitionend", h);
-        });
-      }
-    });
-  }, {threshold:.14, rootMargin:"0px 0px -8%"});
-  $$(".reveal").forEach(function(el){ revealIO.observe(el); });
+function renderFilters(){
+  var counts={all:D.works.length};
+  CATS.forEach(function(k){counts[k]=D.works.filter(function(w){return w.cat===k}).length});
+  var html='<button class="fchip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">'+(state.lang==="ar"?"الكل":"All")+'<b>'+counts.all+'</b></button>';
+  CATS.forEach(function(k){if(!counts[k])return;
+    html+='<button class="fchip" data-cat="'+k+'" aria-pressed="'+(state.cat===k)+'">'+esc(D.cats[k][state.lang])+'<b>'+counts[k]+'</b></button>'});
+  $("#filters").innerHTML=html;
+  $$("#filters .fchip").forEach(function(b){b.addEventListener("click",function(){
+    state.cat=b.dataset.cat;
+    $$("#filters .fchip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    renderWall();
+  })});
 }
-function observeCards(cards){
-  if(!revealIO || RM){ cards.forEach(function(c){ c.classList.add("in"); }); return; }
-  cards.forEach(function(c){ revealIO.observe(c); });
-}
-
-/* ---------- nav: scrolled + active section ---------- */
-(function(){
-  var nav = $("#nav");
-  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY>20); }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
-  var links = $$(".nav-links a, .mmenu a");
-  if("IntersectionObserver" in window){
-    var secIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          links.forEach(function(a){
-            a.classList.toggle("cur", a.getAttribute("data-sec")===en.target.id);
-          });
-        }
-      });
-    }, {rootMargin:"-35% 0px -55%"});
-    ["work","method","cv","contact"].forEach(function(id){
-      var s = document.getElementById(id); if(s) secIO.observe(s);
-    });
-  }
-})();
-
-/* ---------- mobile menu ---------- */
-(function(){
-  var btn = $("#burger"), menu = $("#mmenu"), open = false;
-  function set(o){
-    open = o;
-    menu.hidden = !o;
-    btn.setAttribute("aria-expanded", String(o));
-    $("#nav").classList.toggle("scrolled", o || window.scrollY>20);
-  }
-  btn.addEventListener("click", function(){
-    set(!open);
-    if(open){ var f = $("a", menu); if(f) f.focus(); }
-  });
-  $$("a", menu).forEach(function(a){
-    a.addEventListener("click", function(){ set(false); btn.focus(); });
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key==="Escape" && open){ set(false); btn.focus(); }
-  });
-  document.addEventListener("click", function(e){
-    if(open && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
-  });
-})();
-
-/* ---------- accordion ---------- */
-function buildAccordion(){
-  var acc = $("#acc"), html = "";
-  T[lang].m.forEach(function(item, i){
-    var n = String(i+1).padStart(2,"0");
-    html += '<div class="acc-item">'
-      +'<h3 style="margin:0"><button type="button" class="acc-btn" id="acb'+i+'" aria-expanded="false" aria-controls="acp'+i+'">'
-      +'<span class="acc-n num">'+n+'</span><span class="acc-t">'+esc(item[0])+'</span>'
-      +'<span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>'
-      +'</button></h3>'
-      +'<div class="acc-panel" id="acp'+i+'" role="region" aria-labelledby="acb'+i+'" hidden><p>'+esc(item[1])+'</p></div>'
-      +'</div>';
-  });
-  acc.innerHTML = html;
-  var btns = $$(".acc-btn", acc);
-  function toggle(i){
-    btns.forEach(function(b, j){
-      var openi = (j===i) ? !btns[j].__open : false;
-      // single-open behavior
-    });
-  }
-  btns.forEach(function(b, i){
-    b.addEventListener("click", function(){
-      var wasOpen = b.getAttribute("aria-expanded")==="true";
-      btns.forEach(function(x, j){
-        x.setAttribute("aria-expanded","false");
-        document.getElementById("acp"+j).hidden = true;
-      });
-      if(!wasOpen){
-        b.setAttribute("aria-expanded","true");
-        document.getElementById("acp"+i).hidden = false;
-      }
-    });
-  });
-  // roving focus with arrow keys
-  acc.addEventListener("keydown", function(e){
-    if(e.key!=="ArrowDown" && e.key!=="ArrowUp") return;
-    var idx = btns.indexOf(document.activeElement);
-    if(idx<0) return;
-    e.preventDefault();
-    var next = e.key==="ArrowDown" ? (idx+1)%btns.length : (idx-1+btns.length)%btns.length;
-    btns[next].focus();
-  });
-  // open first by default
-  btns[0].setAttribute("aria-expanded","true");
-  document.getElementById("acp0").hidden = false;
+function renderWall(){
+  var list=D.works.map(function(w,i){return {w:w,i:i}}).filter(function(o){return state.cat==="all"||o.w.cat===state.cat});
+  $("#archCount").textContent= state.lang==="ar"
+    ? list.length+" عملًا من أصل "+D.works.length+" — اضغط أي صورة للعرض الكامل"
+    : list.length+" of "+D.works.length+" works — click any image for the full view";
+  $("#wall").innerHTML=list.map(function(o){
+    var w=o.w, im=w.imgs[0];
+    return '<button class="tile rv" data-w="'+o.i+'"><img src="assets/img/'+im.stem+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" alt="'+esc((state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang])+'" loading="lazy" decoding="async">'+
+      '<span class="cap"><b>'+esc(w.brand[state.lang])+'</b><span>'+w.year+'</span></span></button>';
+  }).join("");
+  $$("#wall .tile").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.w,0)})});
+  reveal();
 }
 
-/* ---------- work grid + filters ---------- */
-var wcards = [];      // rendered card elements, index = work index
-var curCat = "all";
-var flat = [];        // flattened visible images for lightbox
-var cardFlat = [];    // first flat index per card
-
-function cardAlt(w){ return t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang]; }
-
-function buildGrid(){
-  var grid = $("#wgrid");
-  grid.innerHTML = "";
-  wcards = []; cardFlat = [];
-  var html = "";
-  D.works.forEach(function(w, i){
-    var im = w.imgs[0];
-    html += '<button type="button" class="wcard" data-wi="'+i+'">'
-      +'<img src="assets/img/'+esc(im.stem)+'-thumb.webp" width="'+im.tw+'" height="'+im.th+'" loading="lazy" decoding="async" alt="'+esc(cardAlt(w))+'">'
-      +'<span class="scrim" aria-hidden="true"></span>'
-      +'<span class="wy num">'+esc(w.year)+'</span>'
-      +'<span class="wmeta"><span class="wb">'+esc(w.brand[lang])+'</span><span class="wt">'+esc(w.tag[lang])+'</span></span>'
-      +'</button>';
-  });
-  grid.innerHTML = html;
-  wcards = $$(".wcard", grid);
-  wcards.forEach(function(c){ c.addEventListener("click", onCardClick); });
-  applyFilter(true);
+function renderAbout(){
+  $("#aboutH").textContent=T("about.h");
+  $("#aboutP1").innerHTML=T("about.p1");
+  $("#aboutP2").innerHTML=T("about.p2");
+  $("#aboutPull").innerHTML=T("about.pull");
+  $("#aboutP3").innerHTML=T("about.p3");
+}
+function renderCV(){
+  var ar=state.lang==="ar";
+  $("#cvSub").textContent= ar?"ثلاث سنوات Photoshop، ومسار من 2021 — ملف واحد يشرح الطريقة والخبرة.":"Three years of Photoshop, a path since 2021 — one file for the method and the experience.";
+  $("#cvSpecTitle").textContent= ar?"بيانات سريعة":"At a glance";
+  var rows=[["name","الاسم","Name"],["role","الدور","Role"],["loc","الموقع","Location"],["exp","الخبرة","Experience"],["lang","اللغات","Languages"],["avail","التوفر","Availability"]];
+  $("#cvSpec").innerHTML=rows.map(function(r){
+    var k="about.spec."+r[0];
+    return '<li><span class="k">'+esc(T(k)||r[ar?1:2])+'</span><span class="v">'+esc(T(k+".v"))+'</span></li>';
+  }).join("");
+  $("#cvSkillsTitle").textContent= ar?"المهارات":"Skills";
+  var sk=ar?["تركيب منتجات","قصّ وتنظيف","ظل وانعكاس","تايبوغرافي عربي","RTL","هوية بصرية","حملات سوشيال","معالجة لون","Nano Banana","Photoshop","Illustrator","CapCut"]
+          :["Compositing","Cut-outs","Shadow","Arabic type","RTL","Identity","Social campaigns","Colour grade","Nano Banana","Photoshop","Illustrator","CapCut"];
+  $("#cvSkills").innerHTML=sk.map(function(s){return "<span>"+esc(s)+"</span>"}).join("");
+  $("#cvFieldsTitle").textContent= ar?"المجالات":"Fields";
+  $("#cvFields").textContent=CATS.map(function(k){return D.cats[k][state.lang]}).join(" · ");
+  $("#cvH").textContent= ar?"نبذة":"Profile";
+  $("#cvP1").innerHTML=T("about.p1");
+  $("#cvP2").innerHTML=T("about.p2");
+  $("#cvP3").innerHTML=T("about.p3");
+  $("#cvMethod").innerHTML=[1,2,3].map(function(i){
+    return '<article><b>0'+i+'</b><h5>'+esc(T("craft."+i+".t"))+'</h5><p>'+esc(T("craft."+i+".d"))+'</p></article>';
+  }).join("");
+  $("#cvPathTitle").textContent= ar?"المسار، سنة بسنة":"The path, year by year";
+  $("#cvPath").innerHTML=[1,2,3,4,5,6].map(function(j){
+    return '<li><div class="yr num">'+esc(T("path."+j+".y"))+'</div><div class="t">'+esc(T("path."+j+".t"))+'</div><div class="d">'+esc(T("path."+j+".d"))+'</div></li>';
+  }).join("");
 }
 
-function buildFilters(){
-  var box = $("#filters");
-  box.innerHTML = "";
-  var mk = function(key, label){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = label;
-    b.setAttribute("data-cat", key);
-    b.setAttribute("aria-pressed", key===curCat ? "true" : "false");
-    b.addEventListener("click", function(){
-      curCat = key;
-      $$(".chip", box).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
-      applyFilter(false);
-    });
-    box.appendChild(b);
-  };
-  mk("all", t("fAll"));
-  CATS.forEach(function(k){ mk(k, D.cats[k][lang]); });
+function renderBrands(){
+  var counts={};
+  D.works.forEach(function(w,i){ if(!counts[w.brand.en]) counts[w.brand.en]={ar:w.brand.ar,en:w.brand.en,n:0,first:i}; counts[w.brand.en].n++; });
+  var order=Object.keys(counts).sort(function(a,b){return counts[b].n-counts[a].n});
+  $("#brandrow").innerHTML=order.map(function(k){
+    var b=counts[k],src=logoFile(k);
+    var inner=src?'<img src="'+src+'" alt="'+esc(b.ar)+'" loading="lazy"'+(BR[k]&&BR[k].lift&&LIGHT.indexOf(BR[k].file)<0?' style="filter:invert(1)"':'')+'>':'<span>'+esc(b.ar)+'</span>';
+    return '<button class="b" data-w="'+b.first+'" aria-label="'+esc(b.ar)+'">'+inner+'</button>';
+  }).join("");
+  $$("#brandrow .b").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.w,0)})});
+  $("#brandnote").textContent= state.lang==="ar"
+    ? "كل الشعارات رسمية، ومعروضة على لوح فاتح — "+order.length+" علامة."
+    : "All logos are official, shown on a light plate — "+order.length+" brands.";
 }
 
-function applyFilter(initial){
-  var visible = [];
-  wcards.forEach(function(c){
-    var w = D.works[+c.getAttribute("data-wi")];
-    var show = curCat==="all" || w.cat===curCat;
-    c.hidden = !show;
-    if(show) visible.push(c);
-  });
-  // flattened image list of visible works
-  flat = []; cardFlat = [];
-  D.works.forEach(function(w, i){
-    var c = wcards[i];
-    if(c.hidden) return;
-    cardFlat[i] = flat.length;
-    w.imgs.forEach(function(im){ flat.push({w:w, im:im}); });
-  });
-  var n = visible.length;
-  $("#wcountN").textContent = n;
-  $("#wcountTxt").textContent = t("ofTxt")+" "+TOTAL;
-  if(!initial) observeCards(visible);
+function renderContact(){
+  var ar=state.lang==="ar";
+  $("#contactH").innerHTML= ar?'لنصنع شيئًا<br><span style="color:var(--terra)">يُذكر.</span>':'Let us make<br><span style="color:var(--terra)">something worth keeping.</span>';
+  $("#contactP").textContent= ar
+    ? "أرسل تفاصيل المشروع، الجمهور، والموعد. أرجع لك بخطة وسعر واضحين خلال يوم عمل."
+    : "Send the brief, the audience and the deadline. You get a clear plan and quote within one working day.";
 }
 
-function onCardClick(e){
-  var c = e.currentTarget;
-  var wi = +c.getAttribute("data-wi");
-  openLb(cardFlat[wi], c);
+function openLB(wi,ii){
+  var w=D.works[wi]; if(!w)return;
+  state.lb={wi:wi,ii:ii||0}; fillLB();
+  var lb=$("#lb");
+  if(typeof lb.showModal==="function"){ if(!lb.open) lb.showModal(); } else lb.setAttribute("open","");
+  document.documentElement.style.overflow="hidden";
 }
-
-/* ---------- lightbox ---------- */
-var lb = $("#lb"), lbFlatIdx = 0, opener = null;
-function lbImgEl(){
-  var img = document.getElementById("lbImg");
-  if (!img) {
-    img = document.createElement("img");
-    img.id = "lbImg";
-    $("#lbStage").appendChild(img);
-  }
-  return img;
+function fillLB(){
+  var st=state.lb; if(!st)return;
+  var w=D.works[st.wi],im=w.imgs[st.ii];
+  var stage=$("#lbStage"); stage.innerHTML="";
+  var img=document.createElement("img");
+  img.src="assets/img/"+im.stem+".webp";
+  img.alt=(state.lang==="ar"?"إعلان ":"Ad for ")+w.brand[state.lang]+" — "+w.tag[state.lang];
+  img.width=im.fw;img.height=im.fh;
+  stage.appendChild(img);
+  $("#lbIdx").textContent=pad(st.ii+1)+" / "+pad(w.imgs.length);
+  $("#lbBrand").textContent=w.brand[state.lang];
+  $("#lbTag").textContent=w.tag[state.lang];
+  $("#lbCat").textContent=D.cats[w.cat][state.lang];
+  $("#lbYear").textContent=w.year;
+  $("#lbOrig").textContent=im.orig||"—";
+  var many=w.imgs.length>1;
+  $("#lbPrev").disabled=!many;$("#lbNext").disabled=!many;
 }
-
-function initials(name){
-  var parts = String(name).trim().split(/\s+/);
-  var s = parts.map(function(p){ return p.charAt(0); }).join("");
-  return s.slice(0,2).toUpperCase();
+function stepLB(d){var st=state.lb;if(!st)return;var n=D.works[st.wi].imgs.length;st.ii=(st.ii+d+n)%n;fillLB()}
+function closeLB(){
+  var lb=$("#lb");
+  if(typeof lb.close==="function"&&lb.open)lb.close();else lb.removeAttribute("open");
+  document.documentElement.style.overflow="";state.lb=null;
 }
-function showFlat(i){
-  if(!flat.length) return;
-  lbFlatIdx = (i + flat.length) % flat.length;
-  var it = flat[lbFlatIdx], w = it.w, im = it.im;
-  var lbImg = lbImgEl();
-  lbImg.src = "assets/img/"+im.stem+".webp";
-  lbImg.width = im.fw; lbImg.height = im.fh;
-  lbImg.alt = t("altPre")+" "+w.brand[lang]+" — "+w.tag[lang];
-  $("#lbCount").textContent = (lbFlatIdx+1)+" / "+flat.length;
-  $("#lbBrand").textContent = w.brand[lang];
-  $("#lbTag").textContent = w.tag[lang];
-  $("#lbCat").textContent = D.cats[w.cat][lang];
-  $("#lbYear").textContent = w.year;
-  $("#lbSize").textContent = im.orig;
-  var plate = $("#lbPlate"), src = logoSrc(w.brand.en);
-  plate.innerHTML = src
-    ? '<img src="'+esc(src)+'" alt="'+esc(w.brand[lang])+'" width="96" height="43">'
-    : '<span class="lb-init">'+esc(initials(w.brand.en))+'</span>';
-  var be = $("#lbBehance");
-  if(w.behance){ be.href = w.behance; be.hidden = false; }
-  else { be.hidden = true; }
-}
-function openLb(i, from){
-  opener = from || null;
-  showFlat(i);
-  document.documentElement.classList.add("lock");
-  lb.showModal();
-}
-function closeLb(){
-  lb.close();
-}
-lb.addEventListener("close", function(){
-  document.documentElement.classList.remove("lock");
-  if(opener){ opener.focus(); opener = null; }
+$("#lbX").addEventListener("click",closeLB);
+$("#lb").addEventListener("click",function(e){if(e.target===$("#lb"))closeLB()});
+$("#lbPrev").addEventListener("click",function(){stepLB(-1)});
+$("#lbNext").addEventListener("click",function(){stepLB(1)});
+document.addEventListener("keydown",function(e){
+  if(!state.lb)return;
+  if(e.key==="Escape")closeLB();
+  if(e.key==="ArrowLeft")stepLB(1);
+  if(e.key==="ArrowRight")stepLB(-1);
 });
-$("#lbClose").addEventListener("click", closeLb);
-$("#lbPrev").addEventListener("click", function(){ showFlat(lbFlatIdx-1); });
-$("#lbNext").addEventListener("click", function(){ showFlat(lbFlatIdx+1); });
-lb.addEventListener("keydown", function(e){
-  if(e.key==="ArrowRight" || e.key==="ArrowLeft"){
-    var rtl = document.documentElement.dir==="rtl";
-    var fwd = rtl ? e.key==="ArrowLeft" : e.key==="ArrowRight";
-    e.preventDefault();
-    showFlat(lbFlatIdx + (fwd?1:-1));
-  }
-});
-/* touch swipe on stage */
-(function(){
-  var sx=0, sy=0, on=false;
-  lb.addEventListener("touchstart", function(e){
-    if(e.touches.length!==1) return;
-    on=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY;
-  }, {passive:true});
-  lb.addEventListener("touchend", function(e){
-    if(!on) return; on=false;
-    var dx = e.changedTouches[0].clientX - sx;
-    var dy = e.changedTouches[0].clientY - sy;
-    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
-      var rtl = document.documentElement.dir==="rtl";
-      var fwd = rtl ? dx>0 : dx<0;
-      showFlat(lbFlatIdx + (fwd?1:-1));
-    }
-  }, {passive:true});
-})();
 
-/* ---------- CV blocks ---------- */
-function buildCv(){
-  $("#cvMethodList").innerHTML = T[lang].m.map(function(m){
-    return "<li>"+esc(m[0])+"</li>";
-  }).join("");
-  $("#cvSkillList").innerHTML = T[lang].sk.map(function(s){
-    return "<li>"+esc(s)+"</li>";
-  }).join("");
-  $("#cvExpList").innerHTML = T[lang].exp.map(function(x){
-    return '<div class="cv-exp-item"><h4>'+esc(x[0])+'</h4><p class="cv-date">'+esc(x[1])+'</p><p>'+esc(x[2])+'</p></div>';
-  }).join("");
-  $("#cvToolList").innerHTML = T[lang].tools.map(function(x){
-    return "<li><span class='tname' dir='auto'>"+esc(x[0])+"</span>"+(x[1]?"<span class='tnote'>"+esc(x[1])+"</span>":"")+"</li>";
-  }).join("");
-  $("#cvPathList").innerHTML = T[lang].path.map(function(p){
-    return '<li><span class="lp-y num">'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';
-  }).join("");
+var io=null;
+function reveal(){
+  var els=$$(".rv:not(.in)");
+  if(reduce||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  if(!io)io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{rootMargin:"0px 0px -8% 0px",threshold:.05});
+  els.forEach(function(e){io.observe(e)});
 }
+var tick=false;
+function parallax(){
+  if(reduce||tick)return; tick=true;
+  requestAnimationFrame(function(){
+    var vh=innerHeight;
+    $$(".pr .ghost").forEach(function(g){
+      var r=g.getBoundingClientRect(); if(r.bottom<0||r.top>vh)return;
+      var p=(vh/2-(r.top+r.height/2))/vh;
+      g.style.transform="translateX("+(p*26).toFixed(2)+"px)";
+    });
+    tick=false;
+  });
+}
+window.addEventListener("scroll",parallax,{passive:true});
+window.addEventListener("resize",parallax);
+window.addEventListener("scroll",function(){
+  $(".top").classList.toggle("stuck",scrollY>30);
+},{passive:true});
 
-/* ---------- language toggle ---------- */
 function applyLang(){
-  dict = T[lang];
-  bindStatic();
-  buildFilters();
-  buildGrid();
-  buildAccordion();
-  buildCv();
-  if(lb.open || lbImg.getAttribute("src")) showFlat(lbFlatIdx); // keep lightbox content in the active language
-  try{ localStorage.setItem("mdv3-lang", lang); }catch(e){}
+  var ar=state.lang==="ar";
+  document.documentElement.lang=ar?"ar":"en";
+  document.documentElement.dir=ar?"rtl":"ltr";
+  $$("[data-ar]").forEach(function(el){el.textContent=ar?el.dataset.ar:el.dataset.en});
+  $("#langBtn").textContent=ar?"EN":"ع";
+  renderHero();renderFeatured();renderServices();renderProcess();renderFilters();renderWall();
+  renderAbout();renderCV();renderBrands();renderContact();
+  if(state.lb)fillLB();
+  reveal();
+  setTimeout(parallax,120);
 }
-$("#langBtn").addEventListener("click", function(){
-  lang = lang==="ar" ? "en" : "ar";
-  applyLang();
-});
 
-/* ---------- print ---------- */
-$("#printBtn").addEventListener("click", function(){ window.print(); });
+$("#langBtn").addEventListener("click",function(){state.lang=state.lang==="ar"?"en":"ar";applyLang()});
+var menu=$("#menu");
+function setMenu(o){menu.classList.toggle("open",o);menu.setAttribute("aria-hidden",o?"false":"true");document.documentElement.style.overflow=o?"hidden":""}
+$("#burger").addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
+$("#menuX").addEventListener("click",function(){setMenu(false)});
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+$("#printBtn").addEventListener("click",function(){window.print()});
 
-/* ---------- init ---------- */
-fillStaticNumbers();
-bindStatic();
-buildFilters();
-initReveal();
-buildGrid();
-buildAccordion();
-buildCv();
-initCounters();
+state.feat=pick(6);
+applyLang();
 })();
 </script>
 </body>
