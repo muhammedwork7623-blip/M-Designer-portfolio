@@ -155,12 +155,21 @@ else:
     _emit(mark, os.path.join(B, "m-mark-blue.png"), 320)
     _emit(_mono(mark, WHITE), os.path.join(B, "m-mark-white.png"), 320)
     _emit(_mono(mark, INK), os.path.join(B, "m-mark-ink.png"), 320)
-    for size, name in [(64, "favicon.png"), (180, "apple-touch-icon.png"), (32, "favicon-32.png"), (48, "favicon-48.png")]:
+    # Favicons stay FULLY TRANSPARENT. A paper-coloured square behind the mark reads as a
+    # sticker in the browser tab and clashes with both light and dark chrome. iOS is the one
+    # exception: it composites a transparent apple-touch-icon onto black, so that single file
+    # keeps an opaque background.
+    for size, name, bg in [(64, "favicon.png", None), (32, "favicon-32.png", None),
+                           (48, "favicon-48.png", None), (180, "apple-touch-icon.png", (244, 245, 249, 255))]:
         f = mark.resize((size, size), Image.LANCZOS)
-        t = Image.new("RGBA", (size, size), (244, 245, 249, 255))
-        t.paste(f, (0, 0), f.split()[3])
-        t.save(os.path.join(B, name), "PNG", optimize=True)
-    print("brand favicon sizes written")
+        if bg is None:
+            out = f
+        else:
+            t = Image.new("RGBA", (size, size), bg)
+            t.paste(f, (0, 0), f.split()[3])
+            out = t
+        out.save(os.path.join(B, name), "PNG", optimize=True)
+    print("brand favicon sizes written (transparent, apple-touch opaque)")
 
 total = 0
 for root, _, fs in os.walk(OUT):

@@ -43,6 +43,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body)
 [dir="rtl"] *,[dir="rtl"] *::before,[dir="rtl"] *::after{letter-spacing:normal !important}
 [dir="rtl"] .lat,[dir="rtl"] .mono,[dir="ltr"] .lat,[dir="ltr"] .mono{letter-spacing:inherit}
 [dir="rtl"] .mono{letter-spacing:0 !important}
+/* Keep Latin tool names (Photoshop, CapCut, Illustrator) as isolated runs, otherwise the
+   bidi algorithm pulls the following Arabic colon/comma to the wrong side of them. */
+[dir="rtl"] strong,[dir="rtl"] .tags span,[dir="rtl"] .tl-r b,[dir="rtl"] .spec dd{unicode-bidi:isolate}
 img{border:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -411,48 +414,94 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 }
 
 /* ---------- PRINT — the résumé alone, A4, one column, black on white ---------- */
+/* ============================================================
+   PRINT — a résumé, not a screenshot of the site
+   ------------------------------------------------------------
+   One A4 page. Standard section names (ATS-readable) instead of the site's
+   marketing headings. Hairline rules carry the structure; no chips, no shadows,
+   no colour. Latin tool names are isolated so an Arabic paragraph cannot drag a
+   "+" or a colon to the wrong side of the word.
+   ============================================================ */
 @media print{
-  @page{size:A4;margin:12mm 14mm}
-  html,body{background:#fff!important;color:#000!important;font-size:9.3pt;line-height:1.46;overflow:visible}
-  .nav,.sheet,.skip,.hero,.ticker,.spot,#work,#brands,.contact,footer,.lb,.tools-row,.chips,.masonry,.wall-grid,.note{display:none!important}
+  @page{size:A4;margin:13mm 14mm}
+  html,body{background:#fff!important;color:#000!important;font-size:9.1pt;line-height:1.5;overflow:visible}
+  .nav,.sheet,.skip,.hero,.ticker,.spot,#work,#brands,.contact,footer,.lb,.tools-row,.chips,.masonry,
+  .wall-grid,.note,#cv .cta,.bio2,.pull,.cv-id .eyebrow{display:none!important}
   .shell{max-width:none;padding:0}
   .sec{padding:0!important}
   .cv{border:0;background:#fff}
-  .cv *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+  .cv *{color:#111!important;background:transparent!important;box-shadow:none!important;
+    text-shadow:none!important;border-radius:0!important}
   .rv{opacity:1!important;transform:none!important}
-  .cv-id{display:block;border-bottom:1.2pt solid #000;padding-block-end:6pt}
-  .cv-id h2{font-size:19pt;line-height:1.1;margin:0}
-  .cv-id .sub{margin-block-start:4pt;font-size:10.5pt;font-weight:600}
-  .cv-id .bio{margin-block-start:5pt;font-size:8.6pt;line-height:1.45;max-width:none}
-  .cv-id .bio .bio2{display:none}
-  .cv-id .bio strong{font-weight:700}
-  .pull{display:none}
-  .cta,.print-only+.cta{display:none!important}
-  .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:4pt 0;margin-block-start:6pt;border:0}
-  .spec div{background:transparent!important;border:0;padding:0 9pt 0 0}
-  .spec dt{font-size:7.2pt;color:#666!important;letter-spacing:.1em}
-  .spec dd{font-size:8.6pt;font-weight:600;margin-block-start:2pt}
+
+  /* --- masthead: name, role, one contact line, then the field table --- */
+  .cv-id{display:block;border-bottom:1.4pt solid #000;padding-block-end:7pt}
+  .cv-id h2{font-size:23pt;line-height:1.05;margin:0;font-weight:800}
+  .cv-id .sub{margin-block-start:3pt;font-size:10pt;font-weight:600;color:#000!important}
+  .cv-id .bio{margin-block-start:6pt;font-size:8.5pt;line-height:1.5;max-width:none;text-align:justify;
+    text-align-last:start;hyphens:auto}
+  .cv-id>div:last-child{margin-block-start:8pt}
+  .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0;margin:0}
+  .spec div{background:transparent!important;border:0;border-top:.4pt solid #bbb;
+    padding:3.5pt 8pt 3.5pt 0}
+  .spec dt{font-size:6.6pt;letter-spacing:.13em;text-transform:uppercase;color:#777!important}
+  .spec dd{margin:1.5pt 0 0;font-size:8.3pt;font-weight:600;line-height:1.35;color:#000!important}
+  [dir="rtl"] .spec dt{text-transform:none;letter-spacing:0;font-size:7.6pt;font-weight:600}
+
+  /* --- body: skills span the page, then method and tools sit in two equal columns,
+         so no paragraph runs 180mm across the sheet --- */
   .cv-cols,.wide{display:block;border:0}
-  .cv-cols>section,.wide>section{background:transparent!important;padding:4pt 0 0;border-top:.5pt solid #bbb}
-  .wide>section:last-child{display:none}
-  .cv-cols h3,.wide h3{font-size:10.4pt;margin-block-end:1.5pt}
-  .cv-cols .kicker,.wide .kicker{display:none}
-  .cv-cols p,.wide p{font-size:8.4pt;line-height:1.45;margin-block-start:2.5pt}
-  .tags{margin-block-start:4pt;gap:3px}
-  .tags span{border:.5pt solid #999!important;padding:1.2pt 4.5pt;font-size:7.9pt}
+  .cv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16pt;align-items:start}
+  .cv-cols>section{background:transparent!important;padding:0;margin-block-start:10pt;break-inside:avoid}
+  .cv-cols>section:first-child{grid-column:1/-1}
+  .wide>section{background:transparent!important;padding:0;margin-block-start:10pt;break-inside:avoid}
+  .wide>section:last-child,.no-print{display:none!important}
+  .cv-cols .kicker,.wide .kicker{display:block;font-size:7.4pt;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:#000!important;border-bottom:.5pt solid #000;padding-block-end:2.5pt;
+    margin-block-end:5pt;margin-block-start:0!important}
+  .cv-cols>section:nth-child(2),.cv-cols>section:nth-child(3),.wide>section:first-child{margin-block-start:12pt}
+  [dir="rtl"] .cv-cols .kicker,[dir="rtl"] .wide .kicker{letter-spacing:0;text-transform:none;
+    font-size:9.6pt;font-weight:800}
+  .cv-cols h3,.wide h3{display:none}
+  .cv-cols p,.wide p{font-size:8.1pt;line-height:1.45;margin-block-start:2pt}
+
+  /* --- skills as a compact wrapped list, not buttons --- */
+  .tags{margin-block-start:0;gap:0 8pt;display:flex;flex-wrap:wrap}
+  .tags span{border:0!important;padding:0;font-size:8.4pt;font-weight:500;position:relative}
+  .tags span+span::before{content:"·";position:absolute;inset-inline-start:-6pt;color:#999}
   #fieldTags{display:none}
-  .cv-cols .kicker+.tags{margin-block-start:3pt}
-  .steps li,.path li{padding-block:2.2pt;border-block-start:.4pt dotted #bbb!important;break-inside:avoid}
-  .steps li::before{font-size:8pt}
-  .steps b,.path b{font-size:9.4pt}
-  .steps p,.path p{font-size:8pt;line-height:1.38}
-  .path li{grid-template-columns:42pt minmax(0,1fr);padding-block:2.1pt}
+
+  /* --- numbered method steps --- */
+  .steps{counter-reset:st;margin-block-start:1pt}
+  .steps li{padding-block:3pt;padding-inline-start:19pt;border-block-start:.4pt dotted #bbb!important;
+    break-inside:avoid}
+  .steps li:first-child{border-top:0}
+  .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;
+    inset-block-start:3.6pt;font-size:7.4pt;color:#777!important;font-family:var(--f-mono)}
+  .steps li.plain{padding-inline-start:0}
+  [dir="rtl"] .steps li::before{font-family:var(--f-mono)}
+  .steps b{font-size:9pt;display:block}
+  .steps p{font-size:8.1pt;line-height:1.42}
+
+  /* --- tools: name ······ experience (leader sits between, not after) --- */
+  .steps li.plain{padding-block:3.5pt}
+  .tl-r{display:flex;align-items:baseline;gap:6pt;border-bottom:0}
+  .tl-r b{order:1;flex:0 0 auto}
+  .tl-r::after{content:"";order:2;flex:1 1 auto;min-width:10pt;border-bottom:.4pt dotted #bbb;
+    transform:translateY(-2pt)}
+  .tl-r i{order:3;flex:0 0 auto;font-style:normal;font-size:8pt;color:#555!important;white-space:nowrap}
+
+  /* --- path: year in a fixed rail, one line per year --- */
+  .path li{grid-template-columns:34pt minmax(0,1fr);gap:8pt;padding-block:2.6pt;
+    border-block-start:.4pt dotted #bbb!important;break-inside:avoid}
+  .path li:first-child{border-top:0}
   .path p{display:none}
-  .path b{font-size:9pt}
-  .path .yr{font-size:8pt}
-  .tl-r i{font-size:8pt;color:#333!important}
-  .print-only{display:block!important;margin-block-start:4pt;font-size:8.4pt;color:#333!important;border-top:.6pt solid #000;padding-block-start:5pt}
-  h2,h3{break-after:avoid}
+  .path b{font-size:8.7pt;font-weight:600}
+  .path .yr{font-size:8.2pt;font-weight:700;color:#000!important;padding-block-start:0}
+
+  .print-only{display:block!important;margin-block-start:9pt;font-size:8.2pt;color:#333!important;
+    border-top:1.4pt solid #000;padding-block-start:5pt;letter-spacing:.01em}
+  h2{break-after:avoid}
 }
 .print-only{display:none}
 </style>
@@ -592,7 +641,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
           <p class="kicker" data-ar="المهارات" data-en="Skills">المهارات</p>
           <h3 data-ar="ما أتقنه فعليًا" data-en="What I actually do">ما أتقنه فعليًا</h3>
           <div class="tags blue" id="skillTags"></div>
-          <p class="kicker" style="margin-block-start:22px" data-ar="المجالات" data-en="Fields">المجالات</p>
+          <p class="kicker no-print" style="margin-block-start:22px" data-ar="المجالات" data-en="Fields">المجالات</p>
           <div class="tags" id="fieldTags"></div>
         </section>
         <section>
@@ -619,7 +668,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
           <ul class="faq" id="faqList"></ul>
         </section>
       </div>
-      <p class="print-only" style="margin-block-start:14pt;font-size:9.5pt;color:#444">muhammedwork7623@gmail.com · Saudi Arabia · behance.net/M_Designer_Original</p>
+      <p class="print-only" data-ar="muhammedwork7623@gmail.com · السعودية · behance.net/M_Designer_Original" data-en="muhammedwork7623@gmail.com · Saudi Arabia · behance.net/M_Designer_Original">muhammedwork7623@gmail.com · السعودية · behance.net/M_Designer_Original</p>
     </div>
   </section>
 
@@ -680,7 +729,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 </dialog>
 
 <script src="assets/js/data.js?v=a6539266"></script>
-<script src="assets/js/cv.js?v=e0be8314"></script>
+<script src="assets/js/cv.js?v=6f4e7599"></script>
 <script>
 (function(){
 "use strict";
