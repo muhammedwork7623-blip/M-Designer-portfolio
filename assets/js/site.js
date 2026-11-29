@@ -529,7 +529,8 @@
     document.getElementById("proof-idx").textContent =
       num(openList.indexOf(w.id) + 1) + (lang === "ar" ? " من " : " / ") + num(openList.length);
     var be = document.getElementById("proof-be");
-    if (w.behance) { be.href = w.behance; be.hidden = false; } else { be.hidden = true; }
+    /* always the profile: per-gallery slugs from Arabic titles are not resolvable */
+    be.href = BE; be.hidden = !w.behance;
     var alts = document.getElementById("proof-alts");
     if (w.imgs.length > 1) {
       alts.innerHTML = '<span class="mono-label">' + esc(t("lb.alt")) + "</span>" + w.imgs.map(function (x, i) {

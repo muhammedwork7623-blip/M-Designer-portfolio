@@ -124,7 +124,7 @@ h1,h2,h3,h4,p{margin:0}
 .hero{padding-block-start:clamp(96px,13vh,150px);padding-block-end:clamp(28px,5vh,52px);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset-block-start:-18%;inset-inline-end:-8%;width:min(58vw,760px);
   aspect-ratio:1;background:radial-gradient(circle,rgba(28,105,255,.13),transparent 66%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,4vw,64px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4vw,64px);align-items:center}
 .hero .tag{margin-block-end:clamp(18px,2.6vh,26px)}
 /* Arabic display type needs real leading — Alexandria's ascenders/descenders collide below 1.4 */
 .hero h1{font-family:var(--f-ar);font-weight:900;font-size:clamp(32px,5.4vw,74px);line-height:1.46;letter-spacing:0}
@@ -146,35 +146,66 @@ h1,h2,h3,h4,p{margin:0}
   line-height:1;color:var(--ink);letter-spacing:-.02em}
 .hero .facts span{display:block;margin-block-start:7px;font-size:12.5px;color:var(--mut)}
 
-/* proof wall — images are NEVER cropped: each frame hugs its own aspect ratio */
-.wall{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);
-  align-items:start;align-content:start;justify-items:stretch}
-.proof{position:relative!important;inset:auto!important;width:auto!important;background:var(--card);
-  border:1px solid var(--line);border-radius:var(--r-s);padding:9px;box-shadow:var(--sh);
-  transition:transform .55s var(--e2),box-shadow .45s var(--e)}
-.proof:nth-child(2){transform:rotate(-1.1deg)}
-.proof:nth-child(3){transform:rotate(1.3deg) translateY(8px)}
-.proof:nth-child(4){transform:rotate(.8deg) translateY(-6px)}
-.proof:nth-child(5){transform:rotate(-.7deg) translateY(14px)}
-.proof:hover{transform:rotate(0) translateY(-5px);box-shadow:var(--sh-l);z-index:2}
-.proof img{display:block;width:100%;height:auto;border-radius:4px;transition:opacity .4s var(--e)}
-.proof .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 2px}
-.proof .cap b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.proof .cap b{font-family:var(--f-ar);font-weight:700;font-size:13.5px}
-[dir="ltr"] .proof .cap b{font-family:var(--f-lat)}
-.proof .cap i{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
+/* ---------- HERO SLIDER ----------
+   One square proof at a time. Every slide in the pool is a true 1:1, so the frame and
+   the artwork share the same ratio: object-fit:cover and object-fit:contain are the same
+   thing here, which means nothing is ever cropped and nothing is ever letterboxed. */
+.slider{position:relative}
+/* The artwork is never washed out: the label sits on a paper bar *below* the square,
+   like a museum caption, so a light ad and a dark ad both keep their own colours.
+   The card is capped to the viewport height so the label and the dots are never pushed
+   under the fold — a square that only reads as a square when you scroll is a mistake. */
+.slider .frame{position:relative;border-radius:var(--r-l);overflow:hidden;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-l)}
+@media (min-width:1081px){
+  .slider .frame{width:min(100%,calc(76vh - 96px));margin-inline:auto}
+}
+.slider .slides{position:relative}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;width:100%;padding:0;border:0;
+  background:none;cursor:zoom-in;opacity:0;transform:scale(1.035);pointer-events:none;
+  transition:opacity .8s var(--e),transform 1.2s var(--e2)}
+.slide.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.slide .art{position:relative;aspect-ratio:1;overflow:hidden;background:var(--paper-2)}
+.slide .art img{display:block;width:100%;height:100%;object-fit:cover}
+.slide .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:clamp(13px,1.5vw,17px) clamp(16px,2.1vw,24px);background:var(--card);
+  border-top:1px solid var(--line)}
+.slide .cap b{font-family:var(--f-ar);font-weight:800;font-size:clamp(15px,1.45vw,19px);color:var(--ink);
+  line-height:1.4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[dir="ltr"] .slide .cap b{font-family:var(--f-lat)}
+.slide .cap i{font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide .cap .mid{margin-inline:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--blue)}
+.sbar{position:absolute;inset-inline:0;inset-block-end:0;height:2px;background:var(--line)}
+.sbar i{display:block;height:100%;background:var(--blue);transform-origin:left center;transform:scaleX(0)}
+[dir="rtl"] .sbar i{transform-origin:right center}
+.sbar i.run{animation:prog var(--dw,5200ms) linear forwards}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.snav{position:absolute;inset-block-start:calc(50% - 46px);transform:translateY(-50%);z-index:7;width:40px;height:40px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(11,18,38,.45);backdrop-filter:blur(8px);
+  color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .3s}
+.slider:hover .snav,.slider:focus-within .snav{opacity:1}
+.snav:hover{background:var(--blue);border-color:var(--blue)}
+.snav svg{width:16px;height:16px}
+.sdots{display:flex;justify-content:center;gap:7px;margin-block-start:16px;flex-wrap:wrap}
+.sdots button{width:22px;height:4px;border-radius:999px;border:0;background:var(--line-2);cursor:pointer;
+  padding:0;transition:background .3s,width .3s}
+.sdots button:hover{background:var(--line-2)}
+.sdots button[aria-selected="true"]{background:var(--blue);width:34px}
+@media (hover:none){.snav{opacity:1;width:34px;height:34px}}
 
-.wall .badge{position:absolute;inset-block-start:-10px;inset-inline-end:2%;z-index:6;background:var(--blue);color:#fff;
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
-[dir="rtl"] .wall .badge{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none}
-.ticker{margin-block-start:clamp(30px,5vh,56px);border-block:1px solid var(--line);overflow:hidden;padding-block:13px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.ticker .row{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);width:max-content;animation:slide 52s linear infinite}
+.slider .badge{position:absolute;inset-block-start:-11px;inset-inline-end:5%;z-index:8;background:var(--blue);color:#fff;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;padding:7px 13px;border-radius:999px;text-transform:uppercase;
+  box-shadow:0 6px 18px -8px rgba(16,94,254,.8)}
+[dir="rtl"] .slider .badge{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none}
+.ticker{margin-block-start:clamp(30px,5vh,56px);border-block:1px solid var(--line);overflow:hidden;
+  padding-block:clamp(16px,2.4vw,26px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ticker .row{display:flex;align-items:center;gap:clamp(26px,3.2vw,48px);width:max-content;animation:slide 52s linear infinite}
 .ticker .lg{display:flex;align-items:center}
-.ticker .lg img{height:clamp(19px,2.1vw,27px);width:auto;max-width:150px;object-fit:contain;display:block}
+.ticker .lg img{height:clamp(34px,3.5vw,50px);width:auto;max-width:230px;object-fit:contain;display:block}
 .ticker .lg::after{content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--blue);
-  opacity:.45;margin-inline-start:clamp(20px,2.4vw,34px)}
+  opacity:.45;margin-inline-start:clamp(26px,3.2vw,48px)}
 @keyframes slide{to{transform:translateX(-50%)}}
 [dir="rtl"] .ticker .row{animation-name:slideR}
 @keyframes slideR{to{transform:translateX(50%)}}
@@ -382,8 +413,8 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1080px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
-  .wall{gap:14px}
-  .proof.p4{display:none}
+  /* the square card is the proof — it leads on small screens, the headline follows */
+  .hero-grid>.slider{order:-1}
   .spot-grid{grid-template-columns:1fr}
   .cv-id,.wide{grid-template-columns:1fr}
   .cv-cols{grid-template-columns:1fr}
@@ -399,9 +430,11 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 }
 @media (max-width:520px){
   body{font-size:15px}
+  .ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
   .spec{grid-template-columns:1fr}
-  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .proof .cap b{font-size:12px}
+  .slider .frame{border-radius:var(--r)}
+  .snav{width:32px;height:32px}
   .masonry{columns:1}
   .wall-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   .path li{grid-template-columns:44px minmax(0,1fr);gap:10px}
@@ -411,6 +444,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
   .ticker .row{animation:none;transform:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .sbar{display:none}
 }
 
 /* ---------- PRINT — the résumé alone, A4, one column, black on white ---------- */
@@ -571,12 +605,17 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
         </div>
         <div class="facts" id="facts"></div>
       </div>
-      <div class="wall" id="wall" aria-label="نماذج من التصاميم">
+      <div class="slider" id="heroSlider" aria-roledescription="carousel" aria-label="نماذج من التصاميم">
         <span class="badge" data-ar="أعمال مختارة" data-en="SELECTED ADS">أعمال مختارة</span>
-        <div class="proof p1" data-slot="0"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
-        <div class="proof p2" data-slot="1"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
-        <div class="proof p3" data-slot="2"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
-        <div class="proof p4" data-slot="3"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
+        <div class="frame">
+          <div class="slides" id="sSlides"></div>
+          <div class="sbar"><i id="sProg"></i></div>
+          <button class="snav prev" id="sPrev" type="button" data-ar="التصميم السابق" data-en="Previous design" aria-label="التصميم السابق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="snav next" id="sNext" type="button" data-ar="التصميم التالي" data-en="Next design" aria-label="التصميم التالي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="sdots" id="sDots" role="tablist" aria-label="اختيار تصميم"></div>
       </div>
     </div>
     <div class="ticker" aria-hidden="true"><div class="row" id="ticker"></div></div>
@@ -686,7 +725,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
           <ul class="faq" id="faqList"></ul>
         </section>
       </div>
-      <p class="print-only" data-ar="muhammedwork7623@gmail.com · السعودية · behance.net/M_Designer_Original" data-en="muhammedwork7623@gmail.com · Saudi Arabia · behance.net/M_Designer_Original">muhammedwork7623@gmail.com · السعودية · behance.net/M_Designer_Original</p>
+      <p class="print-only" data-ar="muhammedwork7623@gmail.com · السعودية · www.behance.net/M_Designer_Original" data-en="muhammedwork7623@gmail.com · Saudi Arabia · www.behance.net/M_Designer_Original">muhammedwork7623@gmail.com · السعودية · www.behance.net/M_Designer_Original</p>
     </div>
   </section>
 
@@ -757,6 +796,10 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
 var pad=function(n){return (n<10?"0":"")+n};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* One Behance destination everywhere. The per-gallery slugs in data.js resolve to
+   /gallery/<id>/-(-) because the Arabic titles strip to punctuation, so those links 404.
+   Every href now points at the profile. */
+var BEHANCE="https://www.behance.net/M_Designer_Original";
 var LIGHT=["al-adnan.png","al-musafir.png","al-romansia.png","aseer-time.png","bajah.png","berain.png",
   "cake-house.png","centrepoint.png","jahez.png","kinza.png","mazaaq.png","pizza-offers.png","saudia.png",
   "takohat.png","vimto.png"];
@@ -798,53 +841,87 @@ var FEAT=["albaik-love-of-the-years","tazaj-nothing-but-tazaj","qiddiya-best-tou
   "jahez-hunger-cant-wait","bajah-you-deserve-the-best","almarai-labneh-worries","kinza-cola-splash","jarir-eid-mubarak"];
 function byId(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return W[i];return null}
 var pool=FEAT.map(byId).filter(Boolean);
-var slotPtr=0, heroTimer=0, SLOTS=4;
-function paintSlot(n,idx){
-  var p=$('.proof[data-slot="'+n+'"]'), w=pool[idx];
-  if(!p||!w)return;
-  p._idx=idx;
-  var im=w.imgs[0], img=p.querySelector("img");
-  img.alt=altOf(w); img.width=im.fw; img.height=im.fh;
-  img.style.aspectRatio=im.fw+"/"+im.fh;
-  var want="assets/img/"+im.stem+".webp";
-  if(img.getAttribute("src")!==want){img.style.opacity="0";img.onload=function(){img.style.opacity="1"};img.setAttribute("src",want)}
-  else img.style.opacity="1";
-  p.querySelector("b").textContent=w.brand[state.lang];
-  p.querySelector("i").textContent=w.year;
-  p.setAttribute("data-w",W.indexOf(w));
-  if(!p._bound){p._bound=1;p.addEventListener("click",function(){openLB(+p.getAttribute("data-w"),0)});
-    p.style.cursor="pointer"}
+/* Only true 1:1 artwork enters the hero slider. The frame is aspect-ratio:1, so the
+   image and the box share the same ratio and object-fit:cover cannot crop anything. */
+function squareOf(w){
+  for(var i=0;i<w.imgs.length;i++)if(w.imgs[i].orient==="square")return w.imgs[i];
+  return null;
 }
-function bindFade(p){
-  if(!reduce){p.setAttribute("data-fade","1")}
+var SLIDES=[], si=0, sTimer=0, SDUR=5200, SMAX=9;
+function buildSlides(){
+  var used={},out=[];
+  pool.forEach(function(w){var im=squareOf(w);if(im&&!used[w.brand.en]){used[w.brand.en]=1;out.push({w:w,im:im})}});
+  W.forEach(function(w){if(out.length>=SMAX)return;var im=squareOf(w);
+    if(!im||used[w.brand.en])return;used[w.brand.en]=1;out.push({w:w,im:im})});
+  return out;
 }
-function slotPlan(){
-  var used={},plan=[];
-  for(var i=0;i<pool.length&&plan.length<SLOTS;i++){
-    var w=pool[i]; if(used[w.brand.en])continue; used[w.brand.en]=1; plan.push(i);
-  }
-  while(plan.length<SLOTS)plan.push(plan.length%pool.length);
-  return plan;
+function loadSlide(i){
+  var b=$('#sSlides .slide[data-i="'+i+'"]'); if(!b||b._ld)return; b._ld=1;
+  var im=b.querySelector("img"); im.src=im.getAttribute("data-src");
 }
-function renderWall(){
-  var plan=slotPlan();
-  $$(".proof").forEach(function(p,i){bindFade(p);paintSlot(i, plan[i]||0)});
-  clearInterval(heroTimer);
-  if(reduce||pool.length<=SLOTS)return;
-  heroTimer=setInterval(function(){
-    var n=slotPtr%SLOTS;
-    /* pick the next work whose brand is not already on the wall */
-    var shown={};
-    $$(".proof").forEach(function(q){var w=pool[q._idx];if(w)shown[w.brand.en]=1});
-    var idx=-1, guard=0, start=slotPtr%pool.length;
-    while(guard<pool.length){var c=(start+guard)%pool.length; if(!shown[pool[c].brand.en]){idx=c;break} guard++}
-    if(idx<0)idx=(start+1)%pool.length;
-    var p=$('.proof[data-slot="'+n+'"]');
-    if(p){var im=p.querySelector("img"); im.style.opacity="0";
-      setTimeout(function(){paintSlot(n,idx)},reduce?0:380)}
-    slotPtr++;
-  },3400);
+/* The first two frames load up front; the rest trickle in once the network is idle, so
+   jumping to dot 9 never shows an empty card. */
+function preloadRest(){
+  var n=SLIDES.length, k=2;
+  (function step(){
+    if(k>=n)return;
+    loadSlide((si+k)%n);
+    k++;
+    (window.requestIdleCallback||function(f){setTimeout(f,900)})(step,{timeout:2500});
+  })();
 }
+function runProg(){
+  var b=$("#sProg"); if(!b)return;
+  b.classList.remove("run"); void b.offsetWidth;
+  if(reduce||SLIDES.length<2)return;
+  b.style.setProperty("--dw",SDUR+"ms"); b.classList.add("run");
+}
+function goSlide(i,manual){
+  var n=SLIDES.length; if(!n)return;
+  si=((i%n)+n)%n;
+  $$("#sSlides .slide").forEach(function(b,k){b.classList.toggle("on",k===si)});
+  $$("#sDots button").forEach(function(b,k){b.setAttribute("aria-selected",String(k===si))});
+  loadSlide(si); loadSlide((si+1)%n);
+  if(manual)restartTimer(); else runProg();
+}
+function restartTimer(){
+  clearInterval(sTimer); sTimer=0; runProg();
+  if(reduce||SLIDES.length<2)return;
+  sTimer=setInterval(function(){goSlide(si+1,false)},SDUR);
+}
+function renderSlider(){
+  SLIDES=buildSlides();
+  if(si>=SLIDES.length)si=0;
+  $("#sSlides").innerHTML=SLIDES.map(function(s,i){
+    return '<button class="slide'+(i===si?" on":"")+'" type="button" data-i="'+i+'" '+
+      'aria-label="'+esc(altOf(s.w))+'">'+
+      '<span class="art"><img data-src="assets/img/'+s.im.stem+'.webp" width="'+s.im.fw+'" height="'+s.im.fh+'" alt="" decoding="async"></span>'+
+      '<span class="cap"><b>'+esc(s.w.brand[state.lang])+'</b>'+
+      '<span class="mid" dir="ltr">'+pad(i+1)+" / "+pad(SLIDES.length)+'</span>'+
+      '<i class="num">'+s.w.year+'</i></span></button>';
+  }).join("");
+  $("#sDots").innerHTML=SLIDES.map(function(s,i){
+    return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===si)+'" '+
+      'aria-label="'+esc(s.w.brand[state.lang])+'"></button>'}).join("");
+  $$("#sDots button").forEach(function(b){b.addEventListener("click",function(){goSlide(+b.dataset.i,true)})});
+  $$("#sSlides .slide").forEach(function(b){
+    b.addEventListener("click",function(){openLB(W.indexOf(SLIDES[+b.dataset.i].w),0)})});
+  goSlide(si,false);
+  restartTimer();
+  preloadRest();
+}
+$("#sPrev").addEventListener("click",function(){goSlide(si-1,true)});
+$("#sNext").addEventListener("click",function(){goSlide(si+1,true)});
+$("#heroSlider").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"){goSlide(document.documentElement.dir==="rtl"?si-1:si+1,true);e.preventDefault()}
+  if(e.key==="ArrowLeft"){goSlide(document.documentElement.dir==="rtl"?si+1:si-1,true);e.preventDefault()}
+});
+/* pause the marquee and the auto-advance while the tab is hidden or the pointer is on it */
+var slEl=$("#heroSlider");
+slEl.addEventListener("pointerenter",function(){clearInterval(sTimer);$("#sProg").style.animationPlayState="paused"});
+slEl.addEventListener("pointerleave",function(){restartTimer();$("#sProg").style.animationPlayState=""});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){clearInterval(sTimer);sTimer=0}else restartTimer()});
 function renderTicker(){
   /* the marquee shows the actual client marks, in their official colours */
   var seen={},out=[];
@@ -1021,7 +1098,7 @@ function fillLB(){
   $("#lbSz").textContent=im.orig;
   $("#lbN").textContent=list.length;
   $("#lbIx").textContent=pad(vi+1)+" / "+pad(list.length);
-  var be=$("#lbBe"); if(cur.behance){be.hidden=false;be.href=cur.behance}else be.hidden=true;
+  var be=$("#lbBe"); be.href=BEHANCE; be.hidden=!cur.behance;
   $("#lbVars").innerHTML=list.length>1?list.map(function(x,k){
     return '<button data-v="'+k+'" aria-pressed="'+(k===vi)+'">'+esc(x.orient==="square"?(state.lang==="ar"?"مربع":"Square"):x.orient==="portrait"?(state.lang==="ar"?"طولي":"Portrait"):(state.lang==="ar"?"عرضي":"Landscape"))+' · '+esc(x.orig)+'</button>'}).join(""):"";
   $$("#lbVars button").forEach(function(b){b.addEventListener("click",function(){vi=+b.dataset.v;fillLB()})});
@@ -1051,7 +1128,7 @@ function applyLang(){
   $("#q").setAttribute("aria-label",T("work.search",ar?"ابحث":"Search"));
   document.title=ar?"محمد المصري — تصميم إعلانات السوشيال ميديا بالعربي"
     :"Muhammad Al-Masri — Arabic social media ad design";
-  renderFacts(); renderWall(); renderTicker(); renderSpot(); startSpot();
+  renderFacts(); renderSlider(); renderTicker(); renderSpot(); startSpot();
   renderChips(); renderGrid(); renderPlates(); renderCV();
 }
 $("#langBtn").addEventListener("click",function(){
