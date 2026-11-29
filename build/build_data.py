@@ -141,13 +141,14 @@ sync_counts()
 # local script/style/stylesheet reference with a hash of its content: the URL
 # changes exactly when the file changes, so browsers always fetch the new build.
 def stamp():
-    names = ["assets/js/data.js", "assets/js/site.js", "assets/js/nav.js", "assets/css/site.css"]
+    names = ["assets/js/data.js", "assets/js/cv.js", "assets/js/site.js", "assets/js/nav.js",
+             "assets/css/site.css"]
     vers = {}
     for n in names:
         fp = os.path.join(OUT, *n.split("/"))
         if os.path.exists(fp):
             vers[n] = hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]
-    for page in ["index.html", "cv.html", "404.html"]:
+    for page in ["index.html", "cv.html", "404.html", "v1.html", "v2.html", "v3.html", "v4.html"]:
         fp = os.path.join(OUT, page)
         if not os.path.exists(fp):
             continue

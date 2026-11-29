@@ -130,15 +130,17 @@ ul, ol { padding: 0; list-style: none; }
   font-size: var(--t-display);
   text-wrap: balance;
 }
+/* Arabic display faces (Zain / Alexandria) carry ascenders and descenders well past
+   the em box; anything under ~1.4 makes consecutive Arabic lines collide. */
 [dir="rtl"] .display {
   font-family: var(--f-display-ar);
-  line-height: 1.04;
+  line-height: 1.42;
   font-weight: 900;
 }
 .h1 { font-family: var(--f-display-lat); font-weight: 800; font-size: var(--t-h1); line-height: 1.08; letter-spacing: -0.02em; }
-[dir="rtl"] .h1 { font-family: var(--f-display-ar); line-height: 1.25; letter-spacing: 0; }
+[dir="rtl"] .h1 { font-family: var(--f-display-ar); line-height: 1.42; letter-spacing: 0; }
 .h2 { font-family: var(--f-display-lat); font-weight: 800; font-size: var(--t-h2); line-height: 1.15; letter-spacing: -0.015em; }
-[dir="rtl"] .h2 { font-family: var(--f-display-ar); line-height: 1.3; letter-spacing: 0; }
+[dir="rtl"] .h2 { font-family: var(--f-display-ar); line-height: 1.42; letter-spacing: 0; }
 .h3 { font-weight: 700; font-size: var(--t-h3); line-height: 1.3; }
 .lede { font-size: clamp(1.06rem, 1.4vw, 1.22rem); color: var(--ink-2); max-width: 56ch; }
 
@@ -606,7 +608,10 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- timeline ---------- */
 .tl { display: grid; gap: 0; border-block-start: 1px solid var(--rule); }
-.tl-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--s5); padding-block: var(--s5); border-block-end: 1px solid var(--rule-2); align-items: start; }
+.tl-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s5); padding-block: var(--s5); border-block-end: 1px solid var(--rule-2); align-items: start; }
+/* 1fr defaults to minmax(auto,1fr): a long English heading would push the row past the
+   viewport. min-width:0 lets the body column shrink and wrap instead. */
+.tl-row .bd { min-width: 0; overflow-wrap: break-word; }
 .tl-row .yr { font-family: var(--f-display-lat); font-weight: 800; font-size: 1.05rem; color: var(--blue); letter-spacing: -0.01em; }
 [dir="rtl"] .tl-row .yr { font-family: var(--f-display-ar); }
 .tl-row .bd .t { font-weight: 700; margin-block-end: 4px; }

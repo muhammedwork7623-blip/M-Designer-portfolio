@@ -115,6 +115,37 @@ def _emit(img, path, size):
     print(f"brand {os.path.basename(path)}", img.size, round(os.path.getsize(path) / 1024, 1), "KB")
 
 
+# ---------------------------------------------------------------- client logos
+# Every client mark is delivered on a fixed canvas, but the ink inside it is not:
+# some files carry 60%+ transparent padding, so a logo wall sized by height shows
+# Jahez huge and Falafel Burak tiny. Trimming to the alpha bounding box makes every
+# mark hug its own artwork, which is what lets CSS size them optically alike.
+# Only transparent padding is removed - colours, shapes and letterforms are untouched.
+import numpy as np
+BRC = os.path.join(OUT, "assets", "brands")
+trimmed = 0
+for f in sorted(os.listdir(BRC)):
+    if not f.endswith(".png"):
+        continue
+    path = os.path.join(BRC, f)
+    im = Image.open(path).convert("RGBA")
+    a = np.array(im)
+    ys, xs = np.where(a[..., 3] > 8)
+    if len(xs) == 0:
+        continue
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    if (x0, y0, x1, y1) == (0, 0, im.width, im.height):
+        continue
+    pad = max(2, round(0.03 * max(x1 - x0, y1 - y0)))
+    W, H = min(im.width, (x1 - x0) + 2 * pad), min(im.height, (y1 - y0) + 2 * pad)
+    crop = im.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad)).resize((W, H), Image.LANCZOS)
+    q = crop.quantize(colors=256, method=2).convert("RGBA")
+    if _png_kb(q) < _png_kb(crop):
+        crop = q
+    crop.save(path, "PNG", optimize=True)
+    trimmed += 1
+print(f"client logos trimmed to ink box: {trimmed}")
+
 if not os.path.exists(BRAND_SRC):
     print("!! brand source missing:", BRAND_SRC, "— keeping the assets already in site/assets/brand")
 else:

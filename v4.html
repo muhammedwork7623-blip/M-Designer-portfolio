@@ -393,7 +393,7 @@ dialog#lb::backdrop{background:rgba(5,5,5,.94)}
           <ul>
             <li><span data-ar="الاسم" data-en="Name">الاسم</span><b>Muhammad Al-Masri</b></li>
             <li><span data-ar="الدور" data-en="Role">الدور</span><b id="mcRole"></b></li>
-            <li><span data-ar="الموقع" data-en="Based">الموقع</span><b data-ar="مكة، السعودية" data-en="Mecca, Saudi Arabia">مكة، السعودية</b></li>
+            <li><span data-ar="الموقع" data-en="Based">الموقع</span><b data-ar="السعودية" data-en="Saudi Arabia">السعودية</b></li>
             <li><span data-ar="الخبرة" data-en="Experience">الخبرة</span><b data-ar="3+ سنوات" data-en="3+ years">3+ سنوات</b></li>
             <li><span data-ar="اللغات" data-en="Languages">اللغات</span><b data-ar="عربي / إنجليزي" data-en="Arabic / English">عربي / إنجليزي</b></li>
           </ul>
@@ -459,7 +459,7 @@ dialog#lb::backdrop{background:rgba(5,5,5,.94)}
       <div class="mail-row">
         <a class="mail" href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a>
         <div class="c-info">
-          <div data-ar="مكة المكرمة، السعودية" data-en="Mecca, Saudi Arabia">مكة المكرمة، السعودية</div>
+          <div data-ar="السعودية" data-en="Saudi Arabia">السعودية</div>
           <div data-ar="متاح للعمل — 2026" data-en="Available for work — 2026">متاح للعمل — 2026</div>
           <div>BEHANCE / MDESIGNER</div>
         </div>
@@ -467,7 +467,7 @@ dialog#lb::backdrop{background:rgba(5,5,5,.94)}
       <div class="foot">
         <span data-ar="© 2026 محمد المصري" data-en="© 2026 Muhammad Al-Masri">© 2026 محمد المصري</span>
         <span>M DESIGNER — V4 / MONO</span>
-        <span data-ar="صُنع في مكة" data-en="Made in Mecca">صُنع في مكة</span>
+        <span data-ar="صُنع في السعودية" data-en="Made in Saudi Arabia">صُنع في السعودية</span>
       </div>
     </div>
   </section>
@@ -494,8 +494,8 @@ dialog#lb::backdrop{background:rgba(5,5,5,.94)}
   </div>
 </dialog>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/cv.js"></script>
+<script src="assets/js/data.js?v=a6539266"></script>
+<script src="assets/js/cv.js?v=e0be8314"></script>
 <script>
 (function(){
 "use strict";
@@ -554,15 +554,15 @@ function hero(){
     ? '<span>محمد</span><span class="a">المصري</span>'
     : '<span>MUHAMMAD</span><span class="o">AL-MASRI</span>';
   $("#heroP").textContent=ar
-    ? "أبني إعلانات عربية تُفهم في ثانية: منتج واضح، عنوان واحد، وهوية تُذكر. من مكة، لعلامات في السعودية والخليج."
-    : "I build Arabic ads that land in one second: a clear product, one headline, an identity you remember. From Mecca, for brands across Saudi and the Gulf.";
+    ? "أبني إعلانات عربية تُفهم في ثانية: منتج واضح، عنوان واحد، وهوية تُذكر. لعلامات في السعودية والخليج."
+    : "I build Arabic ads that land in one second: a clear product, one headline, an identity you remember. for brands across Saudi Arabia and the Gulf.";
   $("#stW").textContent=D.meta.totalWorks||71;
   $("#stB").textContent=D.meta.brands||39;
   $("#stF").textContent=CATS.length;
   $("#stV").textContent=D.meta.versions||83;
   $("#idxCount").textContent="("+D.works.length+")";
-  var tags=ar?["تركيب منتجات","تايبوغرافي عربي","إعلانات سوشيال","هوية بصرية","معالجة لون","RTL","Photoshop","Illustrator","CapCut","مكة"]
-             :["Product compositing","Arabic type","Social ads","Identity","Colour grade","RTL","Photoshop","Illustrator","CapCut","Mecca"];
+  var tags=ar?["تركيب منتجات","تايبوغرافي عربي","إعلانات سوشيال","هوية بصرية","معالجة لون","RTL","Photoshop","Illustrator","CapCut"]
+             :["Product compositing","Arabic type","Social ads","Identity","Colour grade","RTL","Photoshop","Illustrator","CapCut","Saudi Arabia"];
   var one=tags.map(function(t){return "<span>"+esc(t)+"</span><b>✦</b>"}).join("");
   $("#marq").innerHTML=one+one;
 }
@@ -641,7 +641,7 @@ function about(){
 }
 function cv(){
   var ar=state.lang==="ar";
-  $("#cvSub").textContent=(ar?"محمد المصري — مصمم جرافيك وإعلانات · مكة · 2026":"Muhammad Al-Masri — graphic designer & advertising · Mecca · 2026");
+  $("#cvSub").textContent=(ar?"محمد المصري — مصمم جرافيك وإعلانات · السعودية · 2026":"Muhammad Al-Masri — graphic designer & advertising · 2026");
   $("#cvP1").innerHTML=T("about.p1");
   $("#cvP2").innerHTML=T("about.p2");
   var rows=[["name","الاسم","Name"],["role","الدور","Role"],["loc","الموقع","Location"],["exp","الخبرة","Experience"],["lang","اللغات","Languages"],["avail","التوفر","Availability"]];

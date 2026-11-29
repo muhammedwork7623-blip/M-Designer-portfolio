@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد المصري — تصميم إعلانات السوشيال ميديا بالعربي</title>
-<meta name="description" content="محمد المصري، مصمم جرافيك في مكة المكرمة. إعلانات سوشيال ميديا بالعربي لعلامات سعودية وخليجية: 71 تصميمًا، 39 علامة.">
+<meta name="description" content="محمد المصري، مصمم جرافيك في السعودية. إعلانات سوشيال ميديا بالعربي لعلامات سعودية وخليجية: 71 تصميمًا، 39 علامة.">
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,11 +63,11 @@ h1,h2,h3,h4,p{margin:0}
 .eyebrow.mute{color:var(--faint)}
 .eyebrow.mute::before{background:var(--line-2)}
 .dir-ltr .eyebrow{letter-spacing:.16em}
-.dir-rtl .eyebrow{letter-spacing:0}
+.dir-rtl .eyebrow{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12.5px;font-weight:600}
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3.4vw,60px);
   align-items:end;padding-block-end:clamp(22px,3.4vh,38px);border-bottom:1px solid var(--line)}
-.head h2{font-family:var(--f-ar);font-weight:800;font-size:clamp(28px,4.1vw,54px);line-height:1.28;
-  margin-block-start:16px;letter-spacing:0;text-wrap:balance;max-width:22ch}
+.head h2{font-family:var(--f-ar);font-weight:800;font-size:clamp(26px,3.8vw,50px);line-height:1.44;
+  margin-block-start:14px;letter-spacing:0;max-width:20ch}
 [dir="ltr"] .head h2{font-family:var(--f-lat);font-weight:800;letter-spacing:-.02em;line-height:1.12}
 .head p,.lede,.sec-lede{color:var(--mut);font-size:clamp(14.5px,1.15vw,17px);line-height:1.85;max-width:none;
   padding-block-start:26px;text-wrap:pretty}
@@ -123,8 +123,10 @@ h1,h2,h3,h4,p{margin:0}
   aspect-ratio:1;background:radial-gradient(circle,rgba(28,105,255,.13),transparent 66%);pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,4vw,64px);align-items:center}
 .hero .tag{margin-block-end:clamp(18px,2.6vh,26px)}
-.hero h1{font-family:var(--f-ar);font-weight:900;font-size:clamp(34px,6vw,80px);line-height:1.22;letter-spacing:0}
-[dir="ltr"] .hero h1{font-family:var(--f-lat);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+/* Arabic display type needs real leading — Alexandria's ascenders/descenders collide below 1.4 */
+.hero h1{font-family:var(--f-ar);font-weight:900;font-size:clamp(32px,5.4vw,74px);line-height:1.46;letter-spacing:0}
+[dir="ltr"] .hero h1{font-family:var(--f-lat);font-weight:800;letter-spacing:-.03em;line-height:1.06}
+.hero h1 .ln{display:block}
 .hero h1 em{font-style:normal;color:var(--blue);position:relative}
 .hero h1 em::after{content:"";position:absolute;inset-inline:0;inset-block-end:.08em;height:.09em;background:var(--blue-t2);z-index:-1}
 .hero .role{display:flex;align-items:center;gap:12px;margin-block-start:clamp(16px,2.4vh,24px);
@@ -161,12 +163,15 @@ h1,h2,h3,h4,p{margin:0}
 
 .wall .badge{position:absolute;inset-block-start:-10px;inset-inline-end:2%;z-index:6;background:var(--blue);color:#fff;
   font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+[dir="rtl"] .wall .badge{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none}
 .ticker{margin-block-start:clamp(30px,5vh,56px);border-block:1px solid var(--line);overflow:hidden;padding-block:13px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.ticker .row{display:flex;gap:38px;width:max-content;animation:slide 42s linear infinite}
-.ticker span{display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--mut);white-space:nowrap}
-.ticker span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.55}
+.ticker .row{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);width:max-content;animation:slide 52s linear infinite}
+.ticker .lg{display:flex;align-items:center}
+.ticker .lg img{height:clamp(19px,2.1vw,27px);width:auto;max-width:150px;object-fit:contain;display:block}
+.ticker .lg::after{content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--blue);
+  opacity:.45;margin-inline-start:clamp(20px,2.4vw,34px)}
 @keyframes slide{to{transform:translateX(-50%)}}
 [dir="rtl"] .ticker .row{animation-name:slideR}
 @keyframes slideR{to{transform:translateX(50%)}}
@@ -239,8 +244,8 @@ h1,h2,h3,h4,p{margin:0}
 .plate{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:14px;display:flex;
   flex-direction:column;gap:10px;align-items:center;transition:transform .35s var(--e),box-shadow .35s,border-color .3s;text-align:center}
 .plate:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue-t2)}
-.plate .lg{width:100%;height:52px;display:grid;place-items:center}
-.plate .lg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.plate .lg{width:100%;height:52px;display:flex;align-items:center;justify-content:center}
+.plate .lg img{max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain;display:block}
 .plate .nm{font-size:12.5px;color:var(--ink-2);font-weight:500;line-height:1.4;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .plate .ct{font-family:var(--f-mono);font-size:10px;color:var(--faint);letter-spacing:.08em}
@@ -458,7 +463,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="M Designer">
     <img src="assets/brand/m-mark-blue.png" alt="شعار M Designer">
-    <span class="bt"><b data-ar="محمد المصري" data-en="Al-Masri">محمد المصري</b><i>M DESIGNER</i></span>
+    <span class="bt"><b data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</b><i>M DESIGNER</i></span>
   </a>
   <nav class="links" aria-label="التنقّل الرئيسي">
     <a href="#spot" data-ar="مختارات" data-en="Spotlight">مختارات</a>
@@ -480,7 +485,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   <a href="#brands"><span data-ar="العلامات" data-en="Brands">العلامات</span><span>03</span></a>
   <a href="#cv"><span data-ar="السيرة" data-en="Résumé">السيرة</span><span>04</span></a>
   <a href="#contact"><span data-ar="تواصل" data-en="Contact">تواصل</span><span>05</span></a>
-  <p class="foot">muhammedwork7623@gmail.com · <span data-ar="مكة المكرمة، السعودية" data-en="Mecca, Saudi Arabia">مكة المكرمة، السعودية</span></p>
+  <p class="foot">muhammedwork7623@gmail.com · <span data-ar="السعودية" data-en="Saudi Arabia">السعودية</span></p>
 </div>
 
 <main id="main">
@@ -488,7 +493,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   <section class="hero" id="top">
     <div class="shell hero-grid">
       <div>
-        <p class="eyebrow tag"><span class="ar-x">Graphic Designer · Mecca · Saudi Arabia</span></p>
+        <p class="eyebrow tag"><span data-ar="مصمم جرافيك · السعودية" data-en="Graphic Designer · Saudi Arabia">مصمم جرافيك · السعودية</span></p>
         <h1 id="heroH"></h1>
         <p class="role"><span class="dot"></span><span id="heroRole"></span></p>
         <p class="lede" id="heroLede"></p>
@@ -500,7 +505,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
         <div class="facts" id="facts"></div>
       </div>
       <div class="wall" id="wall" aria-label="نماذج من التصاميم">
-        <span class="badge mono">SELECTED ADS</span>
+        <span class="badge" data-ar="أعمال مختارة" data-en="SELECTED ADS">أعمال مختارة</span>
         <div class="proof p1" data-slot="0"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
         <div class="proof p2" data-slot="1"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
         <div class="proof p3" data-slot="2"><img alt="" width="1720" height="1720"><div class="cap"><b></b><i class="num"></i></div></div>
@@ -514,7 +519,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   <section class="sec spot" id="spot">
     <div class="shell">
       <div class="head rv">
-        <div><p class="eyebrow"><span class="ar-x">SPOTLIGHT</span></p><h2 data-ar="أربعة أعمال، نظرة أقرب" data-en="Four campaigns, up close">أربعة أعمال، نظرة أقرب</h2></div>
+        <div><p class="eyebrow"><span data-ar="مختارات" data-en="SPOTLIGHT">مختارات</span></p><h2 data-ar="أربعة أعمال، نظرة أقرب" data-en="Four campaigns, up close">أربعة أعمال، نظرة أقرب</h2></div>
         <p data-ar="اخترت أربعة أعمال تُظهر المنهج كاملًا: الجملة العربية أولًا، ثم المنتج داخل الكادر، ثم لون العلامة الذي يقود الخلفية. اضغط أي اسم لتنتقل بين الأعمال." data-en="Four campaigns that show the whole method: the Arabic line first, then the product inside the frame, then the brand colour driving the background. Click any name to move between them.">اخترت أربعة أعمال تُظهر المنهج كاملًا: الجملة العربية أولًا، ثم المنتج داخل الكادر، ثم لون العلامة الذي يقود الخلفية. اضغط أي اسم لتنتقل بين الأعمال.</p>
       </div>
       <div class="spot-grid" style="padding-block-start:clamp(26px,4vh,44px)">
@@ -533,7 +538,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   <section class="sec" id="work">
     <div class="shell">
       <div class="head rv">
-        <div><p class="eyebrow"><span class="ar-x">ALL WORK</span></p><h2 data-ar="كل التصاميم في مكان واحد" data-en="Every ad, in one place">كل التصاميم في مكان واحد</h2></div>
+        <div><p class="eyebrow"><span data-ar="كل الأعمال" data-en="ALL WORK">كل الأعمال</span></p><h2 data-ar="كل التصاميم في مكان واحد" data-en="Every ad, in one place">كل التصاميم في مكان واحد</h2></div>
         <p data-ar="تصفّى حسب المجال أو ابحث باسم العلامة. كل تصميم يفتح كبروفة كاملة الحجم مع مقاسه الأصلي وكل نسخ الحملة — بلا قصّ ولا اقتطاع." data-en="Filter by field or search the brand. Every design opens as a full-size proof with its native resolution and every campaign size — never cropped.">تصفّى حسب المجال أو ابحث باسم العلامة. كل تصميم يفتح كبروفة كاملة الحجم مع مقاسه الأصلي وكل نسخ الحملة — بلا قصّ ولا اقتطاع.</p>
       </div>
       <div class="tools-row">
@@ -553,7 +558,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   <section class="sec tight" id="brands">
     <div class="shell">
       <div class="head rv">
-        <div><p class="eyebrow"><span class="ar-x">CLIENT MARKS</span></p><h2 data-ar="العلامات التجارية في الأعمال" data-en="The brands behind the work">العلامات التجارية في الأعمال</h2></div>
+        <div><p class="eyebrow"><span data-ar="علامات العملاء" data-en="CLIENT MARKS">علامات العملاء</span></p><h2 data-ar="العلامات التجارية في الأعمال" data-en="The brands behind the work">العلامات التجارية في الأعمال</h2></div>
         <p data-ar="أكثر من 35 علامة تجارية في السعودية والخليج صممت لها إعلانات. اضغط أي بطاقة لعرض أعمالها وحدها." data-en="35+ brands across Saudi Arabia and the Gulf. Click any plate to see only its work.">أكثر من 35 علامة تجارية في السعودية والخليج صممت لها إعلانات. اضغط أي بطاقة لعرض أعمالها وحدها.</p>
       </div>
       <div class="wall-grid" id="plates"></div>
@@ -566,7 +571,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
     <div class="shell">
       <div class="cv-id">
         <div>
-          <p class="eyebrow"><span class="ar-x">RÉSUMÉ</span></p>
+          <p class="eyebrow"><span data-ar="السيرة الذاتية" data-en="RÉSUMÉ">السيرة الذاتية</span></p>
           <h2 data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</h2>
           <p class="sub" id="cvSub"></p>
           <p class="bio" id="cvBio"></p>
@@ -614,18 +619,18 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
           <ul class="faq" id="faqList"></ul>
         </section>
       </div>
-      <p class="print-only" style="margin-block-start:14pt;font-size:9.5pt;color:#444">muhammedwork7623@gmail.com · Mecca, Saudi Arabia · behance.net/M_Designer_Original</p>
+      <p class="print-only" style="margin-block-start:14pt;font-size:9.5pt;color:#444">muhammedwork7623@gmail.com · Saudi Arabia · behance.net/M_Designer_Original</p>
     </div>
   </section>
 
   <!-- ============ CONTACT ============ -->
   <section class="sec contact" id="contact">
     <div class="shell">
-      <p class="eyebrow"><span class="ar-x">AVAILABLE FOR WORK</span></p>
+      <p class="eyebrow"><span data-ar="متاح للعمل" data-en="AVAILABLE FOR WORK">متاح للعمل</span></p>
       <h2 data-ar="لنصنع إعلانًا يوقف الإصبع." data-en="Let's make an ad that stops the thumb.">لنصنع إعلانًا يوقف الإصبع.</h2>
       <p data-ar="أرسل تفاصيل المشروع أو الوصف الوظيفي على بريدي، وأرد عليك خلال يوم عمل. تفضّل البريد كقناة أساسية — هو الأسرع والأدق." data-en="Send the brief or the job description to my email; I reply within one working day. Email is the primary channel — fastest and clearest.">أرسل تفاصيل المشروع أو الوصف الوظيفي على بريدي، وأرد عليك خلال يوم عمل. تفضّل البريد كقناة أساسية — هو الأسرع والأدق.</p>
       <div class="cta">
-        <a class="btn solid" href="mailto:muhammedwork7623@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h18v11H3z"/><path d="m3 7 9 6 9-6"/></svg><span>muhammedwork7623@gmail.com</span></a>
+        <a class="btn solid" href="mailto:muhammedwork7623@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h18v11H3z"/><path d="m3 7 9 6 9-6"/></svg><span data-ar="راسلني بالبريد" data-en="Email me">راسلني بالبريد</span></a>
         <a class="btn line" href="https://www.behance.net/M_Designer_Original" target="_blank" rel="noopener">Behance</a>
         <a class="btn line" href="index.html" data-ar="النسخة الأساسية" data-en="Main site">النسخة الأساسية</a>
       </div>
@@ -643,7 +648,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
       <a href="#cv" data-ar="السيرة" data-en="Résumé">السيرة</a>
       <a href="mailto:muhammedwork7623@gmail.com">muhammedwork7623@gmail.com</a>
     </nav>
-    <span class="mono">© <span id="yr">2026</span> · <span data-ar="مكة المكرمة، السعودية" data-en="Mecca, Saudi Arabia">مكة المكرمة، السعودية</span></span>
+    <span class="mono">© <span id="yr">2026</span> · <span data-ar="السعودية" data-en="Saudi Arabia">السعودية</span></span>
   </div>
 </footer>
 
@@ -674,8 +679,8 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   </div>
 </dialog>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/cv.js"></script>
+<script src="assets/js/data.js?v=a6539266"></script>
+<script src="assets/js/cv.js?v=e0be8314"></script>
 <script>
 (function(){
 "use strict";
@@ -764,9 +769,13 @@ function renderWall(){
   },3400);
 }
 function renderTicker(){
-  var names=[];
-  W.forEach(function(w){if(names.indexOf(w.brand[state.lang])<0)names.push(w.brand[state.lang])});
-  var html=names.map(function(n){return '<span>'+esc(n)+'</span>'}).join("");
+  /* the marquee shows the actual client marks, in their official colours */
+  var seen={},out=[];
+  W.forEach(function(w){var k=w.brand.en;if(seen[k])return;seen[k]=1;
+    var src=logoFile(k);if(!src)return;
+    out.push('<span class="lg"><img src="'+src+'" alt="" loading="eager" decoding="async"></span>');
+  });
+  var html=out.join("");
   $("#ticker").innerHTML=html+html;
 }
 
@@ -853,8 +862,9 @@ function renderPlates(){
   var keys=Object.keys(m).sort(function(a,b){return m[b].n-m[a].n||m[a].ar.localeCompare(m[b].ar,"ar")});
   $("#plates").innerHTML=keys.map(function(k){
     var b=m[k], src=logoFile(k);
-    var inner=src?'<img src="'+src+'" alt="'+esc(b.en)+'" loading="lazy" decoding="async">'
-      :'<span style="font-family:var(--f-lat);font-weight:700;font-size:15px">'+esc(b.en)+'</span>';
+    var nm=state.lang==="ar"?b.ar:b.en;
+    var inner=src?'<img src="'+src+'" alt="'+esc(nm)+'" loading="lazy" decoding="async">'
+      :'<span style="font-family:'+(state.lang==="ar"?"var(--f-body)":"var(--f-lat)")+';font-weight:700;font-size:15px">'+esc(nm)+'</span>';
     return '<button class="plate rv" data-i="'+b.i+'" type="button"><span class="lg">'+inner+'</span>'+
       '<span class="nm">'+esc(state.lang==="ar"?b.ar:b.en)+'</span>'+
       '<span class="ct num">'+b.n+' '+esc(T("brands.count",state.lang==="ar"?"تصميم":"ads"))+'</span></button>';
@@ -873,7 +883,8 @@ function renderPlates(){
 /* ============ CV ============ */
 function renderCV(){
   var ar=state.lang==="ar";
-  $("#heroH").innerHTML=T("hero.line1","")+"<br>"+T("hero.line2","");
+  $("#heroH").innerHTML='<span class="ln">'+T("hero.line1","")+"</span>"+
+    '<span class="ln">'+T("hero.line2","")+"</span>";
   $("#heroRole").textContent=T("about.spec.role.v",ar?"مصمم جرافيك · إعلانات السوشيال ميديا":"Graphic designer · social ads");
   $("#heroLede").textContent=T("hero.lede");
   $("#cvSub").textContent=T("about.spec.role.v")+" · "+T("about.spec.loc.v");
@@ -958,7 +969,6 @@ function applyLang(){
   document.body.classList.toggle("dir-rtl",ar);
   document.body.classList.toggle("dir-ltr",!ar);
   $$("[data-ar]").forEach(function(e){e.innerHTML=ar?e.getAttribute("data-ar"):e.getAttribute("data-en")});
-  $$(".ar-x").forEach(function(e){e.textContent=e.textContent}); /* latin labels stay latin */
   $("#langBtn").textContent=ar?"EN":"AR";
   $("#q").setAttribute("placeholder",T("work.search",ar?"ابحث باسم العلامة…":"Search the brand…"));
   $("#q").setAttribute("aria-label",T("work.search",ar?"ابحث":"Search"));

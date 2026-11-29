@@ -30,7 +30,7 @@ n_brands = len(brands)
 
 HEAD = f"""# Muhammad Al-Masri — محمد المصري
 
-> Graphic designer in Mecca, Saudi Arabia, specialising in Arabic social media advertising design. {n_works} advertising designs delivered for {n_brands} brands across {SECTORS_LOWER}. Available for a full-time role, freelance projects and remote work.
+> Graphic designer in Saudi Arabia, specialising in Arabic social media advertising design. {n_works} advertising designs delivered for {n_brands} brands across {SECTORS_LOWER}. Available for a full-time role, freelance projects and remote work.
 
 Language coverage: Arabic (native, primary) and English. The site is Arabic-first with `dir="rtl"` and an instant English toggle at `{BASE}?lang=en`.
 
@@ -38,7 +38,7 @@ Language coverage: Arabic (native, primary) and English. The site is Arabic-firs
 
 - Name: Muhammad Al-Masri (Arabic: محمد المصري)
 - Role: Graphic Designer & Social Advertising Designer — مصمم جرافيك & إعلانات السوشيال ميديا
-- Location: Mecca, Saudi Arabia
+- Location: Saudi Arabia
 - Email: {EMAIL}
 - Availability: open to full-time employment, freelance ad design, and remote work
 - Behance: https://www.behance.net/M_Designer_Original
