@@ -180,16 +180,23 @@ h1,h2,h3,h4,p{margin:0}
 [dir="rtl"] .sbar i{transform-origin:right center}
 .sbar i.run{animation:prog var(--dw,5200ms) linear forwards}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.snav{position:absolute;inset-block-start:calc(50% - 46px);transform:translateY(-50%);z-index:7;width:40px;height:40px;
+/* --lab is the caption bar height, measured in JS: the arrows must sit on the centre of
+   the artwork, not on the centre of the card (which would be ~30px too low). */
+.snav{position:absolute;inset-block:0 var(--lab,62px);margin-block:auto;z-index:7;width:40px;height:40px;
   border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(11,18,38,.45);backdrop-filter:blur(8px);
   color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .3s}
 .slider:hover .snav,.slider:focus-within .snav{opacity:1}
+/* one on each edge; without these the two buttons collapse onto the same auto position */
+.snav.prev{inset-inline-start:14px}
+.snav.next{inset-inline-end:14px}
+/* RTL reads right-to-left, so "previous" points right and "next" points left */
+[dir="rtl"] .snav svg{transform:scaleX(-1)}
 .snav:hover{background:var(--blue);border-color:var(--blue)}
 .snav svg{width:16px;height:16px}
 .sdots{display:flex;justify-content:center;gap:7px;margin-block-start:16px;flex-wrap:wrap}
-.sdots button{width:22px;height:4px;border-radius:999px;border:0;background:var(--line-2);cursor:pointer;
+.sdots button{width:22px;height:5px;border-radius:999px;border:0;background:var(--line-2);cursor:pointer;
   padding:0;transition:background .3s,width .3s}
-.sdots button:hover{background:var(--line-2)}
+.sdots button:hover{background:var(--faint)}
 .sdots button[aria-selected="true"]{background:var(--blue);width:34px}
 @media (hover:none){.snav{opacity:1;width:34px;height:34px}}
 
@@ -566,7 +573,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
     <img src="assets/brand/m-mark-blue.png" alt="شعار M Designer">
     <span class="bt"><b data-ar="محمد المصري" data-en="Muhammad Al-Masri">محمد المصري</b><i>M DESIGNER</i></span>
   </a>
-  <nav class="links" aria-label="التنقّل الرئيسي">
+  <nav class="links" data-ar-label="التنقّل الرئيسي" data-en-label="Main navigation" aria-label="التنقّل الرئيسي">
     <a href="#spot" data-ar="مختارات" data-en="Spotlight">مختارات</a>
     <a href="#work" data-ar="الأعمال" data-en="Work">الأعمال</a>
     <a href="#brands" data-ar="العلامات" data-en="Brands">العلامات</a>
@@ -574,13 +581,13 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
     <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
   </nav>
   <div class="act">
-    <button class="lang" id="langBtn" aria-label="تبديل اللغة">EN</button>
+    <button class="lang" id="langBtn" data-ar-label="تبديل اللغة" data-en-label="Switch language" aria-label="تبديل اللغة">EN</button>
     <a class="btn solid" href="mailto:muhammedwork7623@gmail.com" data-ar="راسلني بالبريد" data-en="Email me">راسلني بالبريد</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="فتح القائمة"><i></i><i></i></button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" data-ar-label="فتح القائمة" data-en-label="Open menu" aria-label="فتح القائمة"><i></i><i></i></button>
   </div>
 </header>
 
-<div class="sheet" id="sheet" data-open="false" aria-label="القائمة">
+<div class="sheet" id="sheet" data-open="false" data-ar-label="القائمة" data-en-label="Menu" aria-label="القائمة">
   <a href="#spot"><span data-ar="مختارات" data-en="Spotlight">مختارات</span><span>01</span></a>
   <a href="#work"><span data-ar="الأعمال" data-en="Work">الأعمال</span><span>02</span></a>
   <a href="#brands"><span data-ar="العلامات" data-en="Brands">العلامات</span><span>03</span></a>
@@ -605,17 +612,17 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
         </div>
         <div class="facts" id="facts"></div>
       </div>
-      <div class="slider" id="heroSlider" aria-roledescription="carousel" aria-label="نماذج من التصاميم">
+      <div class="slider" id="heroSlider" aria-roledescription="carousel" data-ar-label="نماذج من التصاميم" data-en-label="Design samples" aria-label="نماذج من التصاميم">
         <span class="badge" data-ar="أعمال مختارة" data-en="SELECTED ADS">أعمال مختارة</span>
         <div class="frame">
           <div class="slides" id="sSlides"></div>
           <div class="sbar"><i id="sProg"></i></div>
-          <button class="snav prev" id="sPrev" type="button" data-ar="التصميم السابق" data-en="Previous design" aria-label="التصميم السابق">
+          <button class="snav prev" id="sPrev" type="button" data-ar-label="التصميم السابق" data-en-label="Previous design" aria-label="التصميم السابق">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="snav next" id="sNext" type="button" data-ar="التصميم التالي" data-en="Next design" aria-label="التصميم التالي">
+          <button class="snav next" id="sNext" type="button" data-ar-label="التصميم التالي" data-en-label="Next design" aria-label="التصميم التالي">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="sdots" id="sDots" role="tablist" aria-label="اختيار تصميم"></div>
+        <div class="sdots" id="sDots" role="tablist" data-ar-label="اختيار تصميم" data-en-label="Choose a design" aria-label="اختيار تصميم"></div>
       </div>
     </div>
     <div class="ticker" aria-hidden="true"><div class="row" id="ticker"></div></div>
@@ -649,12 +656,12 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
       </div>
       <div class="tools-row">
         <label class="search">
-          <input id="q" type="search" autocomplete="off" aria-label="بحث">
+          <input id="q" type="search" autocomplete="off" data-ar-label="بحث" data-en-label="Search" aria-label="بحث">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
         </label>
         <p class="showing" id="showing" aria-live="polite">—</p>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="تصفية المجالات"></div>
+      <div class="chips" id="chips" role="group" data-ar-label="تصفية المجالات" data-en-label="Filter fields" aria-label="تصفية المجالات"></div>
       <div class="masonry" id="masonry"></div>
       <div class="empty" id="empty" hidden></div>
     </div>
@@ -759,7 +766,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 </footer>
 
 <dialog class="lb" id="lb" aria-modal="true" aria-labelledby="lbH">
-  <button class="lb-x" id="lbX" aria-label="إغلاق">✕</button>
+  <button class="lb-x" id="lbX" data-ar-label="إغلاق" data-en-label="Close" aria-label="إغلاق">✕</button>
   <div class="lb-in">
     <div class="lb-stage" id="lbStage"></div>
     <div class="lb-bar">
@@ -775,9 +782,9 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
       <div class="variants" id="lbVars"></div>
       <div class="lb-foot">
         <div class="lb-nav">
-          <button id="lbPrev" aria-label="السابق">→</button>
+          <button id="lbPrev" data-ar-label="السابق" data-en-label="Previous" aria-label="السابق">→</button>
           <span class="lb-ix" id="lbIx">—</span>
-          <button id="lbNext" aria-label="التالي">←</button>
+          <button id="lbNext" data-ar-label="التالي" data-en-label="Next" aria-label="التالي">←</button>
         </div>
         <a class="lb-be" id="lbBe" href="#" target="_blank" rel="noopener" hidden>Behance ↗</a>
       </div>
@@ -909,6 +916,8 @@ function renderSlider(){
   goSlide(si,false);
   restartTimer();
   preloadRest();
+  var cap=$('#sSlides .slide.on .cap'), fr=$('.slider .frame');
+  if(cap&&fr)fr.style.setProperty("--lab",cap.offsetHeight+"px");
 }
 $("#sPrev").addEventListener("click",function(){goSlide(si-1,true)});
 $("#sNext").addEventListener("click",function(){goSlide(si+1,true)});
@@ -1123,6 +1132,9 @@ function applyLang(){
   document.body.classList.toggle("dir-rtl",ar);
   document.body.classList.toggle("dir-ltr",!ar);
   $$("[data-ar]").forEach(function(e){e.innerHTML=ar?e.getAttribute("data-ar"):e.getAttribute("data-en")});
+  /* labels that live in an attribute, for elements whose content is markup (icons) */
+  $$("[data-ar-label]").forEach(function(e){
+    e.setAttribute("aria-label",ar?e.getAttribute("data-ar-label"):e.getAttribute("data-en-label"))});
   $("#langBtn").textContent=ar?"EN":"AR";
   $("#q").setAttribute("placeholder",T("work.search",ar?"ابحث باسم العلامة…":"Search the brand…"));
   $("#q").setAttribute("aria-label",T("work.search",ar?"ابحث":"Search"));
