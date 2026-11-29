@@ -423,8 +423,11 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
    "+" or a colon to the wrong side of the word.
    ============================================================ */
 @media print{
+  /* @page is injected per direction by setPageRule() in applyLang: Chrome prints an
+     RTL sheet ~2mm toward the inline end compared with the CSS box, so the Arabic page
+     needs an asymmetric margin to land at 14mm on both sides while LTR does not. */
   @page{size:A4;margin:13mm 14mm}
-  html,body{background:#fff!important;color:#000!important;font-size:9.1pt;line-height:1.5;overflow:visible}
+  html,body{background:#fff!important;color:#000!important;font-size:9.6pt;line-height:1.55;overflow:visible}
   .nav,.sheet,.skip,.hero,.ticker,.spot,#work,#brands,.contact,footer,.lb,.tools-row,.chips,.masonry,
   .wall-grid,.note,#cv .cta,.bio2,.pull,.cv-id .eyebrow{display:none!important}
   .shell{max-width:none;padding:0}
@@ -436,70 +439,85 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 
   /* --- masthead: name, role, one contact line, then the field table --- */
   .cv-id{display:block;border-bottom:1.4pt solid #000;padding-block-end:7pt}
-  .cv-id h2{font-size:23pt;line-height:1.05;margin:0;font-weight:800}
-  .cv-id .sub{margin-block-start:3pt;font-size:10pt;font-weight:600;color:#000!important}
-  .cv-id .bio{margin-block-start:6pt;font-size:8.5pt;line-height:1.5;max-width:none;text-align:justify;
-    text-align-last:start;hyphens:auto}
+  .cv-id h2{font-size:25pt;line-height:1.05;margin:0;font-weight:800}
+  .cv-id .sub{margin-block-start:4pt;font-size:11pt;font-weight:600;color:#000!important}
+  .cv-id .bio{margin-block-start:7pt;font-size:9pt;line-height:1.6;max-width:none}
   .cv-id>div:last-child{margin-block-start:8pt}
   .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0;margin:0}
   .spec div{background:transparent!important;border:0;border-top:.4pt solid #bbb;
-    padding:3.5pt 8pt 3.5pt 0}
-  .spec dt{font-size:6.6pt;letter-spacing:.13em;text-transform:uppercase;color:#777!important}
-  .spec dd{margin:1.5pt 0 0;font-size:8.3pt;font-weight:600;line-height:1.35;color:#000!important}
+    padding:4.5pt 9pt 4.5pt 0}
+  .spec dt{font-size:6.9pt;letter-spacing:.13em;text-transform:uppercase;color:#666!important}
+  .spec dd{margin:2pt 0 0;font-size:9pt;font-weight:600;line-height:1.4;color:#000!important}
   [dir="rtl"] .spec dt{text-transform:none;letter-spacing:0;font-size:7.6pt;font-weight:600}
 
   /* --- body: skills span the page, then method and tools sit in two equal columns,
          so no paragraph runs 180mm across the sheet --- */
   .cv-cols,.wide{display:block;border:0}
   .cv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16pt;align-items:start}
-  .cv-cols>section{background:transparent!important;padding:0;margin-block-start:10pt;break-inside:avoid}
+  .cv-cols>section{background:transparent!important;padding:0;margin-block-start:13pt;break-inside:avoid}
   .cv-cols>section:first-child{grid-column:1/-1}
-  .wide>section{background:transparent!important;padding:0;margin-block-start:10pt;break-inside:avoid}
+  .wide>section{background:transparent!important;padding:0;margin-block-start:13pt;break-inside:avoid}
   .wide>section:last-child,.no-print{display:none!important}
-  .cv-cols .kicker,.wide .kicker{display:block;font-size:7.4pt;font-weight:700;letter-spacing:.15em;
-    text-transform:uppercase;color:#000!important;border-bottom:.5pt solid #000;padding-block-end:2.5pt;
-    margin-block-end:5pt;margin-block-start:0!important}
-  .cv-cols>section:nth-child(2),.cv-cols>section:nth-child(3),.wide>section:first-child{margin-block-start:12pt}
+  .cv-cols .kicker,.wide .kicker{display:block;font-size:7.6pt;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:#000!important;border-bottom:.6pt solid #000;padding-block-end:3pt;
+    margin-block-end:6pt;margin-block-start:0!important}
+  .cv-cols>section:nth-child(2),.cv-cols>section:nth-child(3),.wide>section:first-child{margin-block-start:14pt}
   [dir="rtl"] .cv-cols .kicker,[dir="rtl"] .wide .kicker{letter-spacing:0;text-transform:none;
     font-size:9.6pt;font-weight:800}
   .cv-cols h3,.wide h3{display:none}
-  .cv-cols p,.wide p{font-size:8.1pt;line-height:1.45;margin-block-start:2pt}
+  .cv-cols p,.wide p{font-size:8.6pt;line-height:1.5;margin-block-start:2.5pt}
+  /* English copy is longer than the Arabic; trim the measure so the sheet still lands on
+     one A4 page instead of spilling a near-empty second one. */
+  /* English copy runs longer than the Arabic; tighten the sheet so it still fits one page */
+  [dir="ltr"] body{font-size:8.9pt;line-height:1.48}
+  [dir="ltr"] .cv-id h2{font-size:22pt}
+  [dir="ltr"] .cv-id .sub{font-size:10pt}
+  [dir="ltr"] .cv-id .bio{font-size:8.3pt;line-height:1.48}
+  [dir="ltr"] .spec dd{font-size:8.5pt}
+  [dir="ltr"] .spec div{padding:3.6pt 8pt 3.6pt 0}
+  [dir="ltr"] .cv-cols>section,[dir="ltr"] .wide>section{margin-block-start:11pt}
+  [dir="ltr"] .cv-cols p,[dir="ltr"] .wide p{font-size:8pt;line-height:1.42}
+  [dir="ltr"] .steps b,[dir="ltr"] .path b{font-size:8.8pt}
+  [dir="ltr"] .steps li,[dir="ltr"] .steps li.plain{padding-block:3.4pt}
+  [dir="ltr"] .path li{padding-block:3pt}
+  [dir="ltr"] .tags span{font-size:8.4pt}
+  [dir="ltr"] .print-only{margin-block-start:10pt}
 
   /* --- skills as a compact wrapped list, not buttons --- */
   .tags{margin-block-start:0;gap:0 8pt;display:flex;flex-wrap:wrap}
-  .tags span{border:0!important;padding:0;font-size:8.4pt;font-weight:500;position:relative}
+  .tags span{border:0!important;padding:0;font-size:9pt;font-weight:500;position:relative}
   .tags span+span::before{content:"·";position:absolute;inset-inline-start:-6pt;color:#999}
   #fieldTags{display:none}
 
   /* --- numbered method steps --- */
   .steps{counter-reset:st;margin-block-start:1pt}
-  .steps li{padding-block:3pt;padding-inline-start:19pt;border-block-start:.4pt dotted #bbb!important;
+  .steps li{padding-block:5pt;padding-inline-start:20pt;border-block-start:.4pt solid #ddd!important;
     break-inside:avoid}
   .steps li:first-child{border-top:0}
   .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;
     inset-block-start:3.6pt;font-size:7.4pt;color:#777!important;font-family:var(--f-mono)}
   .steps li.plain{padding-inline-start:0}
   [dir="rtl"] .steps li::before{font-family:var(--f-mono)}
-  .steps b{font-size:9pt;display:block}
+  .steps b{font-size:9.6pt;display:block;font-weight:700}
   .steps p{font-size:8.1pt;line-height:1.42}
 
-  /* --- tools: name ······ experience (leader sits between, not after) --- */
-  .steps li.plain{padding-block:3.5pt}
-  .tl-r{display:flex;align-items:baseline;gap:6pt;border-bottom:0}
-  .tl-r b{order:1;flex:0 0 auto}
-  .tl-r::after{content:"";order:2;flex:1 1 auto;min-width:10pt;border-bottom:.4pt dotted #bbb;
-    transform:translateY(-2pt)}
-  .tl-r i{order:3;flex:0 0 auto;font-style:normal;font-size:8pt;color:#555!important;white-space:nowrap}
+  /* --- tools: name on one side, experience flush on the other. A grid with
+         minmax(0,1fr) lets the name wrap instead of pushing the row off the sheet --- */
+  .steps li.plain{padding-block:5pt}
+  .tl-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8pt;align-items:baseline;border-bottom:0}
+  .tl-r b{grid-column:1;min-width:0}
+  .tl-r::after{content:none}
+  .tl-r i{grid-column:2;font-style:normal;font-size:8.6pt;color:#444!important;white-space:nowrap}
 
   /* --- path: year in a fixed rail, one line per year --- */
-  .path li{grid-template-columns:34pt minmax(0,1fr);gap:8pt;padding-block:2.6pt;
-    border-block-start:.4pt dotted #bbb!important;break-inside:avoid}
+  .path li{grid-template-columns:36pt minmax(0,1fr);gap:9pt;padding-block:4.4pt;
+    border-block-start:.4pt solid #ddd!important;break-inside:avoid}
   .path li:first-child{border-top:0}
   .path p{display:none}
-  .path b{font-size:8.7pt;font-weight:600}
-  .path .yr{font-size:8.2pt;font-weight:700;color:#000!important;padding-block-start:0}
+  .path b{font-size:9.3pt;font-weight:600}
+  .path .yr{font-size:9pt;font-weight:700;color:#000!important;padding-block-start:0}
 
-  .print-only{display:block!important;margin-block-start:9pt;font-size:8.2pt;color:#333!important;
+  .print-only{display:block!important;margin-block-start:12pt;font-size:8.8pt;color:#333!important;
     border-top:1.4pt solid #000;padding-block-start:5pt;letter-spacing:.01em}
   h2{break-after:avoid}
 }
@@ -729,7 +747,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 </dialog>
 
 <script src="assets/js/data.js?v=a6539266"></script>
-<script src="assets/js/cv.js?v=6f4e7599"></script>
+<script src="assets/js/cv.js?v=7072a4ff"></script>
 <script>
 (function(){
 "use strict";
@@ -743,6 +761,16 @@ var LIGHT=["al-adnan.png","al-musafir.png","al-romansia.png","aseer-time.png","b
   "cake-house.png","centrepoint.png","jahez.png","kinza.png","mazaaq.png","pizza-offers.png","saudia.png",
   "takohat.png","vimto.png"];
 var state={lang:localStorage.getItem("mdv2-lang")||"ar",cat:"all",q:""};
+/* Chrome's RTL print offset: give the Arabic page the asymmetric margin that lands the
+   ink at 14mm both sides, and the plain symmetric one to English. */
+function setPageRule(ar){
+  var css="";
+  document.querySelectorAll("[data-page]").forEach(function(n){css+=n.textContent});
+  var st=document.getElementById("pageRule")||document.createElement("style");
+  st.id="pageRule"; st.setAttribute("data-page","");
+  st.textContent="@page{size:A4;margin:"+(ar?"13mm 12mm 13mm 16mm":"13mm 14mm")+"}"+css;
+  if(!st.parentNode)document.head.appendChild(st);
+}
 function T(k,f){var v=(CV[state.lang]||{})[k];return (v==null||v==="")?(f||""):v}
 /* official logo, never hue-inverted. The light/ set only replaces white ink with dark ink. */
 function logoFile(en){var b=BR[en];if(!b)return null;
@@ -1014,7 +1042,7 @@ function stepWork(dir){
 function applyLang(){
   var ar=state.lang==="ar";
   document.documentElement.lang=ar?"ar":"en";
-  document.documentElement.dir=ar?"rtl":"ltr";
+  document.documentElement.dir=ar?"rtl":"ltr"; setPageRule(ar);
   document.body.classList.toggle("dir-rtl",ar);
   document.body.classList.toggle("dir-ltr",!ar);
   $$("[data-ar]").forEach(function(e){e.innerHTML=ar?e.getAttribute("data-ar"):e.getAttribute("data-en")});
