@@ -1,17 +1,17 @@
 /* ============================================================
    M Designer — portfolio design system
-   Identity anchor: the designer's own mark, #286BF8, on a
+   Identity anchor: the designer's own mark, #105EFE, on a
    paper workspace with a dark review stage for the artwork.
    ============================================================ */
 
 /* ---------- tokens ---------- */
 :root {
   /* brand */
-  --blue: #286bf8;
-  --blue-strong: #1852d1;
-  --blue-soft: #5b93ff;
-  --blue-wash: #dce8ff;
-  --blue-glow: rgba(40, 107, 248, 0.35);
+  --blue: #105efe;
+  --blue-strong: #0c4de0;
+  --blue-soft: #5e9bff;
+  --blue-wash: #e1eaff;
+  --blue-glow: rgba(16, 94, 254, 0.35);
 
   /* stage (dark surface the artwork is reviewed on) */
   --stage: #080d1c;
@@ -268,11 +268,11 @@ ul, ol { padding: 0; list-style: none; }
   position: relative; background: var(--stage); border-radius: var(--r3);
   padding: clamp(18px, 2.6vw, 34px); box-shadow: var(--sh-2);
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px);
-  isolation: isolate;
+  align-items: start; isolation: isolate;
 }
 .board::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(120% 90% at 12% 0%, rgba(40, 107, 248, 0.22), transparent 58%);
+  background: radial-gradient(120% 90% at 12% 0%, rgba(16, 94, 254, 0.22), transparent 58%);
   z-index: 2;
 }
 .board-tag {
@@ -282,8 +282,10 @@ ul, ol { padding: 0; list-style: none; }
   letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px;
 }
 [dir="rtl"] .board-tag { font-family: var(--f-body); letter-spacing: 0; text-transform: none; }
-.board .tile { position: relative; border-radius: var(--r2); overflow: hidden; background: var(--stage-2); }
-.board .tile img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; display: block; }
+.board .tile { position: relative; border-radius: var(--r2); overflow: hidden; background: var(--stage-2);
+  padding: 6px; }
+.board .tile img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block;
+  border-radius: calc(var(--r2) - 3px); }
 .board .tile:nth-child(1) { transform: rotate(-1.4deg) translateY(6px); }
 .board .tile:nth-child(2) { transform: rotate(1.1deg); }
 .board .tile:nth-child(3) { transform: rotate(0.8deg) translateY(-4px); }

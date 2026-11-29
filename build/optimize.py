@@ -2,9 +2,10 @@
 """Web asset pipeline: strip metadata, emit responsive JPEG + WebP at two sizes."""
 import os, json, io, sys
 from PIL import Image, ImageOps
+import io
 
 SRC = r"C:\Users\M Deisgner\Pictures\Pictures Photoshop\Designs"
-LOGO_SRC = r"C:\Users\M Deisgner\Pictures\Pictures illustrator\Wallpapers & Profiles"
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "site")
 FULL_LONG, THUMB_LONG = 1720, 720
@@ -60,36 +61,75 @@ for work in man["works"]:
 
 json.dump(assets, open("assets.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-# --- personal logo lockups (transparent, trimmed, recoloured from the blue originals) ---
+# --- personal brand mark (the blue ribbon M, delivered in sources/brand) ---
+# The mark is a GRADIENT, so it is never flattened to one colour: the blue copy keeps
+# its original ink, and the white/ink copies are luminance-mapped monochrome versions,
+# which is the standard single-colour treatment for a gradient logo.
+BRAND_SRC = os.path.join(ROOT, "sources", "brand", "m-mark-azraq.png")
 os.makedirs(os.path.join(OUT, "assets", "brand"), exist_ok=True)
-BLUE = (40, 107, 248)  # #286BF8, sampled from the source artwork
-VARIANTS = {"blue": BLUE, "white": (255, 255, 255), "ink": (17, 19, 24)}
-SOURCES = {"lockup": "موقع شعار بس كل الأوان أزرق M Designer.png", "mark": "أزرق موقع شعار M-01.png"}
 
 
-def recolour(path, colour, max_px=1200):
-    im = Image.open(path).convert("RGBA")
-    r, g, b, a = im.split()
-    solid = Image.new("RGBA", im.size, colour + (255,))
-    out = Image.composite(solid, Image.new("RGBA", im.size, (0, 0, 0, 0)), a)
+def _trim_square(im, pad_frac=0.055):
+    a = im.split()[3]
     box = a.getbbox()
-    if box:
-        pad = 12
-        box = (max(0, box[0] - pad), max(0, box[1] - pad), min(im.size[0], box[2] + pad), min(im.size[1], box[3] + pad))
-        out = out.crop(box)
-    out.thumbnail((max_px, max_px), Image.LANCZOS)
+    if not box:
+        return im
+    arr = __import__("numpy").array(im)
+    keep = arr[..., 3] > 8
+    ys, xs = __import__("numpy").nonzero(keep)
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    cw, ch = x1 - x0, y1 - y0
+    crop = im.crop((x0, y0, x1, y1))
+    pad = int(max(cw, ch) * pad_frac)
+    side = max(cw, ch) + 2 * pad
+    out = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    out.paste(crop, ((side - cw) // 2, (side - ch) // 2), crop.split()[3])
     return out
 
 
-for kind, fname in SOURCES.items():
-    for name, colour in VARIANTS.items():
-        img = recolour(os.path.join(LOGO_SRC, fname), colour, 1400 if kind == "lockup" else 900)
-        p = os.path.join(OUT, "assets", "brand", f"m-{kind}-{name}.png")
-        img.save(p, "PNG", optimize=True)
-        print(f"logo m-{kind}-{name}", img.size, round(os.path.getsize(p) / 1024, 1), "KB")
+def _mono(im, rgb):
+    """Map the mark's own luminance onto one ink colour, keeping the gradient shape."""
+    import numpy as np
+    arr = np.array(im).astype(float)
+    lum = arr[..., :3].sum(2) / 765.0
+    out = arr.copy()
+    for i in range(3):
+        out[..., i] = rgb[i] * (0.30 + 0.70 * lum)
+    out[..., :3] = __import__("numpy").clip(out[..., :3], 0, 255)
+    return Image.fromarray(out.astype("uint8"))
 
-favicon = recolour(os.path.join(LOGO_SRC, SOURCES["mark"]), BLUE, 96)
-favicon.save(os.path.join(OUT, "assets", "brand", "favicon.png"), "PNG", optimize=True)
+
+def _png_kb(im):
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.tell()
+
+
+def _emit(img, path, size):
+    import io as _io
+    img = img.resize((size, size), Image.LANCZOS)
+    q = img.quantize(colors=256, method=2).convert("RGBA")
+    if _png_kb(q) < _png_kb(img):
+        img = q
+    img.save(path, "PNG", optimize=True)
+    print(f"brand {os.path.basename(path)}", img.size, round(os.path.getsize(path) / 1024, 1), "KB")
+
+
+if not os.path.exists(BRAND_SRC):
+    print("!! brand source missing:", BRAND_SRC, "— keeping the assets already in site/assets/brand")
+else:
+    mark = _trim_square(Image.open(BRAND_SRC).convert("RGBA")).resize((900, 900), Image.LANCZOS)
+    BLUE, INK, WHITE = (16, 94, 254), (11, 18, 38), (255, 255, 255)
+    B = os.path.join(OUT, "assets", "brand")
+    _emit(mark, os.path.join(B, "m-mark-blue.png"), 320)
+    _emit(_mono(mark, WHITE), os.path.join(B, "m-mark-white.png"), 320)
+    _emit(_mono(mark, INK), os.path.join(B, "m-mark-ink.png"), 320)
+    for size, name in [(64, "favicon.png"), (180, "apple-touch-icon.png"), (32, "favicon-32.png"), (48, "favicon-48.png")]:
+        f = mark.resize((size, size), Image.LANCZOS)
+        t = Image.new("RGBA", (size, size), (244, 245, 249, 255))
+        t.paste(f, (0, 0), f.split()[3])
+        t.save(os.path.join(B, name), "PNG", optimize=True)
+    print("brand favicon sizes written")
 
 total = 0
 for root, _, fs in os.walk(OUT):

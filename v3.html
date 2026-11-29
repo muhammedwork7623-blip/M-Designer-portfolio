@@ -569,7 +569,7 @@ function renderHero(){
   var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,6);
   $("#stripLogos").innerHTML=top.map(function(en){
     var src=logoFile(en); if(!src) return "";
-    return '<img src="'+src+'" alt="'+esc(en)+'" loading="lazy"'+(BR[en]&&BR[en].lift&&LIGHT.indexOf(BR[en].file)<0?' style="filter:invert(1)"':'')+'>';
+    return '<img src="'+src+'" alt="'+esc(en)+'" loading="lazy">';
   }).join("");
   $("#stripMore").textContent=Math.max(0,(D.meta.brands||39)-top.length);
 }
@@ -708,7 +708,7 @@ function renderBrands(){
   var order=Object.keys(counts).sort(function(a,b){return counts[b].n-counts[a].n});
   $("#brandrow").innerHTML=order.map(function(k){
     var b=counts[k],src=logoFile(k);
-    var inner=src?'<img src="'+src+'" alt="'+esc(b.ar)+'" loading="lazy"'+(BR[k]&&BR[k].lift&&LIGHT.indexOf(BR[k].file)<0?' style="filter:invert(1)"':'')+'>':'<span>'+esc(b.ar)+'</span>';
+    var inner=src?'<img src="'+src+'" alt="'+esc(b.ar)+'" loading="lazy">':'<span>'+esc(b.ar)+'</span>';
     return '<button class="b" data-w="'+b.first+'" aria-label="'+esc(b.ar)+'">'+inner+'</button>';
   }).join("");
   $$("#brandrow .b").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.w,0)})});

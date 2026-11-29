@@ -694,7 +694,7 @@ function renderBrands(){
     var b = map[k];
     var src = logoFile(b.en);
     var logo = src
-      ? '<img src="'+src+'" alt="'+esc(b.en)+'" loading="lazy"'+(logoNeedsInvert(b.en)?' style="filter:invert(1)"':'')+'>'
+      ? '<img src="'+src+'" alt="'+esc(b.en)+'" loading="lazy">'
       : '<span>'+esc(b.ar)+'</span>';
     return '<button class="bc rv" data-w="'+b.first+'" aria-label="'+esc(b.ar)+' — '+b.count+'">'+
       '<span class="bc-logo">'+logo+'</span>'+

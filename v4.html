@@ -665,7 +665,7 @@ function brands(){
   var order=Object.keys(counts).sort(function(a,b){return counts[b].n-counts[a].n});
   $("#blogos").innerHTML=order.map(function(k){
     var c=counts[k],src=logoFile(k);
-    var inner=src?'<img src="'+src+'" alt="'+esc(c.ar)+'" loading="lazy"'+(BR[k]&&BR[k].lift&&src.indexOf("light/")<0?' style="filter:invert(1)"':'')+'>':'<span class="txt">'+esc(c.ar)+'</span>';
+    var inner=src?'<img src="'+src+'" alt="'+esc(c.ar)+'" loading="lazy">':'<span class="txt">'+esc(c.ar)+'</span>';
     return '<button data-i="'+c.first+'" aria-label="'+esc(c.ar)+'">'+inner+'</button>';
   }).join("")+'<div class="blogos-m" aria-hidden="true">M.</div>';
   $$("#blogos button").forEach(function(b){b.addEventListener("click",function(){openLB(+b.dataset.i,0)})});

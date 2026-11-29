@@ -27,6 +27,10 @@ h1 em{font-style:normal;color:var(--acid)}
 .row:last-of-type{border-bottom:1px solid var(--line)}
 .row:hover{background:#121210;padding-inline:14px}
 .n{font-family:var(--mono);font-size:11px;color:var(--acid)}
+.row.pick{border-color:var(--acid)}
+.row .badge{font-family:var(--mono);font-size:9px;letter-spacing:.08em;background:var(--acid);color:#0b0b0a;
+  padding:4px 9px;margin-inline-start:9px;vertical-align:3px}
+html[lang="ar"] .row .badge{letter-spacing:normal;font-family:var(--body);font-weight:700}
 .row h2{font-family:var(--disp);font-size:clamp(22px,3.4vw,34px);font-weight:800;margin:0 0 4px;line-height:1.2}
 .row p{margin:0;color:var(--mut);font-size:12px;max-width:60ch}
 .tags{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--mut);margin-top:6px}
@@ -40,7 +44,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 <body>
 <div class="wrap">
 <header>
-  <a class="logo" href="index.html">M<b>/</b>DESIGNER</a>
+  <a class="logo" href="index.html"><img src="assets/brand/m-mark-blue.png" alt="" style="height:22px;width:auto;vertical-align:-4px;margin-inline-end:8px">M<b>/</b>DESIGNER</a>
   <span class="mono">FOUR PORTFOLIOS — 2026</span>
 </header>
 <h1>أربع نسخ.<br><em>شخص واحد.</em></h1>
@@ -52,10 +56,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
   <span class="tags">MANNAA / CINEMATIC / GOLD</span></div>
   <span class="go">افتح ↗</span>
 </a>
-<a class="row" href="v2.html">
+<a class="row pick" href="v2.html">
   <span class="n">V2</span>
-  <div><h2>اللوني</h2><p>ورق كريمي، لمسات وردية، أرقام عملاقة مائلة، وشبكة أعمال على دفعات.</p>
-  <span class="tags">BASMA / PLAYFUL / PASTEL</span></div>
+  <div><h2>الأزرق<span class="badge">المختارة</span></h2><p>النسخة المعتمدة: ورق فاتح، أزرق الشعار، لوحات أعمال بلا قصّ، وسيرة من صفحة A4 واحدة.</p>
+  <span class="tags">SELECTED / BRAND BLUE / A4 RÉSUMÉ</span></div>
   <span class="go">افتح ↗</span>
 </a>
 <a class="row" href="v3.html">
