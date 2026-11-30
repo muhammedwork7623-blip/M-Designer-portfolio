@@ -298,24 +298,25 @@ h1,h2,h3,h4,p{margin:0}
   padding-block:clamp(24px,4vh,40px);border-bottom:1px solid var(--line)}
 .cv-id h2{font-family:var(--f-ar);font-weight:900;font-size:clamp(30px,4.6vw,60px);line-height:1.24}
 [dir="ltr"] .cv-id h2{font-family:var(--f-lat);font-weight:800;letter-spacing:-.03em}
-.cv-id .sub{margin-block-start:12px;color:var(--ink-2);font-size:clamp(15px,1.4vw,18px);font-weight:500}
-.cv-id .bio{margin-block-start:16px;color:var(--mut);font-size:14.5px;line-height:1.9;max-width:58ch;text-wrap:pretty}
+.cv-id .sub{margin-block-start:10px;color:var(--ink-2);font-size:clamp(15px,1.4vw,18px);font-weight:500;line-height:1.6}
+.cv-id .bio{margin-block-start:14px;color:var(--mut);font-size:14.5px;line-height:1.9;max-width:58ch;text-wrap:pretty}
 .cv-id .bio strong{color:var(--ink);font-weight:600}
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);
-  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-block-end:16px}
 .spec div{background:var(--paper);padding:13px 15px}
 .spec dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 [dir="rtl"] .spec dt{letter-spacing:0;font-family:var(--f-body);font-size:11.5px;text-transform:none}
 .spec dd{margin:6px 0 0;font-size:14px;font-weight:500;color:var(--ink);line-height:1.55}
+/* CV columns / wide: one rhythm so the resume reads as a single, calm sheet */
 .cv-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);
   border-block-start:1px solid var(--line)}
-.cv-cols>section{background:var(--card);padding:clamp(20px,2.4vw,32px) clamp(16px,1.8vw,26px)}
-.cv-cols h3{font-family:var(--f-ar);font-weight:800;font-size:clamp(19px,1.9vw,25px);margin-block-end:6px;
-  line-height:1.4;text-wrap:balance}
-[dir="ltr"] .cv-cols h3{font-family:var(--f-lat);font-weight:800;letter-spacing:-.02em}
-.cv-cols .kicker{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-[dir="rtl"] .cv-cols .kicker{letter-spacing:0;font-family:var(--f-body);font-size:12px;color:var(--blue);font-weight:600}
-.cv-cols p{color:var(--mut);font-size:14px;line-height:1.85;margin-block-start:10px}
+.cv-cols>section,.wide>section{background:var(--card);padding:clamp(22px,2.4vw,32px) clamp(18px,2vw,28px)}
+.cv-cols .kicker,.wide .kicker{display:block;margin:0;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);line-height:1.4}
+[dir="rtl"] .cv-cols .kicker,[dir="rtl"] .wide .kicker{letter-spacing:0;font-family:var(--f-body);font-size:12px;color:var(--blue);font-weight:600}
+.cv-cols h3,.wide h3{font-family:var(--f-ar);font-weight:800;font-size:clamp(19px,1.9vw,25px);
+  margin-block:4px 14px;line-height:1.4;text-wrap:balance}
+[dir="ltr"] .cv-cols h3,[dir="ltr"] .wide h3{font-family:var(--f-lat);font-weight:800;letter-spacing:-.02em}
+.cv-cols p,.wide p{color:var(--mut);font-size:14px;line-height:1.85;margin-block-start:10px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-block-start:14px}
 .tags span{border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2)}
 .tags.blue span{border-color:var(--blue-t2);background:var(--blue-t);color:var(--blue-x)}
@@ -341,14 +342,13 @@ h1,h2,h3,h4,p{margin:0}
 .path b{display:block;font-size:14.5px;font-weight:600}
 .path p{margin-block-start:4px;font-size:13.5px;color:var(--mut);line-height:1.75}
 .wide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1px;background:var(--line);border-block-start:1px solid var(--line)}
-.wide>section{background:var(--card);padding:clamp(20px,2.4vw,32px) clamp(16px,1.8vw,26px)}
-.wide h3{line-height:1.4;text-wrap:balance}
+.faq{margin-block-start:14px}
 .faq li{padding-block:12px;border-block-start:1px dashed var(--line-2)}
 .faq li:first-child{border-block-start:0}
 .faq b{display:block;font-size:14.5px;font-weight:600}
 .faq p{margin-block-start:5px;font-size:13.5px;color:var(--mut);line-height:1.8}
 .pull{font-family:var(--f-ar);font-weight:700;font-size:clamp(19px,2.2vw,29px);line-height:1.5;color:var(--ink);
-  border-inline-start:3px solid var(--blue);padding-inline-start:18px;margin-block:18px 0}
+  margin-block-start:14px;padding-inline-start:16px;border-inline-start:3px solid var(--blue)}
 [dir="ltr"] .pull{font-family:var(--f-lat);font-weight:700;letter-spacing:-.01em}
 
 /* ---------- CONTACT ---------- */
@@ -792,7 +792,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94)}
   </div>
 </dialog>
 
-<script src="assets/js/data.js?v=a6539266"></script>
+<script src="assets/js/data.js?v=42c1a307"></script>
 <script src="assets/js/cv.js?v=7072a4ff"></script>
 <script>
 (function(){
@@ -854,7 +854,8 @@ function squareOf(w){
   for(var i=0;i<w.imgs.length;i++)if(w.imgs[i].orient==="square")return w.imgs[i];
   return null;
 }
-var SLIDES=[], si=0, sTimer=0, SDUR=5200, SMAX=9;
+var SLIDES=[], si=0, SDUR=5200, SMAX=9;
+var sT=0, sStarted=0, sRemaining=SDUR, sPaused=false;
 function buildSlides(){
   var used={},out=[];
   pool.forEach(function(w){var im=squareOf(w);if(im&&!used[w.brand.en]){used[w.brand.en]=1;out.push({w:w,im:im})}});
@@ -877,11 +878,34 @@ function preloadRest(){
     (window.requestIdleCallback||function(f){setTimeout(f,900)})(step,{timeout:2500});
   })();
 }
-function runProg(){
+function sBarRestart(){
   var b=$("#sProg"); if(!b)return;
   b.classList.remove("run"); void b.offsetWidth;
+  b.style.animationPlayState="";
   if(reduce||SLIDES.length<2)return;
   b.style.setProperty("--dw",SDUR+"ms"); b.classList.add("run");
+}
+function sClear(){ if(sT){clearTimeout(sT);sT=0} }
+function sSchedule(){
+  sClear();
+  if(reduce||SLIDES.length<2||sPaused)return;
+  sStarted=performance.now();
+  sT=setTimeout(function(){ sT=0; sRemaining=SDUR; goSlide(si+1,false); }, Math.max(0,sRemaining));
+}
+function sReset(){
+  sRemaining=SDUR; sPaused=false; sBarRestart(); sSchedule();
+}
+function sPause(){
+  if(sPaused||reduce||SLIDES.length<2)return;
+  sPaused=true; sClear();
+  sRemaining=Math.max(0,sRemaining-(performance.now()-sStarted));
+  var b=$("#sProg"); if(b)b.style.animationPlayState="paused";
+}
+function sResume(){
+  if(!sPaused)return;
+  sPaused=false;
+  var b=$("#sProg"); if(b)b.style.animationPlayState="running";
+  sSchedule();
 }
 function goSlide(i,manual){
   var n=SLIDES.length; if(!n)return;
@@ -889,12 +913,10 @@ function goSlide(i,manual){
   $$("#sSlides .slide").forEach(function(b,k){b.classList.toggle("on",k===si)});
   $$("#sDots button").forEach(function(b,k){b.setAttribute("aria-selected",String(k===si))});
   loadSlide(si); loadSlide((si+1)%n);
-  if(manual)restartTimer(); else runProg();
-}
-function restartTimer(){
-  clearInterval(sTimer); sTimer=0; runProg();
-  if(reduce||SLIDES.length<2)return;
-  sTimer=setInterval(function(){goSlide(si+1,false)},SDUR);
+  /* an explicit click/arrow resets the full interval; an auto-advance just starts the next one */
+  sRemaining=SDUR;
+  if(manual){ sPaused=false; sBarRestart(); sSchedule(); }
+  else { sBarRestart(); sSchedule(); }
 }
 function renderSlider(){
   SLIDES=buildSlides();
@@ -914,7 +936,7 @@ function renderSlider(){
   $$("#sSlides .slide").forEach(function(b){
     b.addEventListener("click",function(){openLB(W.indexOf(SLIDES[+b.dataset.i].w),0)})});
   goSlide(si,false);
-  restartTimer();
+  sReset();
   preloadRest();
   var cap=$('#sSlides .slide.on .cap'), fr=$('.slider .frame');
   if(cap&&fr)fr.style.setProperty("--lab",cap.offsetHeight+"px");
@@ -925,12 +947,14 @@ $("#heroSlider").addEventListener("keydown",function(e){
   if(e.key==="ArrowRight"){goSlide(document.documentElement.dir==="rtl"?si-1:si+1,true);e.preventDefault()}
   if(e.key==="ArrowLeft"){goSlide(document.documentElement.dir==="rtl"?si+1:si-1,true);e.preventDefault()}
 });
-/* pause the marquee and the auto-advance while the tab is hidden or the pointer is on it */
+/* Hover/focus pauses the auto-advance and resumes it where it stopped — it never rewinds. */
 var slEl=$("#heroSlider");
-slEl.addEventListener("pointerenter",function(){clearInterval(sTimer);$("#sProg").style.animationPlayState="paused"});
-slEl.addEventListener("pointerleave",function(){restartTimer();$("#sProg").style.animationPlayState=""});
+slEl.addEventListener("pointerenter",sPause);
+slEl.addEventListener("pointerleave",sResume);
+slEl.addEventListener("focusin",sPause);
+slEl.addEventListener("focusout",function(e){ if(!slEl.contains(e.relatedTarget))sResume(); });
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden){clearInterval(sTimer);sTimer=0}else restartTimer()});
+  if(document.hidden)sPause(); else sResume();});
 function renderTicker(){
   /* the marquee shows the actual client marks, in their official colours */
   var seen={},out=[];
