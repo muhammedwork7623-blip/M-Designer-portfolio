@@ -383,7 +383,7 @@ dialog.lb{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding
 dialog.lb::backdrop{background:rgba(6,10,26,.94)}
 .lb-in{height:100%;display:grid;grid-template-rows:1fr auto}
 .lb-stage{display:grid;place-items:center;padding:clamp(52px,7vh,74px) var(--gut) 12px;min-height:0}
-.lb-stage img{max-width:min(100%,1150px);max-height:100%;width:auto;height:auto;border-radius:6px;
+.lb-stage img{max-width:min(100%,1150px);max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;
   box-shadow:0 40px 90px -30px rgba(0,0,0,.7);opacity:0;transition:opacity .45s var(--e)}
 .lb-stage img.on{opacity:1}
 .lb-bar{background:var(--card);color:var(--ink);border-top:3px solid var(--blue);padding:clamp(16px,2.6vh,26px) var(--gut)}
@@ -1121,7 +1121,7 @@ function openLB(i,v){
 function fillLB(){
   var im=list[vi];
   var st=$("#lbStage"), old=$("#lbImg"), img=document.createElement("img");
-  img.id="lbImg"; img.alt=altOf(cur); img.width=im.fw; img.height=im.fh;
+  img.id="lbImg"; img.alt=altOf(cur);
   img.onload=function(){if(old&&old.parentNode)old.parentNode.removeChild(old);img.classList.add("on")};
   img.src="assets/img/"+im.stem+".webp";
   st.appendChild(img);
