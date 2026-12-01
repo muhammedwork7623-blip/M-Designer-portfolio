@@ -1919,6 +1919,30 @@
    }
   }
  ],
+ "jarir-not-just-online": [
+  {
+   "src": "تصميم لشركة مكتبة جرير (ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق).png",
+   "full": "assets/img/jarir-not-just-online-0",
+   "thumb": "assets/img/jarir-not-just-online-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-01",
+   "kb": {
+    "jpg": 221.3,
+    "webp": 87.1
+   },
+   "kb_thumb": {
+    "jpg": 45.1,
+    "webp": 21.3
+   }
+  }
+ ],
  "concept-hummus": [
   {
    "src": "تصميم حمص.jpg",

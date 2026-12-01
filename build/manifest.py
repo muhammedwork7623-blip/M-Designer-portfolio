@@ -134,6 +134,7 @@ W = [
     ("sadia-ramadan-offers", "Sadia", "ساديا", "عروض رمضان", "Ramadan offers", "seasonal", ["تصميم لشركة ساديا (عروض رمضان).jpg"]),
     ("vimto-ramadan-kareem", "Vimto", "فيمتو", "رمضان كريم", "Ramadan Kareem", "seasonal", ["تصميم لشركة فيمتو (رمضان كريم).jpg"]),
     ("jarir-eid-mubarak", "Jarir Bookstore", "مكتبة جرير", "عيد مبارك علينا وعليكم", "Blessed Eid to us and you", "seasonal", ["تصميم لشركة مكتبة جرير (أستمتع بعروض عيد مبارك علينا وعليكم).jpg"]),
+    ("jarir-not-just-online", "Jarir Bookstore", "مكتبة جرير", "ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق", "More than just an online store", "retail", ["تصميم لشركة مكتبة جرير (ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق).png"]),
     # --- Concept & experimental
     ("concept-hummus", "Self-initiated", "ذاتي", "تصميم حمص", "Hummus concept ad", "concept", ["تصميم حمص.jpg"]),
     ("concept-perfume", "Self-initiated", "ذاتي", "تصميم عطر", "Perfume concept ad", "concept", ["تصميم عطر.jpg"]),

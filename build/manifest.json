@@ -1927,6 +1927,32 @@
    "year": 2025
   },
   {
+   "id": "jarir-not-just-online",
+   "brand_en": "Jarir Bookstore",
+   "brand_ar": "مكتبة جرير",
+   "tagline_ar": "ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق",
+   "tagline_en": "More than just an online store",
+   "cat": "retail",
+   "images": [
+    {
+     "file": "تصميم لشركة مكتبة جرير (ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق).png",
+     "w": 2048,
+     "h": 2048,
+     "ratio": 1.0,
+     "bytes": 4337575,
+     "year": 2026,
+     "date": "2026-12-01",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لشركة مكتبة جرير (ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "concept-hummus",
    "brand_en": "Self-initiated",
    "brand_ar": "ذاتي",
@@ -2017,5 +2043,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 83
+ "source_count": 84
 }

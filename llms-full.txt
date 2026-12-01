@@ -1,6 +1,6 @@
 # Muhammad Al-Masri — محمد المصري
 
-> Graphic designer in Saudi Arabia, specialising in Arabic social media advertising design. 71 advertising designs delivered for 38 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
+> Graphic designer in Saudi Arabia, specialising in Arabic social media advertising design. 72 advertising designs delivered for 38 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
 
 Language coverage: Arabic (native, primary) and English. The site is Arabic-first with `dir="rtl"` and an instant English toggle at `https://muhammedwork7623-blip.github.io/M-Designer-portfolio/?lang=en`.
 
@@ -37,14 +37,14 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 
 ## Pages
 
-- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 71 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
+- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 72 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
 - [Résumé / CV](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/cv.html): full CV in Arabic and English with a complete work ledger — every design listed by sector and client with its logo, topic, formats and original pixel dimensions; prints as a single-column, ATS-readable PDF.
 - [Full brand and work list](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/llms-full.txt): every brand with its design count and every work title.
 
 ## Brands designed for
 
 - Almarai (المراعي) — 12
-- Jarir Bookstore (مكتبة جرير) — 4
+- Jarir Bookstore (مكتبة جرير) — 5
 - Tazaj (الطازج) — 4
 - Al Baik (البيك) — 3
 - Aseer Time (عصير تايم) — 3
@@ -163,6 +163,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 - Jarir Bookstore — Cook in comfort / مكتبة جرير — اطبخ وأنت مرتاح | 2025 | landscape | original 5632×3072 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/jarir-cook-in-comfort
 - Jarir Bookstore — A safety backpack you can't miss / مكتبة جرير — شنطة أمان لا تفوتك | 2025 | landscape | original 5632×3072 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/jarir-safety-backpack
 - Centrepoint — Your travel bag is safe / سنتربوينت — شنطة سفرك في أمان | 2025 | landscape | original 5632×3072 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/centrepoint-travel-bag
+- Jarir Bookstore — More than just an online store / مكتبة جرير — ليست مجرد مكتبة تسوق أونلاين عبر الموقع والتطبيق | 2026 | square | original 2048×2048 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/jarir-not-just-online
 
 ## Tourism & places (سياحة وأماكن)
 - Al Musafir — Enjoy your meal anywhere / المسافر — أستمتع بأكلك في أي مكان | 2025 | landscape | original 4224×2304 | https://muhammedwork7623-blip.github.io/M-Designer-portfolio/#work/al-musafir-eat-anywhere
