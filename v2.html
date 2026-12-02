@@ -1056,7 +1056,7 @@ function renderPlates(){
     var bData=BR[k];
     var dim=(bData&&bData.w&&bData.h)?' width="'+bData.w+'" height="'+bData.h+'"':'';
     var fallback='<span style="font-family:'+(state.lang==="ar"?"var(--f-body)":"var(--f-lat)")+';font-weight:700;font-size:15px">'+esc(nm)+'</span>';
-    var inner=src?'<img src="'+src+'"'+dim+' alt="'+esc(nm)+'" loading="eager" decoding="async" onerror="this.outerHTML=''+fallback.replace(/'/g,"&#39;")+''">':fallback;
+    var inner=src?'<img src="'+src+'"'+dim+' alt="'+esc(nm)+'" loading="eager" decoding="async" data-fallback="'+esc(fallback)+'" onerror="this.outerHTML=this.dataset.fallback">':fallback;
     return '<button class="plate rv" data-i="'+b.i+'" type="button"><span class="lg">'+inner+'</span>'+
       '<span class="nm">'+esc(state.lang==="ar"?b.ar:b.en)+'</span>'+
       '<span class="ct num">'+b.n+' '+esc(T("brands.count",state.lang==="ar"?"تصميم":"ads"))+'</span></button>';
