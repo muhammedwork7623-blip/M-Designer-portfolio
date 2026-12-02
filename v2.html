@@ -825,7 +825,9 @@ function setPageRule(ar){
 function T(k,f){var v=(CV[state.lang]||{})[k];return (v==null||v==="")?(f||""):v}
 /* official logo, never hue-inverted. The light/ set only replaces white ink with dark ink. */
 function logoFile(en){var b=BR[en];if(!b)return null;
-  return LIGHT.indexOf(b.file)>=0 ? "assets/brands/light/"+b.file : "assets/brands/"+b.file}
+  // Use the light variant from BR data if available, otherwise fall back to the regular file
+  if(b.light)return "assets/brands/light/"+b.file;
+  return "assets/brands/"+b.file}
 function altOf(w){return state.lang==="ar"?"إعلان "+w.brand.ar+" — "+w.tag.ar:"Ad for "+w.brand.en+" — "+w.tag.en}
 
 /* ============ FACTS ============ */
@@ -961,7 +963,7 @@ function renderTicker(){
   var seen={},out=[];
   W.forEach(function(w){var k=w.brand.en;if(seen[k])return;seen[k]=1;
     var src=logoFile(k);if(!src)return;
-    out.push('<span class="lg"><img src="'+src+'" alt="" loading="eager" decoding="async"></span>');
+    out.push('<span class="lg"><img src="'+src+'" width="284" height="128" alt="" loading="eager" decoding="async" onerror="this.style.display=\'none\'"></span>');
   });
   var html=out.join("");
   $("#ticker").innerHTML=html+html;
@@ -1051,8 +1053,10 @@ function renderPlates(){
   $("#plates").innerHTML=keys.map(function(k){
     var b=m[k], src=logoFile(k);
     var nm=state.lang==="ar"?b.ar:b.en;
-    var inner=src?'<img src="'+src+'" alt="'+esc(nm)+'" loading="lazy" decoding="async">'
-      :'<span style="font-family:'+(state.lang==="ar"?"var(--f-body)":"var(--f-lat)")+';font-weight:700;font-size:15px">'+esc(nm)+'</span>';
+    var bData=BR[k];
+    var dim=(bData&&bData.w&&bData.h)?' width="'+bData.w+'" height="'+bData.h+'"':'';
+    var fallback='<span style="font-family:'+(state.lang==="ar"?"var(--f-body)":"var(--f-lat)")+';font-weight:700;font-size:15px">'+esc(nm)+'</span>';
+    var inner=src?'<img src="'+src+'"'+dim+' alt="'+esc(nm)+'" loading="eager" decoding="async" onerror="this.outerHTML=''+fallback.replace(/'/g,"&#39;")+''">':fallback;
     return '<button class="plate rv" data-i="'+b.i+'" type="button"><span class="lg">'+inner+'</span>'+
       '<span class="nm">'+esc(state.lang==="ar"?b.ar:b.en)+'</span>'+
       '<span class="ct num">'+b.n+' '+esc(T("brands.count",state.lang==="ar"?"تصميم":"ads"))+'</span></button>';

@@ -548,7 +548,7 @@ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]})}
 function pad(n){return (n<10?"0":"")+n}
 function tr(k){return (CV[state.lang]||{})[k]||k}
-function logoFile(en){var b=BR[en];if(!b)return null;return (LIGHT.indexOf(b.file)>=0?"assets/brands/light/":"assets/brands/")+b.file}
+function logoFile(en){var b=BR[en];if(!b)return null;return (b.light?"assets/brands/light/":"assets/brands/")+b.file}
 function pick(n){var out=[],used={},step=Math.max(1,Math.floor(D.works.length/n));
   for(var k=0;k<D.works.length&&out.length<n;k+=step){var w=D.works[k];if(used[w.brand.en]||!w.imgs[0])continue;used[w.brand.en]=1;out.push(k)}return out}
 
