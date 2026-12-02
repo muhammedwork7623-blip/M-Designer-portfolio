@@ -110,6 +110,7 @@ W = [
     ("aseer-time-real-refresh", "Aseer Time", "عصير تايم", "الانتعاش الحقيقي يسرسح على قلبك", "The real refreshment that swooshes your heart", "drinks", ["تصميم لشركة عصير تايم (الانتعاش الحقيقي يسرسح على قلبك).png"]),
     # --- FMCG & grocery
     ("national-poultry-mandi", "National Poultry", "دواجن الوطنية", "مندي طيب مع دواجن الوطنية", "Tayyib mandi with National Poultry", "fmcg", ["تصميم لشركة دواجن الوطنية (مندي طيب مع دواجن الوطنية) بالعرض.jpg", "تصميم لشركة دواجن الوطنية (مندي طيب مع دواجن الوطنية) بالطول.jpg"]),
+    ("national-poultry-burger-starts-here", "National Poultry", "دواجن الوطنية", "البرجر الصح يبدأ من هنا", "The right burger starts here", "fmcg", ["تصميم لشركة دواجن الوطنية (البرجر الصح يبدأ من هنا).png"]),
     ("almarai-royal-hummus", "Almarai", "المراعي", "حمص ملكي", "Royal hummus", "fmcg", ["تصميم لشركة المراعي (حمص ملكي).jpg"]),
     ("almarai-mood-car", "Almarai", "المراعي", "تمشي مزاجك", "Moves with your mood", "fmcg", ["تصميم لشركة المراعي (تمشي مزاجك).jpg"]),
     ("al-ulali-no-other-taste", "Al Ulali", "العلالي", "طعم ولا أحلى", "A taste like no other", "fmcg", ["(..تصميم لشركة العلالي (طعم ولا احلا.jpg"]),

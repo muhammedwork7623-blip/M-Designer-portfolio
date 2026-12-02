@@ -1371,6 +1371,30 @@
    }
   }
  ],
+ "national-poultry-burger-starts-here": [
+  {
+   "src": "تصميم لشركة دواجن الوطنية (البرجر الصح يبدأ من هنا).png",
+   "full": "assets/img/national-poultry-burger-starts-here-0",
+   "thumb": "assets/img/national-poultry-burger-starts-here-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-02",
+   "kb": {
+    "jpg": 289.3,
+    "webp": 152.8
+   },
+   "kb_thumb": {
+    "jpg": 55.9,
+    "webp": 33.9
+   }
+  }
+ ],
  "almarai-royal-hummus": [
   {
    "src": "تصميم لشركة المراعي (حمص ملكي).jpg",

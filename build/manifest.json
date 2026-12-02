@@ -1359,6 +1359,32 @@
    "year": 2025
   },
   {
+   "id": "national-poultry-burger-starts-here",
+   "brand_en": "National Poultry",
+   "brand_ar": "دواجن الوطنية",
+   "tagline_ar": "البرجر الصح يبدأ من هنا",
+   "tagline_en": "The right burger starts here",
+   "cat": "fmcg",
+   "images": [
+    {
+     "file": "تصميم لشركة دواجن الوطنية (البرجر الصح يبدأ من هنا).png",
+     "w": 2048,
+     "h": 2048,
+     "ratio": 1.0,
+     "bytes": 5208971,
+     "year": 2026,
+     "date": "2026-12-02",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لشركة دواجن الوطنية (البرجر الصح يبدأ من هنا).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "almarai-royal-hummus",
    "brand_en": "Almarai",
    "brand_ar": "المراعي",
@@ -2043,5 +2069,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 84
+ "source_count": 85
 }
