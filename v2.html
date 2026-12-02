@@ -223,8 +223,8 @@ h1,h2,h3,h4,p{margin:0}
 .spot-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(300px,42vw,470px)}
 .spot-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:10px;
   box-shadow:var(--sh-l);opacity:0;transform:scale(.96) translateY(10px);
-  transition:opacity .7s var(--e),transform .7s var(--e2)}
-.spot-card.on{opacity:1;transform:none;position:relative}
+  transition:opacity .7s var(--e),transform .7s var(--e2);pointer-events:none}
+.spot-card.on{opacity:1;transform:none;position:relative;pointer-events:auto}
 .spot-card img{display:block;width:100%;height:auto;border-radius:4px}
 .spot-name{font-family:var(--f-ar);font-weight:900;font-size:clamp(38px,7.2vw,96px);line-height:1.34;
   color:var(--blue);margin-block-start:2px;padding-block-end:.04em}
