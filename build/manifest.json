@@ -1166,6 +1166,32 @@
    "year": 2025
   },
   {
+   "id": "kinza-freeze-the-moment",
+   "brand_en": "Kinza",
+   "brand_ar": "كينزا",
+   "tagline_ar": "انتعاش يجمّد اللحظة",
+   "tagline_en": "Refreshment that freezes the moment",
+   "cat": "drinks",
+   "images": [
+    {
+     "file": "تصميم لشركة كينزا (انتعاش يجمّد اللحظة).png",
+     "w": 2048,
+     "h": 2048,
+     "ratio": 1.0,
+     "bytes": 5958406,
+     "year": 2026,
+     "date": "2026-12-06",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لشركة كينزا (انتعاش يجمّد اللحظة).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "berain-ice-water",
    "brand_en": "Berain",
    "brand_ar": "بيرين",
@@ -2069,5 +2095,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 85
+ "source_count": 86
 }

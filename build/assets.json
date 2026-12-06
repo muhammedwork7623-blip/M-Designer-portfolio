@@ -1181,6 +1181,30 @@
    }
   }
  ],
+ "kinza-freeze-the-moment": [
+  {
+   "src": "تصميم لشركة كينزا (انتعاش يجمّد اللحظة).png",
+   "full": "assets/img/kinza-freeze-the-moment-0",
+   "thumb": "assets/img/kinza-freeze-the-moment-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-06",
+   "kb": {
+    "jpg": 333.8,
+    "webp": 210.2
+   },
+   "kb_thumb": {
+    "jpg": 70.2,
+    "webp": 45.5
+   }
+  }
+ ],
  "berain-ice-water": [
   {
    "src": "تصميم لشركة بيرين (ماء ثلج).jpg",

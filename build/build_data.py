@@ -117,7 +117,12 @@ def sync_counts():
         (r"(?<=<b>)\d+(?=</b><span>(?:مقاس طولي|portrait))", orients["portrait"]),
     ]
     changed = []
-    for page in ["index.html", "cv.html", os.path.join("assets", "js", "site.js")]:
+    # cv.js is the copy source for v1-v4 (v2.html hero lede, FAQ, CV rows). It is a
+    # generated snapshot of site.js's i18n table, so it must be synced here too;
+    # leaving it out let a stale design count survive in the Arabic/English hero text.
+    for page in ["index.html", "cv.html",
+                 os.path.join("assets", "js", "site.js"),
+                 os.path.join("assets", "js", "cv.js")]:
         fp = os.path.join(OUT, page)
         if not os.path.exists(fp):
             continue

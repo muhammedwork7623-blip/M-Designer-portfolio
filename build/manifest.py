@@ -102,6 +102,7 @@ W = [
     ("almarai-different-juices", "Almarai", "المراعي", "عصائر المراعي غير", "Almarai juices are different", "drinks", ["تصميم لشركة المراعي (عصائر المراعي غيـــــــــــر) بالطول.jpg", "تصميم لشركة المراعي (عصائر المراعي غيـــــــــــر) بالعرض.jpg"]),
     ("kinza-cola-splash", "Kinza", "كينزا", "كينزا كولا", "Kinza Cola", "drinks", ["تصميم لشركة كينزا_upscayl_4x_upscayl-standard-4x.png"]),
     ("kinza-forget-thirst", "Kinza", "كينزا", "مشروب ينسيك العطش", "A drink that makes you forget thirst", "drinks", ["تصميم لشركة كينزا (مشروب ينسيك العطش).jpg"]),
+    ("kinza-freeze-the-moment", "Kinza", "كينزا", "انتعاش يجمّد اللحظة", "Refreshment that freezes the moment", "drinks", ["تصميم لشركة كينزا (انتعاش يجمّد اللحظة).png"]),
     ("berain-ice-water", "Berain", "بيرين", "ماء ثلج", "Ice water", "drinks", ["تصميم لشركة بيرين (ماء ثلج).jpg"]),
     ("bajah-coffee-day", "Bajah", "باجة", "قهوة تمتع يومك", "Coffee that makes your day", "drinks", ["تصميم لشركة باجة (قهوة تمتع يومك).jpg"]),
     ("bajah-you-deserve-the-best", "Bajah", "باجة", "لأنك تستاهل الأطيب", "Because you deserve the best", "fmcg", ["تصميم لشركة باجة (لأنك تستاهل الأطيب).png"]),
