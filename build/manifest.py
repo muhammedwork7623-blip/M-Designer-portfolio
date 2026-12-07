@@ -61,6 +61,7 @@ W = [
     ("albaik-crispy-chicken", "Al Baik", "البيك", "دجاج Crispy", "Crispy chicken, square", "restaurants", ["تصميم لشركة بيك (Crispy دجاج) مربع.jpg"]),
     ("albaik-best-with-us", "Al Baik", "البيك", "الأفضل لك عندنا", "The best for you is with us", "restaurants", ["تصميم لشركة بيك (الأفضل لك عنـــــــــــدنا) بالعرض.jpg", "تصميم لشركة بيك (الأفضل لك عنـــــــــــدنا) بالطولpsd.jpg"]),
     ("albaik-love-of-the-years", "Al Baik", "البيك", "البيك حب السنين", "Al Baik, the love of the years", "restaurants", ["تصميم لمطعم البيك (البيك حب السنين).jpg"]),
+    ("albaik-crispy-addiction", "Al Baik", "البيك", "القرمشة اللي تعرفها.. والطعم اللي تدمنه", "The crispy you know, the taste you get addicted to", "restaurants", ["تصميم لمطعم البيك (القرمشة اللي تعرفها.. والطعم اللي تدمنه).png"]),
     ("tazaj-crazy-taste", "Tazaj", "الطازج", "طعم بجنن", "A crazy-good taste", "restaurants", ["تصميم لمطعم الطازج ( طعم بجنن).jpg"]),
     ("tazaj-city-of-crispy", "Tazaj", "الطازج", "TAZAJ", "TAZAJ — city of crispy", "restaurants", ["تصميم لمطعم الطازج (TAZAJ).jpg"]),
     ("tazaj-changes-your-mood", "Tazaj", "الطازج", "الطازج يغير مزاجك", "Tazaj changes your mood", "restaurants", ["تصميم لمطعم الطازج (الطازج يغير مزاجك) بالعرض.jpg", "تصميم لمطعم الطازج (الطازج يغير مزاجك) بالطول.jpg"]),

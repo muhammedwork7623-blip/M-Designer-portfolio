@@ -93,6 +93,30 @@
    }
   }
  ],
+ "albaik-crispy-addiction": [
+  {
+   "src": "تصميم لمطعم البيك (القرمشة اللي تعرفها.. والطعم اللي تدمنه).png",
+   "full": "assets/img/albaik-crispy-addiction-0",
+   "thumb": "assets/img/albaik-crispy-addiction-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-07",
+   "kb": {
+    "jpg": 369.3,
+    "webp": 224.1
+   },
+   "kb_thumb": {
+    "jpg": 79.3,
+    "webp": 51.0
+   }
+  }
+ ],
  "tazaj-crazy-taste": [
   {
    "src": "تصميم لمطعم الطازج ( طعم بجنن).jpg",

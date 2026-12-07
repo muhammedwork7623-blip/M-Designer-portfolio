@@ -90,6 +90,32 @@
    "year": 2025
   },
   {
+   "id": "albaik-crispy-addiction",
+   "brand_en": "Al Baik",
+   "brand_ar": "البيك",
+   "tagline_ar": "القرمشة اللي تعرفها.. والطعم اللي تدمنه",
+   "tagline_en": "The crispy you know, the taste you get addicted to",
+   "cat": "restaurants",
+   "images": [
+    {
+     "file": "تصميم لمطعم البيك (القرمشة اللي تعرفها.. والطعم اللي تدمنه).png",
+     "w": 2048,
+     "h": 2048,
+     "ratio": 1.0,
+     "bytes": 6159213,
+     "year": 2026,
+     "date": "2026-12-07",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لمطعم البيك (القرمشة اللي تعرفها.. والطعم اللي تدمنه).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "tazaj-crazy-taste",
    "brand_en": "Tazaj",
    "brand_ar": "الطازج",
@@ -2095,5 +2121,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 86
+ "source_count": 87
 }
