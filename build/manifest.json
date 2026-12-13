@@ -231,6 +231,32 @@
    "year": 2026
   },
   {
+   "id": "tazaj-jumua-not-complete",
+   "brand_en": "Tazaj",
+   "brand_ar": "الطازج",
+   "tagline_ar": "جمعتكم ما تكمل إلا مع الطازج",
+   "tagline_en": "Your Friday gathering isn't complete without Tazaj",
+   "cat": "restaurants",
+   "images": [
+    {
+     "file": "تصميم لمطعم الطازج (جمعتكم ما تكمل إلا مع الطازج).png",
+     "w": 2048,
+     "h": 2048,
+     "ratio": 1.0,
+     "bytes": 3667801,
+     "year": 2026,
+     "date": "2026-12-13",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لمطعم الطازج (جمعتكم ما تكمل إلا مع الطازج).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "shawarmer-different",
    "brand_en": "Shawarmer",
    "brand_ar": "شاورمر",
@@ -2121,5 +2147,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 87
+ "source_count": 88
 }

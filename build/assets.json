@@ -235,6 +235,30 @@
    }
   }
  ],
+ "tazaj-jumua-not-complete": [
+  {
+   "src": "تصميم لمطعم الطازج (جمعتكم ما تكمل إلا مع الطازج).png",
+   "full": "assets/img/tazaj-jumua-not-complete-0",
+   "thumb": "assets/img/tazaj-jumua-not-complete-0-thumb",
+   "full_w": 1720,
+   "full_h": 1720,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 2048,
+   "orig_h": 2048,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-13",
+   "kb": {
+    "jpg": 361.8,
+    "webp": 222.5
+   },
+   "kb_thumb": {
+    "jpg": 82.3,
+    "webp": 56.7
+   }
+  }
+ ],
  "shawarmer-different": [
   {
    "src": "تصميم لشركة شاورمر (شاورما غير).jpg",
