@@ -82,6 +82,7 @@ W = [
     ("sultan-fish-crispy", "Sultan Al-Samak", "سلطان السمك", "سمك مقرمش", "Crispy fish", "restaurants", ["تصميم لمطعم سلطان السمك (سمك مقرمش).jpg"]),
     ("ful-wazir-exceptional", "Ful Al-Wazir", "فول الوزير", "فول حقنا متميز", "Our ful is exceptional", "restaurants", ["تصميم لمطعم فول الوزير (فول حقنا متميز).jpg"]),
     ("romansia-ideal-restaurant", "Al Romansia", "الرومانسية", "مطعم المثالي", "The ideal restaurant", "restaurants", ["تصميم لمطعم الرومانسية (مطعم المـــــــثـــــــالـــــــــــي).jpg"]),
+    ("romansia-heart-loves-food", "Al Romansia", "الرومانسية", "أكل يحبه قلبك — اطلب الآن عبر التطبيق", "Food your heart loves - order now on the app", "restaurants", ["تصميم لمطعم الرومانسية (أكل يحبه قلبك اطلب الأن عبر التطبيق).png"]),
     ("mazaaq-irresistible-burger", "Mazaaq", "مذاق", "البرجر المثالي لا يقاوم", "The perfect burger is irresistible", "restaurants", ["تصميم لشركة مذاق بالطول.png", "تصميم لشركة مذاق بالعرض.png"]),
     ("pizza-offers-beyond-imagination", "Pizza Offers", "عروض بيتزا", "بيتزا فوق الخيال", "Pizza beyond imagination", "restaurants", ["تصميم لشركة عروض بيتزا بالطول.png", "تصميم لشركة عروض بيتزا بالعرض.png"]),
     # --- Apps & ordering

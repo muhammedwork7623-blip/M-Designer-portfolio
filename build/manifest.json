@@ -669,6 +669,32 @@
    "year": 2025
   },
   {
+   "id": "romansia-heart-loves-food",
+   "brand_en": "Al Romansia",
+   "brand_ar": "الرومانسية",
+   "tagline_ar": "أكل يحبه قلبك — اطلب الآن عبر التطبيق",
+   "tagline_en": "Food your heart loves - order now on the app",
+   "cat": "restaurants",
+   "images": [
+    {
+     "file": "تصميم لمطعم الرومانسية (أكل يحبه قلبك اطلب الأن عبر التطبيق).png",
+     "w": 1254,
+     "h": 1254,
+     "ratio": 1.0,
+     "bytes": 2258560,
+     "year": 2026,
+     "date": "2026-12-14",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لمطعم الرومانسية (أكل يحبه قلبك اطلب الأن عبر التطبيق).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "mazaaq-irresistible-burger",
    "brand_en": "Mazaaq",
    "brand_ar": "مذاق",
@@ -2147,5 +2173,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 88
+ "source_count": 89
 }

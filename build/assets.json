@@ -663,6 +663,30 @@
    }
   }
  ],
+ "romansia-heart-loves-food": [
+  {
+   "src": "تصميم لمطعم الرومانسية (أكل يحبه قلبك اطلب الأن عبر التطبيق).png",
+   "full": "assets/img/romansia-heart-loves-food-0",
+   "thumb": "assets/img/romansia-heart-loves-food-0-thumb",
+   "full_w": 1254,
+   "full_h": 1254,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 1254,
+   "orig_h": 1254,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-14",
+   "kb": {
+    "jpg": 251.7,
+    "webp": 190.6
+   },
+   "kb_thumb": {
+    "jpg": 93.0,
+    "webp": 74.0
+   }
+  }
+ ],
  "mazaaq-irresistible-burger": [
   {
    "src": "تصميم لشركة مذاق بالطول.png",
