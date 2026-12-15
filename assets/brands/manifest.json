@@ -89,6 +89,15 @@
   "lift": false,
   "bytes": 28091
  },
+ "Barn's": {
+  "file": "barns.png",
+  "kind": "official",
+  "src": "asset",
+  "w": 284,
+  "h": 128,
+  "lift": false,
+  "bytes": 13920
+ },
  "Marami": {
   "file": "marami.png",
   "kind": "official",

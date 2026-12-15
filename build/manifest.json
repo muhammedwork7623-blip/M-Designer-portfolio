@@ -1322,6 +1322,32 @@
    "year": 2025
   },
   {
+   "id": "barns-since-1992",
+   "brand_en": "Barn's",
+   "brand_ar": "بارنز",
+   "tagline_ar": "من ١٩٩٢ وقهوتنا تصنع يومك",
+   "tagline_en": "Since 1992, our coffee makes your day",
+   "cat": "drinks",
+   "images": [
+    {
+     "file": "تصميم لشركة بارنز (من 1992 وقهوتنا تصنع يومك).png",
+     "w": 1254,
+     "h": 1254,
+     "ratio": 1.0,
+     "bytes": 1895457,
+     "year": 2026,
+     "date": "2026-12-15",
+     "orient": "square"
+    }
+   ],
+   "sources": [
+    "تصميم لشركة بارنز (من 1992 وقهوتنا تصنع يومك).png"
+   ],
+   "behance": null,
+   "behance_id": null,
+   "year": 2026
+  },
+  {
    "id": "bajah-you-deserve-the-best",
    "brand_en": "Bajah",
    "brand_ar": "باجة",
@@ -2173,5 +2199,5 @@
    "مفاهيم تجريبية"
   ]
  },
- "source_count": 89
+ "source_count": 90
 }

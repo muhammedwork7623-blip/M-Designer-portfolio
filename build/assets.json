@@ -1325,6 +1325,30 @@
    }
   }
  ],
+ "barns-since-1992": [
+  {
+   "src": "تصميم لشركة بارنز (من 1992 وقهوتنا تصنع يومك).png",
+   "full": "assets/img/barns-since-1992-0",
+   "thumb": "assets/img/barns-since-1992-0-thumb",
+   "full_w": 1254,
+   "full_h": 1254,
+   "thumb_w": 720,
+   "thumb_h": 720,
+   "orig_w": 1254,
+   "orig_h": 1254,
+   "orient": "square",
+   "year": 2026,
+   "date": "2026-12-15",
+   "kb": {
+    "jpg": 144.3,
+    "webp": 66.0
+   },
+   "kb_thumb": {
+    "jpg": 53.4,
+    "webp": 27.3
+   }
+  }
+ ],
  "bajah-you-deserve-the-best": [
   {
    "src": "تصميم لشركة باجة (لأنك تستاهل الأطيب).png",

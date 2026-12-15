@@ -1,6 +1,6 @@
 # Muhammad Al-Masri — محمد المصري
 
-> Graphic designer in Saudi Arabia, specialising in Arabic social media advertising design. 77 advertising designs delivered for 38 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
+> Graphic designer in Saudi Arabia, specialising in Arabic social media advertising design. 78 advertising designs delivered for 39 brands across restaurants and food, ordering apps, dairy, drinks, FMCG, retail, tourism, seasonal campaigns, concept work. Available for a full-time role, freelance projects and remote work.
 
 Language coverage: Arabic (native, primary) and English. The site is Arabic-first with `dir="rtl"` and an instant English toggle at `https://muhammedwork7623-blip.github.io/M-Designer-portfolio/?lang=en`.
 
@@ -37,7 +37,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 
 ## Pages
 
-- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 77 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
+- [Portfolio home](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/): all 78 designs in one filterable grid, each opening as a full-size proof with its original pixel dimensions and every campaign format.
 - [Résumé / CV](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/cv.html): full CV in Arabic and English with a complete work ledger — every design listed by sector and client with its logo, topic, formats and original pixel dimensions; prints as a single-column, ATS-readable PDF.
 - [Full brand and work list](https://muhammedwork7623-blip.github.io/M-Designer-portfolio/llms-full.txt): every brand with its design count and every work title.
 
@@ -62,6 +62,7 @@ Restaurants & food · Apps & ordering · Dairy & cheese · Drinks & juices · FM
 - Al Adnan (العدنان) — 1
 - Al Musafir (المسافر) — 1
 - Al Yawm (اليوم) — 1
+- Barn's (بارنز) — 1
 - Berain (بيرين) — 1
 - Burger Mish (برجر مش) — 1
 - Centrepoint (سنتربوينت) — 1

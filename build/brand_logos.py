@@ -72,6 +72,7 @@ BRANDS = [
     ("shawarmer",        "Shawarmer",           "web",     "shawarmer.jpg"),
     ("qiddiya",          "Qiddiya",             "asset",   "Qiddiya_Logo.svg"),
     ("tazaj",            "Tazaj",               "asset",   "Al_Tazaj_logo.png"),
+    ("barns",            "Barn's",             "asset",   "Barn’s Logo.png"),
     ("marami",           "Marami",              "asset",   "Marami Logo.jpeg"),
     ("al-ulali",         "Al Ulali",            "upload",  "sources/al-ulali-official.png"),
     ("sadia",            "Sadia",               "asset",   "شعار ساديا.png"),
